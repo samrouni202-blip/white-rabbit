@@ -1,0 +1,505 @@
+:root {
+  --black: #050605;
+  --ink: #0c0e0c;
+  --faded: #545c54;
+  --paper: #eceeea;
+  --folder: #616361;
+  --line: #232a23;
+  --white: #f4f6f4;
+  --marker: #e5484d;
+  --red: #d0353b;
+  --red-dark: #c22b31;
+  --mono: "JetBrains Mono", monospace;
+  --bar-height: 65px;
+}
+
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--white);
+  font-family: Archivo, sans-serif;
+}
+
+h2,
+p,
+dl,
+dd {
+  margin: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* top bar */
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  height: var(--bar-height);
+  padding: 0 3vw;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+}
+
+.logo {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.logo:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.logo:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 4px;
+}
+
+.progress {
+  color: #c9cdc7;
+  font-weight: 500;
+}
+
+/* desk */
+
+/* Same as the intro: drawn at 1440 x 835, and --u is one pixel of that drawing. */
+.desk {
+  --u: min(100vw / 1440, (100vh - var(--bar-height)) / 835);
+  position: relative;
+  box-sizing: border-box;
+  height: calc(100vh - var(--bar-height));
+  overflow: hidden;
+}
+
+.desk::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 88% 84% at 50% 42%, transparent 46%, rgb(0 0 0 / 0.5) 80%, rgb(0 0 0 / 0.78)),
+    url("../images/wood-1.webp") 0 0 / 260px,
+    url("../images/wood-2.webp") 0 0 / 300px,
+    url("../images/wood-3.webp") 0 0 / 340px,
+    #131313;
+  filter: grayscale(1);
+}
+
+/* 0,0 is the middle of the desk */
+.folders {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+}
+
+.folder,
+.late-case {
+  position: absolute;
+  top: calc(var(--y) * var(--u));
+  left: calc(var(--x) * var(--u));
+  box-sizing: border-box;
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+  container-type: inline-size;
+  color: var(--ink);
+  box-shadow: 3px 5px 0 rgb(0 0 0 / 0.6);
+  transform: rotate(var(--tilt));
+  animation: put-down 0.35s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
+}
+
+/* the first folder is the big one, desk.js puts the current case there */
+.folders > :nth-child(1) {
+  --x: -640;
+  --y: -352;
+  --w: 500;
+  --h: 738;
+  --tilt: -1.5deg;
+}
+
+.folders > :nth-child(2) {
+  --x: -82;
+  --y: -352;
+  --w: 330;
+  --h: 436;
+  --tilt: 1.2deg;
+  animation-delay: 0.1s;
+}
+
+.folders > :nth-child(3) {
+  --x: 302;
+  --y: -334;
+  --w: 330;
+  --h: 436;
+  --tilt: -1.8deg;
+  animation-delay: 0.2s;
+}
+
+.folders > :nth-child(4) {
+  --x: -56;
+  --y: 150;
+  --w: 330;
+  --h: 330;
+  --tilt: -2.5deg;
+  animation-delay: 0.3s;
+}
+
+.folders > :nth-child(5) {
+  --x: 322;
+  --y: 166;
+  --w: 330;
+  --h: 330;
+  --tilt: 3deg;
+  animation-delay: 0.4s;
+}
+
+@keyframes put-down {
+  from {
+    opacity: 0;
+    scale: 1.08;
+  }
+}
+
+/* folders */
+
+.folder {
+  background: var(--folder);
+}
+
+.tab {
+  position: absolute;
+  bottom: calc(100% - 1px);
+  left: 0;
+  box-sizing: border-box;
+  width: 42cqi;
+  padding: 2.2cqi 0 1.6cqi 4.5cqi;
+  background: var(--folder);
+  color: var(--paper);
+  font: 700 max(12px, 3.4cqi)/1.2 var(--mono);
+  clip-path: polygon(0 0, 87% 0, 100% 100%, 0 100%);
+}
+
+.paper {
+  position: absolute;
+  inset: 3.6cqi;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  box-sizing: border-box;
+  padding: 6cqi;
+  background: var(--paper);
+}
+
+.paper h2 {
+  font: 700 8.8cqi/1.05 var(--mono);
+  letter-spacing: -0.03em;
+}
+
+.summary {
+  margin-top: 3cqi;
+  font-size: max(14px, 4.6cqi);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.paper dl {
+  width: 100%;
+  margin-top: 3.4cqi;
+  border-bottom: 1.5px solid;
+  font-size: max(13px, 3.7cqi);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.paper dl div {
+  display: flex;
+  padding: 1.35cqi 0;
+  border-top: 1.5px solid;
+}
+
+.paper dt {
+  flex: none;
+  width: 27cqi;
+  color: var(--faded);
+}
+
+.stars {
+  height: 1.2em;
+  margin-right: 0.3em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  vertical-align: -0.25em;
+}
+
+.stars-1 use:nth-child(-n + 1),
+.stars-2 use:nth-child(-n + 2),
+.stars-3 use {
+  fill: currentColor;
+}
+
+/* sticks out past the edge of the paper */
+.photo {
+  align-self: flex-end;
+  box-sizing: border-box;
+  width: 53cqi;
+  aspect-ratio: 53 / 43;
+  margin: -1cqi -11cqi 3cqi 0;
+  padding: 2cqi;
+  background: #f8f9f7;
+  box-shadow: 1px 2px 0 rgb(0 0 0 / 0.45);
+  transform: rotate(3deg);
+}
+
+.photo svg {
+  display: block;
+  width: 100%;
+}
+
+.photo p {
+  font: 700 max(11px, 3.1cqi)/1.7 var(--mono);
+}
+
+.open-button {
+  align-self: stretch;
+  margin-top: auto;
+  padding: 4.2cqi 4.5cqi;
+  background: var(--marker);
+  color: var(--ink);
+  font-size: max(18px, 6.4cqi);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.open-button:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.open-button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* locked */
+
+.locked-note,
+.cover,
+.locked .photo,
+.locked .open-button {
+  display: none;
+}
+
+.locked {
+  --folder: #4c4e4c;
+}
+
+.locked .paper {
+  padding: 4cqi 6cqi;
+  background: #c9ccc8;
+}
+
+.locked h2 {
+  font-size: 11.6cqi;
+}
+
+.locked .summary {
+  font-size: max(13px, 5.6cqi);
+}
+
+.locked dl {
+  font-size: max(12px, 4.9cqi);
+}
+
+.locked .locked-note {
+  display: block;
+  margin-top: auto;
+  color: var(--faded);
+  font-size: max(13px, 4.6cqi);
+  font-weight: 600;
+}
+
+/* solved */
+
+.solved {
+  perspective: 1400px;
+  perspective-origin: left;
+}
+
+/* only the photo and the name show while the cover swings shut */
+.solved .summary,
+.solved dl,
+.solved .open-button {
+  display: none;
+}
+
+.solved .cover {
+  position: absolute;
+  inset: 0;
+  display: block;
+  box-sizing: border-box;
+  padding: 9cqi 8cqi;
+  border-left: 2.4cqi solid #4c4e4c;
+  background: #6d706d;
+  transform-origin: left;
+}
+
+.cover h2 {
+  padding: 5cqi;
+  background: var(--paper);
+  font: 700 8cqi/1.1 var(--mono);
+  letter-spacing: -0.03em;
+}
+
+.solved-stamp,
+.late-stamp {
+  position: absolute;
+  left: 14cqi;
+  border: 1.3cqi solid var(--red);
+  background: var(--paper);
+  color: var(--red-dark);
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.solved-stamp {
+  top: 52cqi;
+  padding: 3cqi 5cqi;
+  font-size: 15cqi;
+  letter-spacing: -0.02em;
+  transform: rotate(-7deg);
+}
+
+.play-again {
+  position: absolute;
+  bottom: 4cqi;
+  left: 8cqi;
+  padding: 12px 0;
+  color: var(--white);
+  font-size: max(14px, 5.4cqi);
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+
+.play-again:hover {
+  color: var(--ink);
+}
+
+.play-again:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 3px;
+}
+
+/* only the case you just solved gets this */
+.just-solved .cover {
+  animation: close-folder 0.9s 0.9s cubic-bezier(0.5, 0, 0.25, 1) backwards;
+}
+
+.just-solved .solved-stamp {
+  animation: stamp 0.16s 1.95s ease-in backwards;
+}
+
+@keyframes close-folder {
+  from {
+    transform: rotateY(-90deg);
+  }
+}
+
+@keyframes stamp {
+  from {
+    opacity: 0;
+    scale: 1.5;
+  }
+}
+
+/* cases that aren't out yet */
+
+.late-case {
+  padding: calc(24 * var(--u));
+  background: var(--paper);
+}
+
+.late-case h2 {
+  padding-bottom: 3cqi;
+  border-bottom: 1.5px solid;
+  font: 700 max(12px, 4.4cqi)/1 var(--mono);
+}
+
+.late-case svg {
+  display: block;
+  width: 100%;
+  margin-top: 5cqi;
+  fill: var(--ink);
+}
+
+.late-case text {
+  font: 700 16px var(--mono);
+}
+
+.late-stamp {
+  top: 44cqi;
+  padding: 2.6cqi 4cqi;
+  font-size: 9.6cqi;
+  letter-spacing: -0.01em;
+  transform: rotate(-8deg);
+}
+
+/* small screens: the folders sit one after the other and the page scrolls */
+
+@media (max-width: 1000px), (max-height: 600px) {
+  .desk {
+    height: auto;
+    min-height: calc(100vh - var(--bar-height));
+    padding: 60px 20px 50px;
+  }
+
+  .folders {
+    position: relative;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 62px 24px;
+  }
+
+  .folders > * {
+    position: relative;
+    top: 0;
+    left: 0;
+    width: min(100%, 350px);
+    height: auto;
+    aspect-ratio: 500 / 755;
+  }
+
+  .folders > .locked {
+    aspect-ratio: 1 / 1.1;
+  }
+
+  .folders > .late-case {
+    aspect-ratio: 330 / 260;
+    padding: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .folder,
+  .late-case,
+  .just-solved .cover,
+  .just-solved .solved-stamp {
+    animation: none;
+  }
+}
