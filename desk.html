@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your desk | White Rabbit</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/desk.css">
+</head>
+<body>
+  <!-- shapes used more than once -->
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <path id="star" d="M12 1.8L15.1 8.6L22.6 9.5L17 14.5L18.6 21.9L12 18.1L5.4 21.9L7 14.5L1.4 9.5L8.9 8.6Z" />
+    <pattern id="dots" width="1.5" height="1.5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <circle cx="0.75" cy="0.75" r="0.34" fill="#101310" />
+    </pattern>
+  </svg>
+
+  <header class="top-bar">
+    <a class="logo" href="index.html">White Rabbit</a>
+    <p class="progress">Pick a case</p>
+  </header>
+
+  <main class="desk">
+    <h1 class="visually-hidden">Your desk</h1>
+
+    <!-- desk.js changes open, locked and solved as you play -->
+    <div class="folders">
+      <article class="folder open">
+        <p class="tab">CASE 01</p>
+
+        <div class="paper">
+          <div class="photo">
+            <svg viewBox="0 0 100 80">
+              <rect width="100" height="80" fill="#1c201c" />
+              <path d="M66 60V30H76V24H86V34H100V62Z" fill="#363b36" />
+              <path d="M79 29h3v4h-3zM70 36h3v4h-3zM91 40h3v4h-3z" fill="#c9cdc7" />
+              <path d="M0 0H66V60L0 66Z" fill="#c2c6c0" />
+              <path d="M6 25h9M13 30h9M3 47h9M10 52h9M55 11h8M50 16h9M56 45h8M53 50h8M4 58h8" stroke="#969c95" stroke-width="1" />
+              <path d="M0 66L66 60L100 62V80H0Z" fill="#7b817a" />
+              <path d="M0 71L68 63.6L100 66" fill="none" stroke="#4a4f4a" stroke-width="1" />
+              <path d="M84.5 63V17H77" fill="none" stroke="#0c0e0c" stroke-width="1.7" />
+              <path d="M73.5 17H80L79 20H74.5Z" fill="#0c0e0c" />
+              <path d="M74.5 20H79V21.6H74.5Z" fill="#f4f6f4" />
+              <path d="M24 64C24 55 27 50 32 47.5C29 44 29 39 32 35.5C28 30 24 21 25 13C26 9.5 29.5 10 31.3 14C34 20 36 27 37 33C37.3 26 38.5 17 42 11C44 8 47.3 9.5 47 13.5C46.5 21 44.3 29 42 34C46.5 34.5 50 37.5 51 41.5C52 45.5 49.8 48.8 45.5 49.4C48.5 51.5 51.5 55 52.5 61.4Z" fill="#1c201c" />
+              <g transform="translate(-1 -1.5) rotate(-1 14 9)">
+                <rect x="3.5" y="4.6" width="23" height="7.8" fill="#f4f6f4" stroke="#0c0e0c" stroke-width=".9" />
+                <text x="15" y="9.7" text-anchor="middle" font-family="Archivo, sans-serif" font-size="3.3" word-spacing="0.8" font-weight="800" fill="#0c0e0c">TEACUP LN</text>
+              </g>
+              <rect width="100" height="80" fill="url(#dots)" opacity="0.34" />
+              <text x="96" y="76.5" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="3.6" font-weight="700" fill="#f4f6f4">18:00:45</text>
+            </svg>
+          </div>
+          <h2>The Tea Party</h2>
+          <p class="summary">The White Rabbit had tea with someone, then went missing. Find out who.</p>
+          <dl>
+            <div><dt>You learn</dt><dd>Searching and timelines</dd></div>
+            <div><dt>Help</dt><dd>Walks you through it</dd></div>
+            <div>
+              <dt>Difficulty</dt>
+              <dd class="stars-1">
+                <svg class="stars" viewBox="0 0 74 24" aria-hidden="true"><use href="#star" /><use href="#star" x="25" /><use href="#star" x="50" /></svg>
+                Easy
+              </dd>
+            </div>
+          </dl>
+          <a class="open-button" href="case-01.html">Open case</a>
+        </div>
+
+        <div class="cover">
+          <h2>The Tea Party</h2>
+          <p class="solved-stamp">Solved</p>
+          <a class="play-again" href="case-01.html">Play again</a>
+        </div>
+      </article>
+
+      <article class="folder locked">
+        <p class="tab">CASE 02</p>
+
+        <div class="paper">
+          <div class="photo">
+            <svg viewBox="0 0 100 80">
+              <rect width="100" height="80" fill="#d9dcd7" />
+              <path d="M17 50V9H23L24.5 50Z" fill="#4a4f4a" />
+              <path d="M16 9H24V12H16Z" fill="#1c201c" />
+              <path d="M0 60V37L7 31L14 37V34L21 28L28 34V40L34 35L40 40V60Z" fill="#7b817a" />
+              <path d="M4 41h3v5H4zM9 41h3v5H9zM18 39h3v5h-3zM23 39h3v5h-3zM31 44h2.5v4H31zM35.5 44H38v4h-2.5z" fill="#363b36" />
+              <path d="M40 0H100V68L40 60Z" fill="#969c95" />
+              <path d="M47 5H57V21L47 20.5ZM64 5H75V22L64 21.5ZM82 5H94V23.5L82 22.5Z" fill="#363b36" />
+              <path d="M52 5V20.7M69.5 5V21.7M88 5V23M47 13H57M64 13.3H75M82 14H94" stroke="#c2c6c0" stroke-width=".9" />
+              <path d="M44 36L74 37.5V62.5L44 58.6Z" fill="#1c201c" />
+              <path d="M54 36.5V60M64 37V61.2" stroke="#969c95" stroke-width="1" />
+              <path d="M81 38L94 38.6V67.2L81 65.5Z" fill="#363b36" />
+              <path d="M84 42L91 42.3V52L84 51.5Z" fill="#c2c6c0" />
+              <path d="M43 29H76L79 40H40Z" fill="#f4f6f4" />
+              <path d="M49.5 29H56L55 40H47ZM62.5 29H69L71 40H63Z" fill="#363b36" />
+              <path d="M0 60L40 58.5L100 67V80H0Z" fill="#5e645d" />
+              <path d="M40 60.5L100 70" stroke="#c2c6c0" stroke-width="1.2" />
+              <path d="M6 70L22 69.4M34 71.5L52 73.5" stroke="#c2c6c0" stroke-width="1.3" />
+              <path d="M30.5 80V18" stroke="#0c0e0c" stroke-width="2" />
+              <g transform="rotate(-2 30 21)">
+                <rect x="15" y="16.5" width="31" height="10" fill="#f4f6f4" stroke="#0c0e0c" stroke-width="1.1" />
+                <text x="30.5" y="23.5" text-anchor="middle" font-family="Archivo, sans-serif" font-size="5.6" font-weight="800" fill="#0c0e0c">MILL ST</text>
+              </g>
+              <rect width="100" height="80" fill="url(#dots)" opacity="0.34" />
+            </svg>
+            <p>Teacup Lane</p>
+          </div>
+          <h2>The Wrong Street</h2>
+          <p class="summary">The caption says one place. The photo says another.</p>
+          <dl>
+            <div><dt>You learn</dt><dd>Finding a location</dd></div>
+            <div><dt>Help</dt><dd>Hints if you ask</dd></div>
+            <div>
+              <dt>Difficulty</dt>
+              <dd class="stars-2">
+                <svg class="stars" viewBox="0 0 74 24" aria-hidden="true"><use href="#star" /><use href="#star" x="25" /><use href="#star" x="50" /></svg>
+                Medium
+              </dd>
+            </div>
+          </dl>
+          <a class="open-button" href="case-02.html">Open case</a>
+          <p class="locked-note">Opens after case 01</p>
+        </div>
+
+        <div class="cover">
+          <h2>The Wrong Street</h2>
+          <p class="solved-stamp">Solved</p>
+          <a class="play-again" href="case-02.html">Play again</a>
+        </div>
+      </article>
+
+      <article class="folder locked">
+        <p class="tab">CASE 03</p>
+
+        <div class="paper">
+          <div class="photo">
+            <svg viewBox="0 0 100 80">
+              <rect x="0" y="0" width="100" height="80" fill="#969c95" />
+              <path d="M0 62L100 46V80H0Z" fill="#5e645d" />
+              <path d="M52 14C46 2 24 2 18 12C12 22 26 28 18 38C12 46 4 42-4 48" fill="none" stroke="#0c0e0c" stroke-width="3" stroke-dasharray="4 1.6" />
+              <rect x="48.5" y="12" width="7" height="7" fill="#0c0e0c" />
+              <circle cx="52" cy="45" r="27" fill="#0c0e0c" />
+              <circle cx="52" cy="45" r="22.5" fill="#f4f6f4" />
+              <circle cx="52" cy="45" r="16.75" fill="none" stroke="#0c0e0c" stroke-width="2.5" pathLength="4" stroke-dasharray="0.08 0.92" stroke-dashoffset="0.04" />
+              <circle cx="52" cy="45" r="19.25" fill="none" stroke="#0c0e0c" stroke-width="2.5" pathLength="12" stroke-dasharray="0.12 0.88" stroke-dashoffset="0.06" />
+              <path d="M52 45L41 36M52 45L62 31" stroke="#0c0e0c" stroke-width="2.6" />
+              <circle cx="52" cy="45" r="2.2" fill="#0c0e0c" />
+              <rect width="100" height="80" fill="url(#dots)" opacity="0.34" />
+            </svg>
+          </div>
+          <h2>The Stolen Watch</h2>
+          <p class="summary">The White Rabbit’s watch is gone. Who took it?</p>
+          <dl>
+            <div><dt>You learn</dt><dd>Finding your own leads</dd></div>
+            <div><dt>Help</dt><dd>None</dd></div>
+            <div>
+              <dt>Difficulty</dt>
+              <dd class="stars-3">
+                <svg class="stars" viewBox="0 0 74 24" aria-hidden="true"><use href="#star" /><use href="#star" x="25" /><use href="#star" x="50" /></svg>
+                Hard
+              </dd>
+            </div>
+          </dl>
+          <a class="open-button" href="case-03.html">Open case</a>
+          <p class="locked-note">Opens after case 02</p>
+        </div>
+
+        <div class="cover">
+          <h2>The Stolen Watch</h2>
+          <p class="solved-stamp">Solved</p>
+          <a class="play-again" href="case-03.html">Play again</a>
+        </div>
+      </article>
+
+      <article class="late-case">
+        <h2>CASE 04</h2>
+        <svg viewBox="0 0 282 152" aria-hidden="true">
+          <path d="M0 0H282V21H0ZM0 33H68V54H0ZM180 33H258V54H180ZM0 65H259V86H0ZM0 98H282V119H0ZM0 131H135V152H0ZM218 131H269V152H218Z" />
+          <text x="76" y="49">the garden</text>
+          <text x="143" y="147">painted</text>
+        </svg>
+        <p class="late-stamp">Running late</p>
+      </article>
+
+      <article class="late-case">
+        <h2>CASE 05</h2>
+        <svg viewBox="0 0 282 152" aria-hidden="true">
+          <path d="M0 0H107V21H0ZM180 0H270V21H180ZM0 33H282V54H0ZM0 65H242V86H0ZM0 98H282V119H0ZM0 131H56V152H0ZM168 131H253V152H168Z" />
+          <text x="115" y="16">nobody</text>
+          <text x="64" y="147">the letter</text>
+        </svg>
+        <p class="late-stamp">Running late</p>
+      </article>
+    </div>
+  </main>
+
+  <script src="js/desk.js"></script>
+</body>
+</html>
