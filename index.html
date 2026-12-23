@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>White Rabbit</title>
+  <meta name="description" content="An OSINT detective game for ages 15 and up.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/intro.css">
+</head>
+<body>
+  <header class="top-bar">
+    <span class="logo">White Rabbit</span>
+  </header>
+
+  <main class="desk">
+    <h1 class="visually-hidden">White Rabbit, a detective game</h1>
+
+    <section class="case-file">
+      <svg viewBox="0 0 462 784" role="img" aria-label="An OSINT detective game for ages 15 and up. Solve the case using only what’s public online.">
+        <!-- folder -->
+        <path d="M3 24V4H176L194 24H462V784H3Z" transform="translate(3 5)" opacity=".6" />
+        <path d="M0 24V2H174L192 24H460V780H0Z" fill="#616361" />
+        <path d="M0 36H460" stroke="#4a4c4a" stroke-width="2" />
+        <text class="typed tab" x="18" y="21" font-size="14">CASE 01</text>
+
+        <!-- pages -->
+        <path d="M30 44L446 38L450 764L36 768Z" fill="#b6b8b6" />
+        <path d="M18 42H438V764H18Z" fill="#eceeea" />
+
+        <text class="typed" x="48" y="106" font-size="50" textLength="358">WHITE RABBIT</text>
+        <path d="M50 122H406" stroke="#0c0e0c" stroke-width="3" />
+        <text x="50" y="147" font-size="17.5" font-weight="600" textLength="356">An OSINT detective game for ages 15 and up</text>
+        <path d="M50 161H406" stroke="#0c0e0c" />
+
+        <!-- the full report sits under the bars, they get animated later -->
+        <g class="typed" font-size="24" aria-hidden="true">
+          <text x="50" y="220" textLength="345.6">The tea was still hot at</text>
+          <text x="50" y="263" textLength="345.6">six. Solve this quickly:</text>
+          <text x="50" y="306" textLength="331.2">one guest left the case</text>
+          <text x="50" y="349" textLength="345.6">open, using only a false</text>
+          <text x="50" y="392" textLength="331.2">name, what’s public was</text>
+          <text x="50" y="435" textLength="345.6">posted online. The clock</text>
+          <text x="50" y="478" textLength="331.2">had stopped. Nobody saw</text>
+          <text x="50" y="521" textLength="345.6">who wore the white glove</text>
+        </g>
+
+        <g class="redactions">
+          <path d="M47 198H399V227H47Z" />
+          <path d="M47 242L112 240L111 270L46 271Z" />
+          <path d="M205 240L398 242L399 270L206 269Z" />
+          <path d="M47 285L255 283V313H46Z" />
+          <path d="M47 327H125V356H47Z" />
+          <path d="M292 328L400 326L399 356L291 357Z" />
+          <path d="M47 369L124 371L125 399L48 398Z" />
+          <path d="M335 371L385 369L384 399H334Z" />
+          <path d="M47 413H139V442H47Z" />
+          <path d="M263 414L400 412L399 442L262 443Z" />
+          <path d="M47 455L383 457L384 485L48 484Z" />
+          <path d="M47 500L399 498V528H46Z" />
+        </g>
+
+        <text x="50" y="736" font-size="14" textLength="356">Every person and site is made up. Nobody real is tracked.</text>
+
+        <!-- paperclip -->
+        <path d="M409 62V22a10 10 0 0 1 20 0V74a6.5 6.5 0 0 1-13 0V32" fill="none" stroke="#2a302a" stroke-width="3.4" stroke-linecap="round" />
+      </svg>
+
+      <a class="start-stamp" href="case-01/">Start the case</a>
+    </section>
+  </main>
+
+  <script src="js/intro.js"></script>
+</body>
+</html>
