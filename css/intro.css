@@ -407,6 +407,313 @@ body {
   --tilt: 6deg;
 }
 
+/* tucked under the phone */
+.note-rang {
+  --x: 210;
+  --y: 214;
+  --w: 120;
+  --tilt: -8deg;
+  z-index: 1;
+}
+
+/* map */
+
+.map {
+  --x: -585;
+  --y: -120;
+  --w: 330;
+  --tilt: -9deg;
+}
+
+.map .paper {
+  padding: 3cqi;
+  background-color: #e6e9e5;
+}
+
+.street {
+  fill: none;
+  stroke: #3a3e3a;
+  stroke-width: 1.3;
+}
+
+/* typed report */
+
+.report {
+  --x: -560;
+  --y: 205;
+  --w: 215;
+  --tilt: 6deg;
+}
+
+.report .paper {
+  box-sizing: border-box;
+  aspect-ratio: 1 / 1.3;
+  padding: 14cqi 11cqi;
+  background-color: #e9ece8;
+  color: #2a2d2a;
+  font: 6.6cqi/1.75 var(--mono);
+}
+
+/* notebook page */
+
+.notebook-page {
+  --x: 540;
+  --y: 60;
+  --w: 205;
+  --tilt: 7deg;
+}
+
+.notebook-page .paper {
+  box-sizing: border-box;
+  aspect-ratio: 1 / 1.02;
+  padding: 18cqi 10cqi;
+  background-color: #e4e7e3;
+  color: #23262b;
+  font: 17cqi/0.9 "Reenie Beanie", cursive;
+  white-space: nowrap;
+}
+
+/* phone */
+
+.phone {
+  --x: 312;
+  --y: 200;
+  --w: 156;
+  --tilt: 9deg;
+}
+
+.phone-body {
+  position: relative;
+  box-sizing: border-box;
+  aspect-ratio: 1 / 2.05;
+  padding: 3.6cqi;
+  border-radius: 16cqi;
+  background: linear-gradient(135deg, #545c54, #141914 18%, #050605 50%, #141914 86%, #232a23);
+  box-shadow: inset 0 0 0 0.5cqi rgb(154 163 154 / 0.55), inset 0 0 0 1.3cqi var(--black);
+}
+
+/* side buttons */
+.phone-body::before,
+.phone-body::after {
+  content: "";
+  position: absolute;
+  width: 1.4cqi;
+}
+
+.phone-body::before {
+  top: 22%;
+  left: -1cqi;
+  height: 20%;
+  background: linear-gradient(#3a403a 35%, transparent 35% 45%, #3a403a 45%);
+}
+
+.phone-body::after {
+  top: 28%;
+  right: -1cqi;
+  height: 15%;
+  background: #3a403a;
+}
+
+.screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  height: 100%;
+  padding: 8cqi 6cqi 0;
+  overflow: hidden;
+  border-radius: 12.6cqi;
+  background: radial-gradient(120% 60% at 50% 0, #141914, var(--black) 70%);
+  color: #9aa39a;
+  font: 4.6cqi/1.3 var(--mono);
+}
+
+/* front camera */
+.screen::before {
+  content: "";
+  position: absolute;
+  top: 3.4cqi;
+  width: 6cqi;
+  height: 6cqi;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 36%, #545c54 12%, var(--black) 30%);
+}
+
+/* swipe bar */
+.screen::after {
+  content: "";
+  position: absolute;
+  bottom: 3.4cqi;
+  width: 36%;
+  height: 1.1cqi;
+  border-radius: 1cqi;
+  background: rgb(244 246 244 / 0.75);
+}
+
+.phone .status-bar,
+.phone .shortcuts {
+  position: absolute;
+  width: 77cqi;
+}
+
+.phone .status-bar {
+  top: 4.2cqi;
+  stroke: var(--white);
+  stroke-width: 1.2;
+}
+
+.phone .shortcuts {
+  bottom: 9cqi;
+  fill: #1a1f1a;
+}
+
+.phone .lock {
+  width: 5.4cqi;
+  margin: 4cqi 0 2.6cqi;
+  color: var(--white);
+}
+
+.phone-date {
+  color: rgb(244 246 244 / 0.8);
+  font: 500 5.6cqi/1 Archivo, sans-serif;
+}
+
+.phone .phone-time {
+  margin: 1.6cqi 0 7cqi;
+  color: var(--white);
+  font: 250 28cqi/0.9 Archivo, sans-serif;
+  font-stretch: 80%;
+  letter-spacing: -0.02em;
+}
+
+.alert {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  margin-bottom: 3cqi;
+  padding: 4cqi 4.6cqi;
+  border: 0.3cqi solid #1e231e;
+  border-radius: 6cqi;
+  background: rgb(35 42 35 / 0.62);
+  white-space: nowrap;
+}
+
+.alert.old {
+  opacity: 0.55;
+}
+
+.alert b {
+  color: var(--white);
+}
+
+.alert .alert-app {
+  display: flex;
+  align-items: center;
+  gap: 2cqi;
+  margin-bottom: 1.6cqi;
+  font-size: 3.8cqi;
+  letter-spacing: 0.06em;
+}
+
+.alert-app span {
+  margin-left: auto;
+}
+
+.alert-app svg {
+  box-sizing: border-box;
+  width: 6.4cqi;
+  padding: 1cqi;
+  border-radius: 1.8cqi;
+  background: var(--white);
+  color: var(--black);
+}
+
+.sound-wave {
+  height: 9cqi;
+  margin-top: 2.4cqi;
+  stroke: var(--white);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.alert .marker {
+  position: absolute;
+  top: -9%;
+  left: -7%;
+  width: 114%;
+  height: 118%;
+  stroke-width: 2.8px;
+}
+
+.alert .marker path {
+  vector-effect: non-scaling-stroke;
+}
+
+/* magnifier and pen */
+
+.magnifier {
+  --x: -610;
+  --y: 330;
+  --w: 190;
+  --tilt: 24deg;
+  z-index: 2;
+  filter: none;
+}
+
+.pen {
+  --x: 470;
+  --y: 372;
+  --w: 260;
+  --tilt: -11deg;
+  z-index: 2;
+}
+
+/* the rabbit's eyes */
+
+.mug-ring {
+  --x: 68;
+  --y: 150;
+  --w: 96;
+  --tilt: 0deg;
+  z-index: 4;
+  filter: none;
+}
+
+.stopwatch {
+  --x: -68;
+  --y: 141;
+  --w: 104;
+  --tilt: -10deg;
+  z-index: 5;
+}
+
+.stopwatch text {
+  font-family: var(--mono);
+}
+
+.stopwatch .watch-numbers text {
+  font-family: Archivo, sans-serif;
+  font-stretch: 70%;
+}
+
+.second-hand {
+  transform: rotate(282deg);
+  transform-origin: 50px 74px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .second-hand {
+    animation: tick 60s steps(60) infinite;
+  }
+}
+
+@keyframes tick {
+  to {
+    transform: rotate(642deg);
+  }
+}
+
 /* string */
 
 .string {
