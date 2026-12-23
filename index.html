@@ -11,6 +11,10 @@
 <body>
   <header class="top-bar">
     <span class="logo">White Rabbit</span>
+    <div class="intro-buttons" hidden>
+      <button class="sound-button" type="button">Play with sound</button>
+      <button class="skip-button" type="button">Skip</button>
+    </div>
   </header>
 
   <main class="desk">
@@ -61,7 +65,7 @@
           <p class="search-tabs"><b>All</b><span>Images</span><span>News</span><span>Maps</span></p>
           <p class="result-count">
             <b>1 result</b>
-            <svg class="marker" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M4 38C12 20 30 9 50 8.5C76 9 97 27 98.5 50C98 75 76 90 48 91C20 90 0 74 0 51C0 42 3 34 8 28" /></svg>
+            <svg class="marker" viewBox="0 0 100 100" preserveAspectRatio="none"><path pathLength="1" d="M4 38C12 20 30 9 50 8.5C76 9 97 27 98.5 50C98 75 76 90 48 91C20 90 0 74 0 51C0 42 3 34 8 28" /></svg>
           </p>
           <p class="result-site"><i>c</i><span><b>Chirper</b><br>chirper.wl/w.rabbit</span></p>
           <p class="result-title">@w.rabbit · Chirper</p>
@@ -117,7 +121,7 @@
           <path d="M3 93.2H97" stroke="#fff" stroke-opacity=".7" stroke-width=".5" />
           <path d="M3 94H97" stroke="#000" stroke-opacity=".09" stroke-width="1.6" />
 
-          <path class="marker" d="M10 79C14 73 30 66 56 65C78 65 93 71 93 77C92 86 72 93 46 94C22 93 7 89 6 81C7 78 9 76 10 75.5" stroke-width="2.3" />
+          <path class="marker" pathLength="1" d="M10 79C14 73 30 66 56 65C78 65 93 71 93 77C92 86 72 93 46 94C22 93 7 89 6 81C7 78 9 76 10 75.5" stroke-width="2.3" />
         </svg>
       </div>
 
@@ -159,25 +163,25 @@
         </svg>
         <p class="photo-info">
           IMG_0047 · 18:00:45 ·
-          <span class="underlined">GPS TEACUP LN<svg class="marker" viewBox="0 0 38 4" preserveAspectRatio="none"><path d="M0 2.4C9 3.8 19 .8 38 2" /></svg></span>
+          <span class="underlined">GPS TEACUP LN<svg class="marker" viewBox="0 0 38 4" preserveAspectRatio="none"><path pathLength="1" d="M0 2.4C9 3.8 19 .8 38 2" /></svg></span>
         </p>
         <p class="photo-info camera">CAM LG-1865 · tagged @w.rabbit</p>
       </div>
 
       <div class="item note note-left">
-        <p class="paper">left at 6<br>on the dot</p>
+        <p class="paper"><span>left at 6<br>on the dot</span></p>
       </div>
 
       <div class="item note note-person">
-        <p class="paper">only one<br>person here</p>
+        <p class="paper"><span>only one<br>person here</span></p>
       </div>
 
       <div class="item note note-street">
-        <p class="paper">found<br>the street</p>
+        <p class="paper"><span>found<br>the street</span></p>
       </div>
 
       <div class="item note note-rang">
-        <p class="paper">who<br>rang?</p>
+        <p class="paper"><span>who<br>rang?</span></p>
       </div>
 
       <div class="item phone">
@@ -206,7 +210,7 @@
               <svg class="sound-wave" viewBox="0 0 120 24" preserveAspectRatio="none">
                 <path d="M3 8V16M6.4 2.5V21.5M9.8 1.5V22.5M13.2 5V19M16.6 11V13M20 6.5V17.5M23.4 6V18M26.8 9.5V14.5M30.2 9.5V14.5M33.6 9V15M37 9.5V14.5M40.4 4.5V19.5M43.8 2.5V21.5M47.2 5V19M50.6 11V13M54 5.5V18.5M57.4 3V21M60.8 5.5V18.5M64.2 10V14M67.6 9V15M71 10V14M74.4 8.5V15.5M77.8 5V19M81.2 6V18M84.6 10.5V13.5M88 5.5V18.5M91.4 1.5V22.5M94.8 3V21M98.2 8V16M101.6 9V15M105 7.5V16.5M108.4 9.5V14.5M111.8 9.5V14.5M115.2 7.5V16.5" />
               </svg>
-              <svg class="marker" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M4 41C9 23 26 7 53 5C76 7 96 26 99 51C98 76 82 91 54 96C27 95 8 79 0 58C-1 45 1 37 3 31" /></svg>
+              <svg class="marker" viewBox="0 0 100 100" preserveAspectRatio="none"><path pathLength="1" d="M4 41C9 23 26 7 53 5C76 7 96 26 99 51C98 76 82 91 54 96C27 95 8 79 0 58C-1 45 1 37 3 31" /></svg>
             </div>
 
             <div class="alert old">
@@ -357,31 +361,31 @@
               <ellipse cx="12" cy="3.3" rx="5" ry="1.7" fill="#e5484d" />
             </g>
           </symbol>
-          <path id="rabbit" d="M-60 338Q-110 267 -165 190Q-152 119 -134 38Q-149 -63 -168 -168Q-144 -251 -126 -346Q-90 -264 -50 -190Q-42 -90 -34 -8Q1 -3 36 -12Q49 -90 62 -184Q111 -256 160 -338Q175 -246 186 -160Q159 -56 136 36Q155 115 168 186Q118 269 64 338Q2 348 -60 338" />
+          <path id="rabbit" pathLength="1" d="M-60 338Q-110 267 -165 190Q-152 119 -134 38Q-149 -63 -168 -168Q-144 -251 -126 -346Q-90 -264 -50 -190Q-42 -90 -34 -8Q1 -3 36 -12Q49 -90 62 -184Q111 -256 160 -338Q175 -246 186 -160Q159 -56 136 36Q155 115 168 186Q118 269 64 338Q2 348 -60 338" />
         </defs>
 
         <use class="string-shadow" href="#rabbit" x="1.5" y="3" />
         <use class="string-line" href="#rabbit" />
-        <path class="string-line loose-ends" d="M-60 338C-74 352 -92 350 -100 366C-104 376 -96 384 -88 380M-60 338C-52 356 -64 366 -58 384" />
+        <path class="string-line loose-ends" pathLength="1" d="M-60 338C-74 352 -92 350 -100 366C-104 376 -96 384 -88 380M-60 338C-52 356 -64 366 -58 384" />
 
         <!-- a pin's tip is 12 across and 27 down from its corner -->
-        <use href="#pin" x="-72" y="311" width="24" height="30" />
-        <use href="#pin" x="-177" y="163" width="24" height="30" />
-        <use href="#pin" x="-146" y="11" width="24" height="30" />
-        <use href="#pin" x="-180" y="-195" width="24" height="30" />
-        <use href="#pin" x="-138" y="-373" width="24" height="30" />
-        <use href="#pin" x="-62" y="-217" width="24" height="30" />
-        <use href="#pin" x="-46" y="-35" width="24" height="30" />
-        <use href="#pin" x="24" y="-39" width="24" height="30" />
-        <use href="#pin" x="50" y="-211" width="24" height="30" />
-        <use href="#pin" x="148" y="-365" width="24" height="30" />
-        <use href="#pin" x="174" y="-187" width="24" height="30" />
-        <use href="#pin" x="124" y="9" width="24" height="30" />
-        <use href="#pin" x="156" y="159" width="24" height="30" />
-        <use href="#pin" x="52" y="311" width="24" height="30" />
+        <use class="pin" href="#pin" x="-72" y="311" width="24" height="30" />
+        <use class="pin" href="#pin" x="-177" y="163" width="24" height="30" />
+        <use class="pin" href="#pin" x="-146" y="11" width="24" height="30" />
+        <use class="pin" href="#pin" x="-180" y="-195" width="24" height="30" />
+        <use class="pin" href="#pin" x="-138" y="-373" width="24" height="30" />
+        <use class="pin" href="#pin" x="-62" y="-217" width="24" height="30" />
+        <use class="pin" href="#pin" x="-46" y="-35" width="24" height="30" />
+        <use class="pin" href="#pin" x="24" y="-39" width="24" height="30" />
+        <use class="pin" href="#pin" x="50" y="-211" width="24" height="30" />
+        <use class="pin" href="#pin" x="148" y="-365" width="24" height="30" />
+        <use class="pin" href="#pin" x="174" y="-187" width="24" height="30" />
+        <use class="pin" href="#pin" x="124" y="9" width="24" height="30" />
+        <use class="pin" href="#pin" x="156" y="159" width="24" height="30" />
+        <use class="pin" href="#pin" x="52" y="311" width="24" height="30" />
 
         <!-- nose -->
-        <use href="#pin" x="-17" y="222" width="34" height="42.5" />
+        <use class="pin" href="#pin" x="-17" y="222" width="34" height="42.5" />
       </svg>
     </div>
 
@@ -437,8 +441,12 @@
 
       <a class="start-stamp" href="case-01/">Start the case</a>
     </section>
+
+    <!-- the room before the lamp comes on -->
+    <div class="dark"></div>
   </main>
 
+  <script src="js/sound.js"></script>
   <script src="js/intro.js"></script>
 </body>
 </html>
