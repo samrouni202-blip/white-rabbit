@@ -1,0 +1,213 @@
+
+/* ---------- Page ---------- */
+
+:root {
+    --ink: #0c0e0c;
+    --paper: #eceeea;
+    --folder: #616361;
+    --red: #c22b31;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    overflow: hidden;
+    background: #0e100e;
+    color: var(--ink);
+    font-family: "JetBrains Mono", monospace;
+}
+
+
+/* ---------- Folder ---------- */
+
+/* Runs off the right and bottom of the screen on purpose. */
+.folder {
+    position: absolute;
+    top: 10vh;
+    right: -6vw;
+    bottom: -8vh;
+    left: 7vw;
+    background: var(--folder);
+    transform: rotate(-1deg);
+    transform-origin: top left;
+}
+
+.folder__tab {
+    position: absolute;
+    bottom: calc(100% - 2px);
+    left: 0;
+    box-sizing: border-box;
+    width: 270px;
+    height: 46px;
+    margin: 0;
+    padding: 15px 0 0 24px;
+    background: var(--folder);
+    color: var(--paper);
+    font-size: 17px;
+    font-weight: 700;
+    clip-path: polygon(0 0, 86% 0, 100% 100%, 0 100%);
+}
+
+.folder__sheet {
+    position: absolute;
+    top: 22px;
+    right: 0;
+    bottom: 0;
+    left: 20px;
+    padding: 7.5vh 12vw 0 6vw;
+    background: var(--paper);
+}
+
+.folder__name {
+    margin: 0;
+    padding-bottom: 14px;
+    border-bottom: 3px solid var(--ink);
+    font-size: max(17px, 1.7vw);
+    line-height: 1.2;
+}
+
+.folder__status {
+    margin: 8vh 0 0;
+    font: 500 max(16px, 1.35vw)/1.3 Archivo, sans-serif;
+}
+
+/* Only shows up if the desk didn't load. */
+.folder__retry {
+    margin-top: 20px;
+    padding: 13px 22px;
+    border: 0;
+    border-radius: 0;
+    background: var(--ink);
+    color: var(--paper);
+    font: 700 17px/1.2 Archivo, sans-serif;
+    cursor: pointer;
+}
+
+.folder__retry:hover {
+    background: var(--red);
+}
+
+.folder__retry:focus-visible {
+    outline: 3px solid var(--red);
+    outline-offset: 3px;
+}
+
+
+/* ---------- Tip ---------- */
+
+.tip {
+    margin: 8.5vh 0 0;
+    font-size: min(4.4vw, 7.8vh);
+    font-weight: 700;
+    line-height: 1.72;
+}
+
+.tip__line {
+    position: relative;
+    display: block;
+    width: max-content;
+}
+
+/* The black bar over each line. It shrinks to the right to show the words. */
+.tip__line::after {
+    content: "";
+    position: absolute;
+    top: 0.22em;
+    right: -0.14em;
+    left: -0.14em;
+    height: 1.26em;
+    background: var(--ink);
+    clip-path: polygon(0 3%, 100% 0, 99.7% 100%, 0.3% 97%);
+    transform: scaleX(0);
+    transform-origin: right;
+    animation: uncover 0.7s 0.2s cubic-bezier(0.6, 0, 0.3, 1) backwards;
+}
+
+.tip__line:nth-child(2)::after {
+    animation-delay: 0.7s;
+}
+
+.tip__line:nth-child(3)::after {
+    animation-delay: 1.2s;
+}
+
+/* loading.js adds this right before the desk opens. */
+.tip--covered .tip__line::after {
+    animation: cover 0.4s cubic-bezier(0.6, 0, 0.3, 1) forwards;
+}
+
+@keyframes uncover {
+    from {
+        transform: scaleX(1);
+    }
+}
+
+@keyframes cover {
+    to {
+        transform: scaleX(1);
+    }
+}
+
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 700px) {
+    .folder {
+        top: 15vh;
+        left: 3vw;
+    }
+
+    .folder__tab {
+        width: 190px;
+        height: 38px;
+        padding: 12px 0 0 16px;
+        font-size: 15px;
+    }
+
+    .folder__sheet {
+        top: 16px;
+        left: 12px;
+        padding: 5vh 11vw 0 5vw;
+    }
+
+    .tip {
+        margin-top: 9vh;
+        font-size: min(5.8vw, 7.8vh);
+    }
+}
+
+
+/* ---------- Short screens, like a phone on its side ---------- */
+
+@media (max-height: 480px) {
+    .folder__sheet {
+        padding-top: 3vh;
+    }
+
+    .tip,
+    .folder__status {
+        margin-top: 4vh;
+    }
+
+    .folder__retry {
+        margin-top: 10px;
+        padding: 9px 18px;
+    }
+}
+
+
+/* ---------- Less motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .tip__line::after,
+    .tip--covered .tip__line::after {
+        animation: none;
+    }
+}
+
+
+
