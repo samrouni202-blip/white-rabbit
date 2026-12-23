@@ -1,0 +1,30 @@
+Every sound here is CC0 (public domain). Free to use, no credit needed.
+We trimmed them and changed the volume. watch.wav is also slowed down.
+
+lamp.wav
+  "Interface Sounds" by Kenney
+  https://opengameart.org/content/interface-sounds
+
+paper.wav
+  "54 Casino sound effects" by Kenney
+  https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+
+slide.wav
+  "Various Paper Sound Effects"
+  https://opengameart.org/content/various-paper-sound-effects
+
+pin.wav, stamp.wav, watch.wav
+  "50 RPG sound effects" by Kenney
+  https://opengameart.org/content/50-rpg-sound-effects
+
+pencil.wav, bar.wav
+  "Pencil Sounds"
+  https://opengameart.org/content/pencil-sounds
+
+tick.wav
+  "Ticking Clock"
+  https://opengameart.org/content/ticking-clock
+
+drone.wav
+  "Dark Ambient Drone"
+  https://opengameart.org/content/dark-ambient-drone
