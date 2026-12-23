@@ -35,6 +35,7 @@ body {
 .top-bar {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   box-sizing: border-box;
   height: var(--bar-height);
   padding: 0 3vw;
@@ -46,11 +47,37 @@ body {
   font-weight: 700;
 }
 
+.intro-buttons {
+  white-space: nowrap;
+}
+
+.intro-buttons button {
+  margin-left: 28px;
+  padding: 10px 0;
+  border: 0;
+  background: none;
+  color: var(--white);
+  font: 600 15px Archivo, sans-serif;
+  cursor: pointer;
+}
+
+.intro-buttons button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.intro-buttons button:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 4px;
+}
+
 /* desk */
 
-/* Drawn at 1440 x 835. --u is one pixel of that drawing, so it all scales together. */
+/* Drawn at 1440 x 835. --u is one pixel of that drawing, so it all scales together.
+   --shift moves everything right on wide screens, to keep it centered. */
 .desk {
   --u: min(100vw / 1440, (100vh - var(--bar-height)) / 835);
+  --shift: clamp(0px, 50vw - 720 * var(--u), 160 * var(--u));
   position: relative;
   min-height: calc(100vh - var(--bar-height));
   overflow: hidden;
@@ -71,7 +98,7 @@ body {
   top: 50%;
   left: 50%;
   isolation: isolate;
-  transform: scale(0.98) translateX(calc(-268 * var(--u)));
+  transform: translateX(var(--shift)) scale(0.98) translateX(calc(-268 * var(--u)));
 }
 
 .board p {
@@ -372,6 +399,12 @@ body {
   font: 21cqi/0.9 "Reenie Beanie", cursive;
   white-space: nowrap;
   clip-path: polygon(0 3%, 22% 0, 60% 2%, 100% 0, 98% 46%, 100% 97%, 70% 100%, 31% 98%, 1% 100%, 2% 52%);
+}
+
+/* intro.js puts every letter in one of these */
+.letter {
+  display: inline-block;
+  white-space: pre;
 }
 
 /* tape */
@@ -743,12 +776,17 @@ body {
   stroke-width: 1.7;
 }
 
+.pin {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
 /* case file */
 
 .case-file {
   position: absolute;
   top: calc(50% - 392 * var(--u));
-  left: calc(50% + 218 * var(--u));
+  left: calc(50% + 218 * var(--u) + var(--shift));
   z-index: 1;
   width: calc(462 * var(--u));
   aspect-ratio: 462 / 784;
@@ -778,6 +816,12 @@ body {
 
 .redactions {
   fill: var(--ink);
+}
+
+/* the bars slide out from the left */
+.redactions path {
+  transform-box: fill-box;
+  transform-origin: left;
 }
 
 .start-stamp {
@@ -812,9 +856,40 @@ body {
   outline-offset: 3px;
 }
 
+/* lamp */
+
+/* In CSS so the desk is already dark on the first frame, before intro.js loads. */
+.dark {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: var(--black);
+  pointer-events: none;
+  animation: lamp-on 1.25s forwards;
+}
+
+@keyframes lamp-on {
+  0% { opacity: 1; animation-timing-function: step-end; }
+  40% { opacity: 0.4; animation-timing-function: step-end; }
+  50% { opacity: 0.85; animation-timing-function: step-end; }
+  57% { opacity: 0.25; animation-timing-function: step-end; }
+  62% { opacity: 1; animation-timing-function: ease-out; }
+  100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dark {
+    display: none;
+  }
+}
+
 /* phones: the board moves up and the case file goes under it */
 
 @media (max-width: 700px) {
+  .intro-buttons button {
+    margin-left: 16px;
+  }
+
   .desk {
     --u: calc(100vw / 860);
   }
