@@ -1,0 +1,134 @@
+:root {
+  --black: #050605;
+  --ink: #0c0e0c;
+  --paper: #eceeea;
+  --line: #232a23;
+  --white: #f4f6f4;
+  --red: #d0353b;
+  --red-dark: #c22b31;
+  --bar-height: 65px;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background: var(--black);
+  color: var(--white);
+  font-family: Archivo, sans-serif;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* top bar */
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--bar-height);
+  padding: 0 3vw;
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* desk */
+
+/* Drawn at 1440 x 835. --u is one pixel of that drawing, so it all scales together. */
+.desk {
+  --u: min(100vw / 1440, (100vh - var(--bar-height)) / 835);
+  position: relative;
+  min-height: calc(100vh - var(--bar-height));
+  overflow: hidden;
+  background: #111311;
+}
+
+/* case file */
+
+.case-file {
+  position: absolute;
+  top: calc(50% - 392 * var(--u));
+  left: calc(50% + 218 * var(--u));
+  width: calc(462 * var(--u));
+  aspect-ratio: 462 / 784;
+  container-type: inline-size;
+  transform: rotate(1deg);
+}
+
+.case-file svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.case-file text {
+  fill: var(--ink);
+}
+
+.case-file .typed {
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 700;
+}
+
+.case-file .tab {
+  fill: var(--paper);
+}
+
+.redactions {
+  fill: var(--ink);
+}
+
+.start-stamp {
+  position: absolute;
+  top: 73.5%;
+  left: 14%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 67%;
+  height: 11.6%;
+  border: 1.1cqi solid var(--red);
+  color: var(--red-dark);
+  font-size: 8cqi;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  transform: rotate(-3deg);
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.start-stamp:hover {
+  border-color: var(--red-dark);
+  background: var(--red-dark);
+  color: var(--white);
+}
+
+.start-stamp:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* phones */
+
+@media (max-width: 700px) {
+  .case-file {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: auto;
+    margin: 26px 4vw;
+  }
+}
