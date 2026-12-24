@@ -1,0 +1,958 @@
+/* ---------- Page ---------- */
+
+:root {
+    --black: #050605;
+    --ink: #0c0e0c;
+    --paper: #eceeea;
+    --white: #f4f6f4;
+    --folder: #616361;
+    --folder-dark: #4c4e4c;
+    --grey: #7b817a;
+    --marker: #e5484d;
+    --pen: #d0353b;
+    --red: #c22b31;
+    --mono: "JetBrains Mono", monospace;
+    --bar-height: 65px;
+}
+
+body {
+    margin: 0;
+    background: var(--black);
+    color: var(--ink);
+    font-family: Archivo, sans-serif;
+}
+
+body:has(dialog[open]) {
+    overflow: hidden;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+    margin: 0;
+    padding: 0;
+}
+
+ul {
+    list-style: none;
+}
+
+button {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.drawings {
+    position: absolute;
+    width: 0;
+    height: 0;
+}
+
+
+/* ---------- Top bar ---------- */
+
+.bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    height: var(--bar-height);
+    padding: 0 3vw;
+    border-bottom: 1px solid #232a23;
+    color: var(--white);
+    font-size: 15px;
+}
+
+.bar__back {
+    padding: 12px 0;
+    color: inherit;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.bar__back:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.bar__back:focus-visible {
+    outline: 2px solid var(--white);
+    outline-offset: 4px;
+}
+
+.bar__title {
+    color: #c9cdc7;
+    font-size: inherit;
+    font-weight: 500;
+}
+
+
+/* ---------- Table ---------- */
+
+/* Drawn at 1440 x 835. --u is one pixel of that drawing, same as on the desk. */
+.table {
+    --u: min(100vw / 1440, (100vh - var(--bar-height)) / 835);
+    position: relative;
+    height: calc(100vh - var(--bar-height));
+    overflow: hidden;
+}
+
+.table::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse 88% 84% at 50% 42%, transparent 46%, rgb(0 0 0 / 0.5) 80%, rgb(0 0 0 / 0.78)),
+        url("../images/wood-1.webp") 0 0 / 260px,
+        url("../images/wood-2.webp") 0 0 / 300px,
+        url("../images/wood-3.webp") 0 0 / 340px,
+        #131313;
+    filter: grayscale(1);
+}
+
+/* 0,0 is the middle of the table. */
+.table__items {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+}
+
+.folder {
+    position: absolute;
+    top: calc(-352 * var(--u));
+    left: calc(-672 * var(--u));
+    width: calc(706 * var(--u));
+    height: calc(722 * var(--u));
+    background: linear-gradient(var(--folder-dark), var(--folder-dark)) 50% 0 / 2px 100% no-repeat var(--folder);
+    box-shadow: 3px 5px 0 rgb(0 0 0 / 0.6);
+    transform: rotate(-1.2deg);
+}
+
+.folder__tab {
+    position: absolute;
+    bottom: calc(100% - 1px);
+    left: 0;
+    box-sizing: border-box;
+    width: calc(230 * var(--u));
+    padding: calc(12 * var(--u)) 0 calc(9 * var(--u)) calc(22 * var(--u));
+    background: var(--folder);
+    color: var(--paper);
+    font: 700 max(12px, 16 * var(--u))/1.2 var(--mono);
+    clip-path: polygon(0 0, 87% 0, 100% 100%, 0 100%);
+}
+
+
+/* ---------- Things on the table ---------- */
+
+.object {
+    position: absolute;
+    top: calc(var(--y) * var(--u));
+    left: calc(var(--x) * var(--u));
+    width: calc(var(--w) * var(--u));
+    transform: rotate(var(--turn));
+}
+
+.object--briefing {
+    --x: -640;
+    --y: -316;
+    --w: 330;
+    --turn: -2deg;
+}
+
+.object--receipt {
+    --x: -248;
+    --y: -330;
+    --w: 232;
+    --turn: 2.4deg;
+}
+
+.object--photo {
+    --x: -622;
+    --y: 72;
+    --w: 326;
+    --turn: 2.2deg;
+}
+
+.object--note {
+    --x: -262;
+    --y: 88;
+    --w: 262;
+    --turn: -2.6deg;
+}
+
+.object--laptop {
+    --x: 84;
+    --y: -150;
+    --w: 584;
+    --turn: 1deg;
+}
+
+/* Everything inside is sized in cqi, so the same item works small and close up. */
+.object__item,
+.closeup__item {
+    display: block;
+    container-type: inline-size;
+}
+
+.object__item {
+    transition: box-shadow 0.15s;
+}
+
+.object:hover .object__item,
+.object--next .object__item {
+    box-shadow: 0 0 0 calc(5 * var(--u)) var(--marker);
+}
+
+.object:focus-visible {
+    outline: 3px solid var(--white);
+    outline-offset: 6px;
+}
+
+
+/* ---------- Briefing card ---------- */
+
+.card {
+    display: block;
+    box-sizing: border-box;
+    height: 112cqi;
+    padding: 8cqi;
+    background: var(--paper);
+}
+
+.card__title,
+.card__text,
+.card__link {
+    display: block;
+}
+
+.card__title {
+    padding-bottom: 4cqi;
+    border-bottom: 1cqi solid var(--ink);
+    font: 700 10.5cqi/1.1 var(--mono);
+    letter-spacing: -0.04em;
+}
+
+.card__text {
+    margin-top: 5cqi;
+    font-size: 7.2cqi;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.card__link {
+    margin-top: 5cqi;
+    font-size: 5.6cqi;
+    font-weight: 600;
+    line-height: 1.3;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+
+/* ---------- Receipt ---------- */
+
+.receipt {
+    display: block;
+    padding: 9cqi 8cqi 12cqi;
+    background: #f8f9f7;
+    font: 400 6.3cqi/1.4 var(--mono);
+    clip-path: polygon(0 0, 100% 0, 100% 98%, 95% 100%, 90% 98%, 85% 100%, 80% 98%, 75% 100%, 70% 98%, 65% 100%, 60% 98%, 55% 100%, 50% 98%, 45% 100%, 40% 98%, 35% 100%, 30% 98%, 25% 100%, 20% 98%, 15% 100%, 10% 98%, 5% 100%, 0 98%);
+}
+
+.receipt__name {
+    display: block;
+    margin-bottom: 2cqi;
+    font: 900 12.5cqi/0.95 Archivo, sans-serif;
+    font-stretch: 66%;
+}
+
+.receipt__row {
+    display: flex;
+    justify-content: space-between;
+    gap: 3cqi;
+    width: 100%;
+}
+
+.receipt__row--total {
+    font-weight: 700;
+}
+
+.receipt__line {
+    display: block;
+    margin: 4cqi 0;
+    border-top: 0.8cqi dashed var(--ink);
+}
+
+
+/* ---------- Photo ---------- */
+
+.photo {
+    display: block;
+    padding: 4cqi 4cqi 3.2cqi;
+    background: #f8f9f7;
+}
+
+.photo__picture {
+    position: relative;
+    display: block;
+    height: 66cqi;
+}
+
+.photo__drawing {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.photo__caption {
+    display: block;
+    margin-top: 2.8cqi;
+    font: 700 5cqi/1.2 var(--mono);
+}
+
+.photo__spot {
+    position: absolute;
+}
+
+.photo__spot--rabbit {
+    top: 11%;
+    left: 24%;
+    width: 29%;
+    height: 68%;
+}
+
+.photo__spot--lamp {
+    top: 20%;
+    left: 73%;
+    width: 11%;
+    height: 58%;
+}
+
+.photo__spot--sign {
+    top: 4%;
+    left: 3%;
+    width: 24%;
+    height: 12%;
+}
+
+.photo__spot--clock {
+    top: 88%;
+    left: 74%;
+    width: 23%;
+    height: 9%;
+}
+
+
+/* ---------- Note ---------- */
+
+.note {
+    display: block;
+    box-sizing: border-box;
+    height: 98cqi;
+    padding: 7cqi 9cqi;
+    background: #d9dcd7;
+    font: 400 14.5cqi/1.02 "Reenie Beanie", cursive;
+    white-space: nowrap;
+    clip-path: polygon(0 2%, 8% 0, 16% 2%, 24% 0, 32% 2%, 40% 0, 48% 2%, 56% 0, 64% 2%, 72% 0, 80% 2%, 88% 0, 96% 2%, 100% 0, 100% 100%, 0 100%);
+}
+
+.note__title {
+    display: block;
+    margin-bottom: 4cqi;
+    font-size: 15.5cqi;
+    text-decoration: underline;
+    text-decoration-thickness: 0.8cqi;
+    text-underline-offset: 1.5cqi;
+}
+
+.note__name {
+    display: block;
+    width: max-content;
+    padding-right: 3cqi;
+}
+
+
+/* ---------- Laptop ---------- */
+
+.laptop {
+    position: relative;
+    display: block;
+    height: calc(392 * var(--u));
+    border-radius: calc(16 * var(--u));
+    background: #7b7e7b;
+    box-shadow:
+        inset 0 calc(-7 * var(--u)) 0 var(--folder),
+        3px 6px 0 rgb(0 0 0 / 0.6);
+}
+
+.laptop__sticker {
+    position: absolute;
+    top: calc(28 * var(--u));
+    right: calc(30 * var(--u));
+    width: calc(104 * var(--u));
+}
+
+.laptop__label {
+    position: absolute;
+    bottom: calc(34 * var(--u));
+    left: calc(28 * var(--u));
+    padding: calc(17 * var(--u)) calc(26 * var(--u));
+    background: var(--marker);
+    font-size: max(16px, 24 * var(--u));
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    transition: background-color 0.15s, color 0.15s;
+}
+
+.object:hover .laptop__label {
+    background: var(--ink);
+    color: var(--white);
+}
+
+
+/* ---------- Alice ---------- */
+
+.alice {
+    position: absolute;
+    z-index: 1;
+    top: calc(-338 * var(--u));
+    left: calc(118 * var(--u));
+    box-sizing: border-box;
+    width: calc(512 * var(--u));
+    padding: calc(22 * var(--u)) calc(26 * var(--u));
+    background: var(--white);
+    box-shadow: 4px 6px 0 #000;
+}
+
+.alice__name {
+    margin-bottom: 7px;
+    color: var(--red);
+    font: 700 15px/1.2 var(--mono);
+}
+
+.alice__title {
+    margin-bottom: 8px;
+    font: 700 max(18px, 27 * var(--u))/1.15 var(--mono);
+    letter-spacing: -0.03em;
+}
+
+.alice__text {
+    font-size: max(14px, 21 * var(--u));
+    font-weight: 600;
+    line-height: 1.38;
+}
+
+.alice__arrow {
+    position: absolute;
+    fill: none;
+    stroke: var(--white);
+    stroke-width: 4;
+}
+
+.alice__arrow--left {
+    top: 50%;
+    right: 100%;
+    width: calc(74 * var(--u));
+    height: 26px;
+    margin-top: -13px;
+}
+
+.alice__arrow--down {
+    top: calc(100% + 4 * var(--u));
+    left: calc(56 * var(--u));
+    display: none;
+    width: 26px;
+    height: calc(58 * var(--u));
+}
+
+.alice--points-down .alice__arrow--left {
+    display: none;
+}
+
+.alice--points-down .alice__arrow--down {
+    display: block;
+}
+
+
+/* ---------- Close-ups ---------- */
+
+.closeup {
+    position: fixed;
+    inset: var(--bar-height) 0 0;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: rgb(5 6 5 / 0.95);
+    color: var(--ink);
+    overflow-y: auto;
+    animation: fade-in 0.22s ease-out;
+}
+
+.closeup::backdrop {
+    background: none;
+}
+
+.closeup h2:focus {
+    outline: none;
+}
+
+.closeup button:focus-visible {
+    outline: 3px solid var(--white);
+    outline-offset: 3px;
+}
+
+.closeup__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 6vw;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 100%;
+    padding: 34px 8vw 34px 9vw;
+}
+
+.closeup__item {
+    justify-self: end;
+    transform: rotate(-1.5deg);
+}
+
+.closeup__item--receipt {
+    width: min(360px, 50vh);
+}
+
+.closeup__item--photo {
+    width: min(560px, 42vw, 78vh);
+}
+
+.closeup__item--note {
+    width: min(430px, 64vh);
+}
+
+.closeup__text {
+    color: var(--white);
+}
+
+.closeup__text h2 {
+    font: 700 clamp(28px, 2.9vw, 42px)/1.1 var(--mono);
+    letter-spacing: -0.045em;
+}
+
+.closeup__text h2 + p {
+    margin-top: 12px;
+    color: #d3d7d1;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.45;
+}
+
+.closeup__text ul {
+    max-width: 480px;
+    margin-top: 26px;
+    border-bottom: 1.5px solid var(--grey);
+}
+
+.closeup__text li {
+    padding: 14px 0;
+    border-top: 1.5px solid var(--grey);
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.38;
+}
+
+.closeup__alice {
+    box-sizing: border-box;
+    max-width: 480px;
+    margin-top: 22px;
+    padding: 14px 18px;
+    background: var(--white);
+    color: var(--ink);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.closeup__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 28px;
+    margin-top: 28px;
+}
+
+.button {
+    padding: 17px 26px;
+    background: var(--marker);
+    color: var(--ink);
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.button:hover {
+    background: var(--white);
+}
+
+.text-button {
+    padding: 14px 0;
+    font-size: 17px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+}
+
+
+/* ---------- Circling ---------- */
+
+.clue {
+    position: relative;
+    cursor: crosshair;
+}
+
+.photo__spot.clue {
+    position: absolute;
+}
+
+.receipt__row.clue:hover {
+    background: #e0e4de;
+}
+
+.note__name.clue:hover {
+    background: #c6cac4;
+}
+
+.clue--circled.clue:hover {
+    background: none;
+}
+
+.clue__ring {
+    position: absolute;
+    top: -1.2cqi;
+    left: -5cqi;
+    display: none;
+    width: calc(100% + 10cqi);
+    height: calc(100% + 2.2cqi);
+    overflow: visible;
+    fill: none;
+    stroke: var(--pen);
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    pointer-events: none;
+}
+
+.photo__spot .clue__ring {
+    top: -5%;
+    left: -5%;
+    width: 110%;
+    height: 110%;
+    stroke-width: 4.5;
+}
+
+.clue--circled .clue__ring {
+    display: block;
+    animation: draw-ring 0.32s ease-out;
+}
+
+/* Keeps the line the same thickness however far the ring is stretched. */
+#ring {
+    overflow: visible;
+}
+
+#ring path {
+    vector-effect: non-scaling-stroke;
+}
+
+@keyframes draw-ring {
+    from {
+        clip-path: inset(-20px 100% -20px -20px);
+    }
+
+    to {
+        clip-path: inset(-20px);
+    }
+}
+
+
+/* ---------- Briefing ---------- */
+
+.briefing {
+    box-sizing: border-box;
+    width: min(1080px, 86vw);
+    min-height: calc(100% - 34px);
+    margin: 34px 0 0 7vw;
+    padding: 42px 5vw 44px 4.5vw;
+    background: var(--paper);
+}
+
+.briefing__top {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 12px;
+    border-bottom: 3px solid var(--ink);
+    font: 700 17px/1.3 var(--mono);
+}
+
+.briefing__title {
+    max-width: 19em;
+    margin-top: 30px;
+    font: 700 clamp(29px, 3.5vw, 50px)/1.1 var(--mono);
+    letter-spacing: -0.05em;
+}
+
+.briefing__text {
+    max-width: 660px;
+    margin-top: 18px;
+    font-size: 19px;
+    line-height: 1.5;
+}
+
+.briefing__columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5vw;
+    margin-top: 30px;
+}
+
+.briefing h3 {
+    margin-bottom: 14px;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+
+.briefing li {
+    padding: 11px 0;
+    border-top: 1.5px solid var(--ink);
+    font-size: 17px;
+    line-height: 1.42;
+}
+
+.briefing__help {
+    margin-top: 14px;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.briefing .button {
+    margin-top: 26px;
+}
+
+.briefing .button:hover {
+    background: var(--ink);
+    color: var(--white);
+}
+
+.briefing .button:focus-visible {
+    outline-color: var(--red);
+}
+
+
+/* ---------- Phones, tablets and short screens ---------- */
+
+/* Same things, moved into one tall column that scrolls. Drawn 390 wide. */
+@media (max-width: 900px), (max-height: 600px) {
+    :root {
+        --bar-height: 56px;
+    }
+
+    .bar {
+        padding: 0 16px;
+    }
+
+    .table {
+        --u: calc(min(100vw, 560px) / 390);
+        height: auto;
+        min-height: calc(100vh - var(--bar-height));
+    }
+
+    .table__items {
+        position: relative;
+        top: 0;
+        left: 0;
+        width: calc(390 * var(--u));
+        margin: 0 auto;
+    }
+
+    .table__case {
+        position: relative;
+        height: calc(870 * var(--u));
+    }
+
+    .alice {
+        position: relative;
+        top: 0;
+        left: 0;
+        width: auto;
+        margin: 12px 12px 0;
+        padding: 14px 16px;
+    }
+
+    .alice__name {
+        margin-bottom: 4px;
+        font-size: 14px;
+    }
+
+    .alice__title {
+        margin-bottom: 4px;
+        font-size: 19px;
+    }
+
+    .alice__text {
+        font-size: 16px;
+    }
+
+    .alice .alice__arrow {
+        display: none;
+    }
+
+    .folder {
+        top: calc(50 * var(--u));
+        left: calc(8 * var(--u));
+        width: calc(410 * var(--u));
+        height: calc(500 * var(--u));
+    }
+
+    .object--briefing {
+        --x: 22;
+        --y: 72;
+        --w: 186;
+    }
+
+    .object--receipt {
+        --x: 228;
+        --y: 68;
+        --w: 146;
+    }
+
+    .object--photo {
+        --x: 20;
+        --y: 318;
+        --w: 200;
+    }
+
+    .object--note {
+        --x: 232;
+        --y: 344;
+        --w: 146;
+    }
+
+    .object--laptop {
+        --x: 20;
+        --y: 606;
+        --w: 350;
+    }
+
+    .laptop {
+        height: calc(236 * var(--u));
+    }
+
+    .laptop__sticker {
+        top: 18px;
+        right: 20px;
+        width: 70px;
+    }
+
+    .laptop__label {
+        bottom: 22px;
+        left: 18px;
+        padding: 14px 20px;
+        font-size: 20px;
+    }
+
+    .closeup__inner {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 26px;
+        align-content: start;
+        padding: 26px 20px 30px;
+    }
+
+    .closeup__item {
+        justify-self: start;
+    }
+
+    .closeup__item--receipt,
+    .closeup__item--note {
+        width: 220px;
+    }
+
+    .closeup__item--photo {
+        width: min(300px, 78vw);
+    }
+
+    .closeup__text h2 + p,
+    .closeup__text li,
+    .closeup__alice {
+        font-size: 17px;
+    }
+
+    .closeup__text ul {
+        margin-top: 18px;
+    }
+
+    .closeup__text li {
+        padding: 11px 0;
+    }
+
+    .closeup__alice {
+        margin-top: 16px;
+        padding: 11px 14px;
+    }
+
+    .briefing {
+        width: auto;
+        min-height: calc(100% - 16px);
+        margin: 16px 0 0 12px;
+        padding: 24px 18px 30px;
+    }
+
+    .briefing__top {
+        font-size: 15px;
+    }
+
+    .briefing__title {
+        margin-top: 20px;
+    }
+
+    .briefing__text {
+        margin-top: 14px;
+        font-size: 17px;
+    }
+
+    .briefing__columns {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        margin-top: 22px;
+    }
+}
+
+
+/* ---------- Less motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .closeup,
+    .clue--circled .clue__ring {
+        animation: none;
+    }
+}
+
+
+

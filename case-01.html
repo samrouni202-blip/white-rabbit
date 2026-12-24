@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The Tea Party | White Rabbit</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;700&family=Reenie+Beanie&display=swap">
+    <link rel="stylesheet" href="css/case.css">
+    <script src="js/case-01.js" defer></script>
+</head>
+<body>
+    <!-- Drawings that are used more than once -->
+    <svg class="drawings" aria-hidden="true">
+        <pattern id="dots" width="1.5" height="1.5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+            <circle cx="0.75" cy="0.75" r="0.34" fill="#101310" />
+        </pattern>
+
+        <symbol id="ring" viewBox="0 0 200 60" preserveAspectRatio="none">
+            <path d="M22 7C70 0 150 -1 187 5C202 10 201 49 189 54C150 61 48 61 11 55C-2 50 -1 13 9 8C30 2 62 2 96 4" />
+        </symbol>
+
+        <symbol id="last-photo" viewBox="0 0 100 80" preserveAspectRatio="none">
+            <rect width="100" height="80" fill="#1c201c" />
+            <path d="M66 60V30H76V24H86V34H100V62Z" fill="#363b36" />
+            <path d="M79 29h3v4h-3zM70 36h3v4h-3zM91 40h3v4h-3z" fill="#c9cdc7" />
+            <path d="M0 0H66V60L0 66Z" fill="#c2c6c0" />
+            <path d="M6 25h9M13 30h9M3 47h9M10 52h9M55 11h8M50 16h9M56 45h8M53 50h8M4 58h8" stroke="#969c95" />
+            <path d="M0 66L66 60L100 62V80H0Z" fill="#7b817a" />
+            <path d="M0 71L68 63.6L100 66" fill="none" stroke="#4a4f4a" />
+
+            <!-- Street lamp -->
+            <path d="M84.5 63V17H77" fill="none" stroke="#0c0e0c" stroke-width="1.7" />
+            <path d="M73.5 17H80L79 20H74.5Z" fill="#0c0e0c" />
+            <path d="M74.5 20H79V21.6H74.5Z" fill="#f4f6f4" />
+
+            <!-- The Rabbit -->
+            <path d="M24 64C24 55 27 50 32 47.5C29 44 29 39 32 35.5C28 30 24 21 25 13C26 9.5 29.5 10 31.3 14C34 20 36 27 37 33C37.3 26 38.5 17 42 11C44 8 47.3 9.5 47 13.5C46.5 21 44.3 29 42 34C46.5 34.5 50 37.5 51 41.5C52 45.5 49.8 48.8 45.5 49.4C48.5 51.5 51.5 55 52.5 61.4Z" fill="#1c201c" />
+
+            <!-- Street sign -->
+            <g transform="translate(-1 -1.5) rotate(-1 14 9)">
+                <rect x="3.5" y="4.6" width="23" height="7.8" fill="#f4f6f4" stroke="#0c0e0c" stroke-width="0.9" />
+                <text x="15" y="9.7" text-anchor="middle" font-family="Archivo, sans-serif" font-size="3.3" font-weight="800" word-spacing="0.8" fill="#0c0e0c">TEACUP LN</text>
+            </g>
+
+            <rect width="100" height="80" fill="url(#dots)" opacity="0.34" />
+            <text x="96" y="76.5" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="3.6" font-weight="700" fill="#f4f6f4">18:00:45</text>
+        </symbol>
+    </svg>
+
+    <header class="bar">
+        <a class="bar__back" href="desk.html">Back to all cases</a>
+        <h1 class="bar__title">The Tea Party</h1>
+    </header>
+
+    <main class="table">
+        <div class="table__items">
+            <!-- case-01.js changes what Alice says as you look at things -->
+            <div class="alice" id="alice" role="status">
+                <svg class="alice__arrow alice__arrow--left" viewBox="0 0 74 26" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M74 13H4M16 2L4 13L16 24" />
+                </svg>
+                <svg class="alice__arrow alice__arrow--down" viewBox="0 0 26 58" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M13 0V54M2 42L13 54L24 42" />
+                </svg>
+                <p class="alice__name">Alice</p>
+                <p class="alice__title" id="alice-title">Click anything in the folder</p>
+                <p class="alice__text" id="alice-text">You can pick up everything in here and look at it properly. Start with the receipt.</p>
+            </div>
+
+            <div class="table__case">
+                <div class="folder" aria-hidden="true">
+                    <span class="folder__tab">CASE 01</span>
+                </div>
+
+                <button class="object object--briefing" type="button" data-opens="briefing" aria-label="Read the briefing">
+                    <span class="object__item">
+                        <span class="card">
+                            <span class="card__title">Briefing</span>
+                            <span class="card__text">Find out who the White Rabbit had tea with.</span>
+                            <span class="card__link">Read it again</span>
+                        </span>
+                    </span>
+                </button>
+
+                <button class="object object--receipt" id="receipt-button" type="button" data-opens="receipt" aria-label="Look at the receipt">
+                    <span class="object__item">
+                        <span class="receipt">
+                            <span class="receipt__name">Mad Tea Party</span>
+                            <span class="receipt__row">7 Teacup Lane</span>
+                            <span class="receipt__line"></span>
+                            <span class="receipt__row"><span>4 May</span><span>18:00</span></span>
+                            <span class="receipt__row"><span>Table</span><span>7</span></span>
+                            <span class="receipt__row"><span>Guests</span><span>2</span></span>
+                            <span class="receipt__line"></span>
+                            <span class="receipt__row"><span>2 pots of tea</span><span>6.00</span></span>
+                            <span class="receipt__row"><span>2 jam tarts</span><span>3.50</span></span>
+                            <span class="receipt__line"></span>
+                            <span class="receipt__row receipt__row--total"><span>Total</span><span>9.50</span></span>
+                        </span>
+                    </span>
+                </button>
+
+                <button class="object object--photo" type="button" data-opens="photo" aria-label="Look at the last photo">
+                    <span class="object__item">
+                        <span class="photo">
+                            <span class="photo__picture">
+                                <svg class="photo__drawing"><use href="#last-photo" /></svg>
+                            </span>
+                            <span class="photo__caption">Teacup Lane, 4 May</span>
+                        </span>
+                    </span>
+                </button>
+
+                <button class="object object--note" type="button" data-opens="note" aria-label="Look at the Rabbit’s note">
+                    <span class="object__item">
+                        <span class="note">
+                            <span class="note__title">who I told:</span>
+                            <span class="note__name">the Hatter</span>
+                            <span class="note__name">the Dormouse</span>
+                            <span class="note__name">the Knave</span>
+                            <span class="note__name">the Duchess</span>
+                        </span>
+                    </span>
+                </button>
+
+                <button class="object object--laptop" id="laptop" type="button">
+                    <span class="laptop">
+                        <svg class="laptop__sticker" viewBox="0 0 100 60" aria-hidden="true">
+                            <path d="M6 8H94V52H6Z" fill="#eceeea" />
+                            <path d="M14 18H70M14 29H86M14 40H56" stroke="#0c0e0c" stroke-width="7" />
+                        </svg>
+                        <span class="laptop__label">Open laptop</span>
+                    </span>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <dialog class="closeup" id="briefing" aria-labelledby="briefing-title">
+        <div class="briefing">
+            <p class="briefing__top"><span>Briefing</span><span>Case 01</span></p>
+            <h2 class="briefing__title" id="briefing-title" tabindex="-1" autofocus>Find out who the White Rabbit had tea with.</h2>
+            <p class="briefing__text">The Rabbit hasn’t been seen since tea on 4 May. Mary Ann, who looks after the Rabbit’s house, asked us to look into it. The café’s receipt says two guests, and nobody will say they were the second one.</p>
+
+            <div class="briefing__columns">
+                <section>
+                    <h3>What you’re looking for</h3>
+                    <ul>
+                        <li>Something that puts one person at that table.</li>
+                        <li>For everyone else, a witness who saw them somewhere else.</li>
+                    </ul>
+                </section>
+                <section>
+                    <h3>How we work</h3>
+                    <ul>
+                        <li>Only use what’s public. Never log in as someone else.</li>
+                        <li>What people say about themselves isn’t proof. Find a second source.</li>
+                        <li>Always write down where you found it.</li>
+                    </ul>
+                </section>
+            </div>
+
+            <p class="briefing__help">Alice will walk you through this one. After that, you’re on your own.</p>
+            <button class="button" type="button" data-close>See what’s in the case</button>
+        </div>
+    </dialog>
+
+    <dialog class="closeup" id="receipt" aria-labelledby="receipt-title">
+        <div class="closeup__inner">
+            <div class="closeup__item closeup__item--receipt">
+                <div class="receipt">
+                    <span class="receipt__name">Mad Tea Party</span>
+                    <button class="receipt__row clue" type="button" data-clue="address">
+                        <span>7 Teacup Lane</span>
+                        <svg class="clue__ring" aria-hidden="true"><use href="#ring" /></svg>
+                    </button>
+                    <span class="receipt__line"></span>
+                    <button class="receipt__row clue" type="button" data-clue="time">
+                        <span>4 May</span><span>18:00</span>
+                        <svg class="clue__ring" aria-hidden="true"><use href="#ring" /></svg>
+                    </button>
+                    <button class="receipt__row clue" type="button" data-clue="table">
+                        <span>Table</span><span>7</span>
+                        <svg class="clue__ring" aria-hidden="true"><use href="#ring" /></svg>
+                    </button>
+                    <button class="receipt__row clue" type="button" data-clue="guests">
+                        <span>Guests</span><span>2</span>
+                        <svg class="clue__ring" aria-hidden="true"><use href="#ring" /></svg>
+                    </button>
+                    <span class="receipt__line"></span>
+                    <button class="receipt__row clue" type="button" data-clue="tea">
+                        <span>2 pots of tea</span><span>6.00</span>
+                        <svg class="clue__ring" aria-hidden="true"><use href="#ring" /></svg>
+                    </button>
+                    <button class="receipt__row clue" type="button" data-clue="tarts">
+                        <span>2 jam tarts</span><span>3.50</span>
+                        <svg class="clue__ring" aria-hidden="true"><use href="#ring" /></svg>
+                    </button>
+                    <span class="receipt__line"></span>
+                    <span class="receipt__row receipt__row--total"><span>Total</span><span>9.50</span></span>
+                </div>
+            </div>
+
+            <div class="closeup__text">
+                <h2 id="receipt-title" tabindex="-1" autofocus>The receipt</h2>
+                <p>The café gave us a copy.</p>
+                <ul>
+                    <li>Table 7 at the Mad Tea Party, on Teacup Lane.</li>
+                    <li>Two guests, so the Rabbit wasn’t alone.</li>
+                    <li>Paid at 18:00 on 4 May. That’s the time to ask everyone about.</li>
+                </ul>
+                <div class="closeup__alice" role="status">
+                    <p class="alice__name">Alice</p>
+                    <p data-alice></p>
+                </div>
+                <div class="closeup__buttons">
+                    <button class="button" type="button" data-opens="photo">Next: the last photo</button>
+                    <button class="text-button" type="button" data-close>Put it back</button>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
+    <dialog class="closeup" id="photo" aria-labelledby="photo-title">
+        <div class="closeup__inner">
+            <div class="closeup__item closeup__item--photo">
+                <div class="photo">
+                    <div class="photo__picture">
+                        <svg class="photo__drawing" role="img" aria-label="The White Rabbit alone on a dark street"><use href="#last-photo" /></svg>
+                        <button class="photo__spot photo__spot--rabbit clue" type="button" data-clue="rabbit" aria-label="The Rabbit">
+                            <svg class="clue__ring" aria-hidden="true"><use href="#ring" /></svg>
+                        </button>
+                        <button class="photo__spot photo__spot--lamp clue" type="button" data-clue="lamp" aria-label="The street lamp">
+                            <svg class="clue__ring" aria-hidden="true"><use href="#ring" /></svg>
+                        </button>
+                        <button class="photo__spot photo__spot--sign clue" type="button" data-clue="sign" aria-label="The street sign">
+                            <svg class="clue__ring" aria-hidden="true"><use href="#ring" /></svg>
+                        </button>
+                        <button class="photo__spot photo__spot--clock clue" type="button" data-clue="clock" aria-label="The time on the photo">
+                            <svg class="clue__ring" aria-hidden="true"><use href="#ring" /></svg>
+                        </button>
+                    </div>
+                    <span class="photo__caption">Teacup Lane, 4 May</span>
+                </div>
+            </div>
+
+            <div class="closeup__text">
+                <h2 id="photo-title" tabindex="-1" autofocus>The last photo</h2>
+                <p>Somebody on Teacup Lane posted it in public.</p>
+                <ul>
+                    <li>The street sign matches the receipt.</li>
+                    <li>The clock says 18:00:45, less than a minute after the bill was paid.</li>
+                    <li>The Rabbit is alone. Where did the other guest go?</li>
+                </ul>
+                <div class="closeup__alice" role="status">
+                    <p class="alice__name">Alice</p>
+                    <p data-alice></p>
+                </div>
+                <div class="closeup__buttons">
+                    <button class="button" type="button" data-opens="note">Next: the Rabbit’s note</button>
+                    <button class="text-button" type="button" data-close>Put it back</button>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
+    <dialog class="closeup" id="note" aria-labelledby="note-title">
+        <div class="closeup__inner">
+            <div class="closeup__item closeup__item--note">
+                <div class="note">
+                    <span class="note__title">who I told:</span>
+                    <button class="note__name clue" type="button" data-clue="hatter">
+                        the Hatter
+                        <svg class="clue__ring" aria-hidden="true"><use href="#ring" /></svg>
+                    </button>
+                    <button class="note__name clue" type="button" data-clue="dormouse">
+                        the Dormouse
+                        <svg class="clue__ring" aria-hidden="true"><use href="#ring" /></svg>
+                    </button>
+                    <button class="note__name clue" type="button" data-clue="knave">
+                        the Knave
+                        <svg class="clue__ring" aria-hidden="true"><use href="#ring" /></svg>
+                    </button>
+                    <button class="note__name clue" type="button" data-clue="duchess">
+                        the Duchess
+                        <svg class="clue__ring" aria-hidden="true"><use href="#ring" /></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="closeup__text">
+                <h2 id="note-title" tabindex="-1" autofocus>The Rabbit’s note</h2>
+                <p>Mary Ann found it by the front door.</p>
+                <ul>
+                    <li>Four people knew about the tea.</li>
+                    <li>One of them was probably the second guest.</li>
+                    <li>Look up all four, even the ones that seem unlikely.</li>
+                </ul>
+                <div class="closeup__alice" role="status">
+                    <p class="alice__name">Alice</p>
+                    <p data-alice></p>
+                </div>
+                <div class="closeup__buttons">
+                    <button class="button" type="button" data-close>Put it back</button>
+                </div>
+            </div>
+        </div>
+    </dialog>
+</body>
+</html>
+
+
