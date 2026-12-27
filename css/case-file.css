@@ -1,0 +1,727 @@
+
+/* The parts of the laptop page that aren't Burrow: circles, notes, the case file and the ending.
+   Loads after laptop.css and uses its colors. */
+
+:root {
+  --paper: #eceeea;
+  --folder: #616361;
+  --marker: #e5484d;
+  --pen: #d0353b;
+  --bar-height: 65px;
+}
+
+/* :where() keeps this weak, so the buttons in laptop.css stay as they are */
+:where(.workspace button) {
+  border-radius: 0;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* two sides: the laptop, and the case file next to it */
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+
+.workspace {
+  --side: 3vw;
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(390px, 36vw);
+  background: #0e100e;
+}
+
+.laptop-side {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - var(--bar-height));
+  background: var(--white);
+}
+
+.pointed-at {
+  outline: 4px solid var(--marker);
+  outline-offset: -4px;
+}
+
+/* tabs */
+
+.tabs {
+  display: flex;
+  padding: 10px 0 0 calc(var(--side) - 20px);
+  background: #1c201c;
+}
+
+.tabs button {
+  padding: 13px 20px;
+  border: 0;
+  background: none;
+  color: #d3d7d1;
+  font: 700 15px/1.2 Archivo, sans-serif;
+}
+
+.tabs button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.tabs [aria-pressed="true"] {
+  background: var(--white);
+  color: var(--ink);
+}
+
+/* circling */
+
+.post-clue {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  text-align: left;
+  cursor: crosshair;
+}
+
+.post-clue span {
+  position: relative;
+  display: inline-block;
+}
+
+.post-clue:hover span {
+  background: #e0e4de;
+  box-shadow: 0 0 0 6px #e0e4de;
+}
+
+.post-clue.circled span {
+  background: none;
+  box-shadow: none;
+}
+
+.page__photo {
+  position: relative;
+}
+
+/* the numbers are where each thing is in the drawing, in % */
+.photo-spot {
+  position: absolute;
+  top: var(--top);
+  left: var(--left);
+  width: var(--width);
+  height: var(--height);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: crosshair;
+}
+
+.page__photo .ring,
+.ring {
+  position: absolute;
+  top: -9px;
+  left: -15px;
+  display: none;
+  width: calc(100% + 30px);
+  height: calc(100% + 18px);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.page__photo .ring {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ring path {
+  fill: none;
+  stroke: var(--pen);
+  stroke-width: 4;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.circled .ring {
+  display: block;
+  animation: draw-ring 0.32s ease-out;
+}
+
+@keyframes draw-ring {
+  from {
+    clip-path: inset(-20px 100% -20px -20px);
+  }
+
+  to {
+    clip-path: inset(-20px);
+  }
+}
+
+/* notes */
+
+.notes {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 34%);
+  background: #c6cac4;
+}
+
+.notes-page {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  margin: 26px 2vw 0 var(--side);
+  padding: 34px 34px 0;
+  background: #fff;
+}
+
+.notes h2 {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.notes-page label {
+  margin: 4px 0 16px;
+  font-size: 18px;
+}
+
+#notes-text {
+  flex: 1;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 300px;
+  padding: 0 0 24px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 400 18px/1.55 Archivo, sans-serif;
+  resize: none;
+}
+
+/* the white page already shows where you're typing */
+#notes-text:focus {
+  outline: none;
+}
+
+.circled-side {
+  padding: 26px 20px;
+  border-left: 1.5px solid;
+  background: var(--paper);
+}
+
+.notes h3 {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.nothing-circled {
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.circled-list li {
+  padding: 12px 0;
+  border-top: 1.5px solid;
+}
+
+.circled-text {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.38;
+}
+
+.circled-source {
+  margin-top: 3px;
+  color: var(--grey);
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.circled-list button,
+.look-up {
+  padding: 7px 0 3px;
+  border: 0;
+  background: none;
+  font: 600 14px/1.3 Archivo, sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.circled-list button:hover,
+.look-up:hover {
+  color: var(--red);
+}
+
+/* Alice */
+
+.alice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 28px;
+  z-index: 1;
+}
+
+.hint-button,
+.skip-button {
+  padding: 10px 0;
+  border: 0;
+  background: none;
+  font: 700 15px/1.2 Archivo, sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  white-space: nowrap;
+}
+
+.tour-buttons {
+  display: flex;
+  gap: 20px;
+}
+
+.next-button {
+  padding: 13px 20px;
+  border: 0;
+  background: var(--marker);
+  color: var(--ink);
+  font: 800 16px/1.2 Archivo, sans-serif;
+  white-space: nowrap;
+}
+
+.next-button:hover {
+  background: var(--white);
+}
+
+.alice :focus-visible {
+  outline-color: var(--white);
+}
+
+/* case file */
+
+.case-file {
+  position: sticky;
+  top: var(--bar-height);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  height: calc(100vh - var(--bar-height));
+  padding: 18px 0 0 24px;
+}
+
+.file-tab {
+  box-sizing: border-box;
+  width: 210px;
+  padding: 12px 0 10px 20px;
+  background: var(--folder);
+  color: var(--paper);
+  font: 700 15px/1.2 var(--mono);
+  clip-path: polygon(0 0, 86% 0, 100% 100%, 0 100%);
+}
+
+.sheet {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 22px 2.4vw 0 24px;
+  border-top: 14px solid var(--folder);
+  border-left: 14px solid var(--folder);
+  background: var(--paper);
+  overflow-y: auto;
+}
+
+.sheet h2 {
+  font: 700 26px/1.12 var(--mono);
+  letter-spacing: -0.045em;
+}
+
+.sheet > p {
+  margin-top: 10px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.sheet > p a {
+  font-weight: 700;
+  text-decoration: underline 2px var(--red);
+  text-underline-offset: 3px;
+}
+
+.sheet > p a:hover {
+  color: var(--red);
+}
+
+.name-guest {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-top: 16px;
+}
+
+.name-guest li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding: 9px 0 11px;
+  border-top: 1.5px solid;
+}
+
+.name-guest h3 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.name-guest label {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 4px 0;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+}
+
+.name-guest input {
+  width: 19px;
+  height: 19px;
+  margin: 0;
+  accent-color: var(--red);
+}
+
+.crossed-out label span {
+  color: var(--grey);
+  text-decoration: line-through 2px var(--red);
+}
+
+.fact {
+  position: relative;
+  grid-column: 1 / -1;
+  margin-top: 4px;
+  font: 700 15px/1.4 var(--mono);
+  letter-spacing: -0.02em;
+}
+
+.fact small {
+  display: block;
+  color: var(--grey);
+  font: 500 14px/1.35 Archivo, sans-serif;
+  letter-spacing: 0;
+}
+
+/* the black bar slides off when you find the clue */
+.fact::after {
+  content: "";
+  position: absolute;
+  inset: -1px 0;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: right;
+  animation: uncover 0.7s 0.15s cubic-bezier(0.6, 0, 0.3, 1) backwards;
+}
+
+.fact.missing {
+  width: var(--bar);
+  color: transparent;
+  user-select: none;
+}
+
+.fact.missing::after {
+  clip-path: polygon(0 4%, 100% 0, 99.6% 100%, 0.4% 95%);
+  transform: none;
+  animation: none;
+}
+
+@keyframes uncover {
+  from {
+    transform: scaleX(1);
+  }
+}
+
+/* stays at the bottom while the list scrolls */
+.name-end {
+  position: sticky;
+  bottom: 0;
+  margin-top: auto;
+  padding: 10px 0 24px;
+  background: var(--paper);
+}
+
+.verdict {
+  min-height: 20px;
+  margin-bottom: 8px;
+  color: #b4252b;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.name-button {
+  width: 100%;
+  padding: 17px 20px;
+  border: 0;
+  background: var(--marker);
+  font: 800 21px/1.1 Archivo, sans-serif;
+  text-align: left;
+}
+
+.name-button:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.solved-stamp {
+  display: none;
+  width: max-content;
+  padding: 9px 18px;
+  border: 5px solid var(--pen);
+  color: var(--red);
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  transform: rotate(-4deg);
+  animation: stamp 0.16s 0.5s ease-in backwards;
+}
+
+@keyframes stamp {
+  from {
+    opacity: 0;
+    scale: 1.5;
+  }
+}
+
+/* the ending */
+
+.is-solved .tabs,
+.is-solved .search,
+.is-solved .screen,
+.is-solved .notes,
+.is-solved .alice,
+.is-solved .look-up,
+.is-solved .verdict,
+.is-solved .name-button {
+  display: none;
+}
+
+.is-solved .solved-stamp {
+  display: block;
+}
+
+.solved {
+  box-sizing: border-box;
+  max-width: calc(780px + 2 * var(--side));
+  padding: 52px var(--side) 50px;
+}
+
+.solved h2 {
+  font-size: clamp(44px, 5.6vw, 84px);
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+}
+
+.solved dl {
+  margin: 30px 0 24px;
+  border-bottom: 1.5px solid;
+}
+
+.solved dl div {
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  gap: 20px;
+  padding: 15px 0;
+  border-top: 1.5px solid;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.solved dt {
+  font-weight: 700;
+}
+
+.solved dd {
+  margin: 0;
+}
+
+.solved p {
+  max-width: 600px;
+  margin-bottom: 14px;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.close-case {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 18px 28px;
+  background: var(--marker);
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.close-case:hover {
+  background: var(--ink);
+  color: var(--white);
+}
+
+/* small screens: one side at a time, with buttons at the bottom to switch */
+
+.side-buttons {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  :root {
+    --bar-height: 56px;
+  }
+
+  .bar {
+    height: var(--bar-height);
+  }
+
+  .workspace {
+    --side: 16px;
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: 58px;
+  }
+
+  .laptop-side {
+    min-height: calc(100vh - var(--bar-height) - 58px);
+  }
+
+  .tabs {
+    padding-left: 0;
+  }
+
+  .tabs button {
+    padding: 13px 16px;
+  }
+
+  .alice {
+    bottom: 58px;
+    flex-wrap: wrap;
+    padding-top: 12px;
+    padding-bottom: 10px;
+  }
+
+  .case-file {
+    position: static;
+    display: none;
+    height: auto;
+    min-height: calc(100vh - var(--bar-height) - 58px);
+    padding: 12px 0 0 10px;
+  }
+
+  .sheet {
+    padding: 20px 16px 0 18px;
+    border-width: 10px 0 0 10px;
+    overflow: visible;
+  }
+
+  .name-end {
+    bottom: 58px;
+    padding-bottom: 16px;
+  }
+
+  .showing-file .laptop-side {
+    display: none;
+  }
+
+  .showing-file .case-file {
+    display: flex;
+  }
+
+  .look-up {
+    padding: 11px 0;
+  }
+
+  .notes {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .notes-page {
+    margin: 12px 12px 0;
+    padding: 22px 20px 0;
+  }
+
+  .notes h2 {
+    font-size: 25px;
+  }
+
+  #notes-text {
+    min-height: 200px;
+    font-size: 17px;
+  }
+
+  .circled-side {
+    padding: 18px 16px 24px;
+    border-top: 1.5px solid;
+    border-left: 0;
+  }
+
+  .circled-list button {
+    padding: 11px 0;
+  }
+
+  .side-buttons {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: 58px;
+    background: var(--black);
+    color: #d3d7d1;
+  }
+
+  .side-buttons button {
+    border: 0;
+    background: none;
+    font: 700 15px/1.2 Archivo, sans-serif;
+  }
+
+  .side-buttons [aria-pressed="true"] {
+    background: var(--folder);
+    color: #fff;
+  }
+
+  .side-buttons :focus-visible {
+    outline-color: var(--white);
+    outline-offset: -5px;
+  }
+
+  .solved {
+    padding-top: 32px;
+  }
+
+  .solved dl div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .is-solved .workspace {
+    padding-bottom: 0;
+  }
+
+  .is-solved .side-buttons {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .circled .ring,
+  .fact::after,
+  .solved-stamp {
+    animation: none;
+  }
+}
+
+
+

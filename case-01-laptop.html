@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -6,8 +7,11 @@
     <title>Burrow | White Rabbit</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;700&display=swap">
     <link rel="stylesheet" href="css/laptop.css">
+    <link rel="stylesheet" href="css/case-file.css">
     <script src="js/case-01-pages.js" defer></script>
+    <script src="js/case-01-clues.js" defer></script>
     <script src="js/laptop.js" defer></script>
+    <script src="js/case-file.js" defer></script>
 </head>
 <body>
     <header class="bar">
@@ -15,108 +19,204 @@
         <h1 class="bar__title">The Tea Party</h1>
     </header>
 
-    <form class="search" id="search" role="search">
-        <a class="search__logo" href="#" aria-label="Burrow, start page">burrow</a>
-        <input class="search__input" id="search-input" type="search" aria-label="Search Burrow" placeholder="Name, place or time" autocomplete="off" spellcheck="false">
-        <button class="search__button" type="submit">Search</button>
-    </form>
-
-    <!-- laptop.js shows one of these three at a time -->
-    <main class="screen">
-        <section id="home">
-            <h2 class="screen__title" tabindex="-1">Four sites are open to everyone.</h2>
-            <ul class="sites">
-                <li>
-                    <a class="site" href="#site=Chirper">
-                        <span class="site__name">Chirper</span>
-                        <span>Short posts. People say where they are, and it isn’t always true.</span>
-                    </a>
-                </li>
-                <li>
-                    <a class="site" href="#site=Lookinglass">
-                        <span class="site__name">Lookinglass</span>
-                        <span>Photos. Look at the background.</span>
-                    </a>
-                </li>
-                <li>
-                    <a class="site" href="#site=The+Wonderland+Gazette">
-                        <span class="site__name">The Gazette</span>
-                        <span>Local news and public notices.</span>
-                    </a>
-                </li>
-                <li>
-                    <a class="site" href="#site=Teapot">
-                        <span class="site__name">Teapot</span>
-                        <span>A forum where neighbours talk.</span>
-                    </a>
-                </li>
-            </ul>
-        </section>
-
-        <section id="results" hidden>
-            <h2 class="results__count" id="results-count" tabindex="-1"></h2>
-            <ul id="results-list"></ul>
-        </section>
-
-        <article class="page" id="page" hidden>
-            <a class="page__back" id="page-back" href="#">Back to results</a>
-            <p class="page__site" id="page-site"></p>
-            <h2 class="page__title" id="page-title" tabindex="-1"></h2>
-            <p class="page__about" id="page-about"></p>
-
-            <div class="page__photo" id="page-photo" hidden>
-                <svg viewBox="0 0 100 66" role="img" aria-label="Two cups of tea, a pepper mill and one white glove on a table by a window. A street sign outside says Teacup Ln.">
-                    <pattern id="dots" width="1.1" height="1.1" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
-                        <circle cx="0.55" cy="0.55" r="0.25" fill="#101310" />
-                    </pattern>
-
-                    <!-- The street outside -->
-                    <rect width="100" height="66" fill="#5e645d" />
-                    <rect x="12" y="3" width="76" height="42" fill="#d9dcd7" />
-                    <path d="M12 45V20L19 14L26 20V16L33 10L40 16V45Z" fill="#7b817a" />
-                    <path d="M66 45V9H88V45Z" fill="#969c95" />
-                    <path d="M17 25h4v6h-4zM29 21h4v6h-4zM29 32h4v6h-4zM71 14h5v7h-5zM80 14h5v7h-5zM71 27h5v7h-5zM80 27h5v7h-5z" fill="#363b36" />
-
-                    <!-- Street sign -->
-                    <path d="M57.5 45V13" stroke="#0c0e0c" stroke-width="1.4" />
-                    <g transform="rotate(-2 58 15)">
-                        <rect x="46" y="10.5" width="24" height="8" fill="#f4f6f4" stroke="#0c0e0c" stroke-width="0.8" />
-                        <text x="58" y="15.9" text-anchor="middle" font-family="Archivo, sans-serif" font-size="3.7" font-weight="800" fill="#0c0e0c">TEACUP LN</text>
-                    </g>
-
-                    <!-- Window frame and table -->
-                    <path d="M10 1H90V47H10ZM13 4V44H42.5V4ZM45 4V44H87V4Z" fill="#1c201c" fill-rule="evenodd" />
-                    <path d="M0 50L100 47V66H0Z" fill="#eceeea" />
-
-                    <!-- Two cups -->
-                    <ellipse cx="25" cy="59.5" rx="11" ry="2.4" fill="#c2c6c0" />
-                    <path d="M17 49H33C33 55 30 59 25 59S17 55 17 49Z" fill="#f8f9f7" stroke="#363b36" stroke-width="0.6" />
-                    <path d="M33 50.5C38 50 38 56 31.5 56" fill="none" stroke="#363b36" stroke-width="1.1" />
-                    <ellipse cx="25" cy="49" rx="8" ry="1.5" fill="#363b36" />
-                    <ellipse cx="75" cy="57.5" rx="10" ry="2.2" fill="#c2c6c0" />
-                    <path d="M68 48H82C82 53.5 79.5 57 75 57S68 53.5 68 48Z" fill="#f8f9f7" stroke="#363b36" stroke-width="0.6" />
-                    <path d="M68 49.5C63.5 49 63.5 54.5 69.5 54.5" fill="none" stroke="#363b36" />
-                    <ellipse cx="75" cy="48" rx="7" ry="1.3" fill="#363b36" />
-
-                    <!-- Pepper mill -->
-                    <path d="M47 57L48 45C46.5 43 47.5 40.5 50 40.5S53.5 43 52 45L53 57Z" fill="#0c0e0c" />
-                    <circle cx="50" cy="39.6" r="1.1" fill="#0c0e0c" />
-                    <path d="M48.2 46.5H51.8" stroke="#969c95" stroke-width="0.8" />
-
-                    <!-- The Rabbit's glove -->
-                    <path d="M43 63.3C42.5 61.3 45 60.6 48 60.8L55 59.6C56.5 59.5 56.7 60.7 55.4 61L59.5 60.6C61 60.6 61 61.8 59.7 62L61 62.1C62.2 62.3 62 63.4 60.8 63.5L50 64.8C46 65.2 43.4 64.8 43 63.3Z" fill="#fff" stroke="#363b36" stroke-width="0.5" />
-
-                    <rect width="100" height="66" fill="url(#dots)" opacity="0.32" />
-                </svg>
+    <div class="workspace">
+        <div class="laptop-side">
+            <div class="tabs">
+                <button id="burrow-tab" type="button" aria-pressed="true">Burrow</button>
+                <button id="notes-tab" type="button" aria-pressed="false">Notes</button>
             </div>
 
-            <ul id="page-posts"></ul>
-        </article>
-    </main>
+            <form class="search" id="search" role="search">
+                <a class="search__logo" href="#" aria-label="Burrow, start page">burrow</a>
+                <input class="search__input" id="search-input" type="search" aria-label="Search Burrow" placeholder="Name, place or time" autocomplete="off" spellcheck="false">
+                <button class="search__button" type="submit">Search</button>
+            </form>
 
-    <div class="alice" role="status">
-        <p class="alice__name">Alice</p>
-        <p class="alice__text" id="alice-text"></p>
+            <!-- laptop.js shows one of these three at a time -->
+            <main class="screen">
+                <section id="home">
+                    <h2 class="screen__title" tabindex="-1">Four sites are open to everyone.</h2>
+                    <ul class="sites">
+                        <li>
+                            <a class="site" href="#site=Chirper">
+                                <span class="site__name">Chirper</span>
+                                <span>Short posts. People say where they are, and it isn’t always true.</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="site" href="#site=Lookinglass">
+                                <span class="site__name">Lookinglass</span>
+                                <span>Photos. Look at the background.</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="site" href="#site=The+Wonderland+Gazette">
+                                <span class="site__name">The Gazette</span>
+                                <span>Local news and public notices.</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="site" href="#site=Teapot">
+                                <span class="site__name">Teapot</span>
+                                <span>A forum where neighbours talk.</span>
+                            </a>
+                        </li>
+                    </ul>
+                </section>
+
+                <section id="results" hidden>
+                    <h2 class="results__count" id="results-count" tabindex="-1"></h2>
+                    <ul id="results-list"></ul>
+                </section>
+
+                <article class="page" id="page" hidden>
+                    <a class="page__back" id="page-back" href="#">Back to results</a>
+                    <p class="page__site" id="page-site"></p>
+                    <h2 class="page__title" id="page-title" tabindex="-1"></h2>
+                    <p class="page__about" id="page-about"></p>
+
+                    <div class="page__photo" id="page-photo" hidden>
+                        <svg viewBox="0 0 100 66" role="img" aria-label="Two cups of tea, a pepper mill and one white glove on a table by a window. A street sign outside says Teacup Ln.">
+                            <pattern id="dots" width="1.1" height="1.1" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+                                <circle cx="0.55" cy="0.55" r="0.25" fill="#101310" />
+                            </pattern>
+
+                            <!-- The street outside -->
+                            <rect width="100" height="66" fill="#5e645d" />
+                            <rect x="12" y="3" width="76" height="42" fill="#d9dcd7" />
+                            <path d="M12 45V20L19 14L26 20V16L33 10L40 16V45Z" fill="#7b817a" />
+                            <path d="M66 45V9H88V45Z" fill="#969c95" />
+                            <path d="M17 25h4v6h-4zM29 21h4v6h-4zM29 32h4v6h-4zM71 14h5v7h-5zM80 14h5v7h-5zM71 27h5v7h-5zM80 27h5v7h-5z" fill="#363b36" />
+
+                            <!-- Street sign -->
+                            <path d="M57.5 45V13" stroke="#0c0e0c" stroke-width="1.4" />
+                            <g transform="rotate(-2 58 15)">
+                                <rect x="46" y="10.5" width="24" height="8" fill="#f4f6f4" stroke="#0c0e0c" stroke-width="0.8" />
+                                <text x="58" y="15.9" text-anchor="middle" font-family="Archivo, sans-serif" font-size="3.7" font-weight="800" fill="#0c0e0c">TEACUP LN</text>
+                            </g>
+
+                            <!-- Window frame and table -->
+                            <path d="M10 1H90V47H10ZM13 4V44H42.5V4ZM45 4V44H87V4Z" fill="#1c201c" fill-rule="evenodd" />
+                            <path d="M0 50L100 47V66H0Z" fill="#eceeea" />
+
+                            <!-- Two cups -->
+                            <ellipse cx="25" cy="59.5" rx="11" ry="2.4" fill="#c2c6c0" />
+                            <path d="M17 49H33C33 55 30 59 25 59S17 55 17 49Z" fill="#f8f9f7" stroke="#363b36" stroke-width="0.6" />
+                            <path d="M33 50.5C38 50 38 56 31.5 56" fill="none" stroke="#363b36" stroke-width="1.1" />
+                            <ellipse cx="25" cy="49" rx="8" ry="1.5" fill="#363b36" />
+                            <ellipse cx="75" cy="57.5" rx="10" ry="2.2" fill="#c2c6c0" />
+                            <path d="M68 48H82C82 53.5 79.5 57 75 57S68 53.5 68 48Z" fill="#f8f9f7" stroke="#363b36" stroke-width="0.6" />
+                            <path d="M68 49.5C63.5 49 63.5 54.5 69.5 54.5" fill="none" stroke="#363b36" />
+                            <ellipse cx="75" cy="48" rx="7" ry="1.3" fill="#363b36" />
+
+                            <!-- Pepper mill -->
+                            <path d="M47 57L48 45C46.5 43 47.5 40.5 50 40.5S53.5 43 52 45L53 57Z" fill="#0c0e0c" />
+                            <circle cx="50" cy="39.6" r="1.1" fill="#0c0e0c" />
+                            <path d="M48.2 46.5H51.8" stroke="#969c95" stroke-width="0.8" />
+
+                            <!-- The Rabbit's glove -->
+                            <path d="M43 63.3C42.5 61.3 45 60.6 48 60.8L55 59.6C56.5 59.5 56.7 60.7 55.4 61L59.5 60.6C61 60.6 61 61.8 59.7 62L61 62.1C62.2 62.3 62 63.4 60.8 63.5L50 64.8C46 65.2 43.4 64.8 43 63.3Z" fill="#fff" stroke="#363b36" stroke-width="0.5" />
+
+                            <rect width="100" height="66" fill="url(#dots)" opacity="0.32" />
+                        </svg>
+
+                        <!-- Things in the photo you can circle -->
+                        <button class="photo-spot" type="button" data-spot="sign" aria-label="The street sign" style="--top: 13%; --left: 45%; --width: 27%; --height: 17%"></button>
+                        <button class="photo-spot" type="button" data-spot="cup" aria-label="The cup on the left" style="--top: 70%; --left: 13%; --width: 27%; --height: 24%"></button>
+                        <button class="photo-spot" type="button" data-spot="cup2" aria-label="The cup on the right" style="--top: 69%; --left: 62%; --width: 25%; --height: 21%"></button>
+                        <button class="photo-spot" type="button" data-spot="mill" aria-label="The pepper mill" style="--top: 57%; --left: 44%; --width: 12%; --height: 31%"></button>
+                        <button class="photo-spot" type="button" data-spot="glove" aria-label="The glove" style="--top: 88%; --left: 41%; --width: 23%; --height: 12%"></button>
+                    </div>
+
+                    <ul id="page-posts"></ul>
+                </article>
+            </main>
+
+            <section class="notes" hidden>
+                <div class="notes-page">
+                    <h2>The Tea Party</h2>
+                    <label for="notes-text">Who was the second guest?</label>
+                    <textarea id="notes-text" spellcheck="false" placeholder="Write what you think here"></textarea>
+                </div>
+                <div class="circled-side">
+                    <h3>What you circled</h3>
+                    <p class="nothing-circled">Nothing yet. Circle something in Burrow or in the folder and it shows up here.</p>
+                    <ul class="circled-list"></ul>
+                </div>
+            </section>
+
+            <section class="solved" hidden>
+                <h2 tabindex="-1">It was the Duchess</h2>
+                <dl>
+                    <div><dt>What the Duchess said</dt><dd>“At home all day with a cold.”</dd></div>
+                    <div><dt>What the photo showed</dt><dd>The Teacup Lane sign, right outside the window.</dd></div>
+                    <div><dt>What the café said</dt><dd>Table 7 wanted pepper in the tea. The Duchess puts it in everything.</dd></div>
+                </dl>
+                <p><b>You just did OSINT.</b> You used only what people had posted in public, and you checked what they said against somebody else.</p>
+                <p>With real people, stick to what’s public, never sign in as someone else, and leave private people alone.</p>
+                <a class="close-case" href="desk.html">Close the case</a>
+            </section>
+
+            <div class="alice">
+                <div role="status">
+                    <p class="alice__name">Alice</p>
+                    <p class="alice__text" id="alice-text"></p>
+                </div>
+                <button class="hint-button" type="button">Ask for a hint</button>
+                <div class="tour-buttons" hidden>
+                    <button class="next-button" type="button">Next</button>
+                    <button class="skip-button" type="button">Skip</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- case-file.js fills in the facts as you find them -->
+        <aside class="case-file" aria-label="Case file">
+            <p class="file-tab">CASE 01</p>
+            <div class="sheet">
+                <h2>Who was the second guest?</h2>
+                <p>The White Rabbit has been missing since tea on 4 May. The receipt is from the <a href="#search=Mad+Tea+Party">Mad Tea Party</a>, table 7, <a href="#search=Teacup+Lane">Teacup Lane</a>. It says two guests. Four people knew the Rabbit would be there.</p>
+
+                <form class="name-guest">
+                    <ul>
+                        <li data-fact="table">
+                            <h3>At table 7</h3>
+                            <p class="fact missing" style="--bar: 74%"><span></span><small></small></p>
+                        </li>
+                        <li data-fact="hatter">
+                            <label><input type="radio" name="suspect" value="hatter"><span>The Hatter</span></label>
+                            <a class="look-up" href="#search=Hatter" aria-label="Look up the Hatter">Look up</a>
+                            <p class="fact missing" style="--bar: 62%"><span></span><small></small></p>
+                        </li>
+                        <li data-fact="dormouse">
+                            <label><input type="radio" name="suspect" value="dormouse"><span>The Dormouse</span></label>
+                            <a class="look-up" href="#search=Dormouse" aria-label="Look up the Dormouse">Look up</a>
+                            <p class="fact missing" style="--bar: 88%"><span></span><small></small></p>
+                        </li>
+                        <li data-fact="knave">
+                            <label><input type="radio" name="suspect" value="knave"><span>The Knave</span></label>
+                            <a class="look-up" href="#search=Knave" aria-label="Look up the Knave">Look up</a>
+                            <p class="fact missing" style="--bar: 56%"><span></span><small></small></p>
+                        </li>
+                        <li data-fact="duchess">
+                            <label><input type="radio" name="suspect" value="duchess"><span>The Duchess</span></label>
+                            <a class="look-up" href="#search=Duchess" aria-label="Look up the Duchess">Look up</a>
+                            <p class="fact missing" style="--bar: 94%"><span></span><small></small></p>
+                        </li>
+                    </ul>
+                    <div class="name-end">
+                        <p class="verdict" role="status"></p>
+                        <button class="name-button" type="submit">Name the guest</button>
+                        <p class="solved-stamp">Solved</p>
+                    </div>
+                </form>
+            </div>
+        </aside>
+
+        <nav class="side-buttons" aria-label="Switch view">
+            <button id="search-button" type="button" aria-pressed="true">Laptop</button>
+            <button id="file-button" type="button" aria-pressed="false">Case file</button>
+        </nav>
     </div>
 
     <template id="result-template">
@@ -135,5 +235,20 @@
             <p class="post__text"></p>
         </li>
     </template>
+
+    <template id="circled-template">
+        <li>
+            <p class="circled-text"></p>
+            <p class="circled-source"></p>
+            <button type="button">Put in my notes</button>
+        </li>
+    </template>
+
+    <template id="ring-template">
+        <svg class="ring" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M22 7C70 0 150 -1 187 5C202 10 201 49 189 54C150 61 48 61 11 55C-2 50 -1 13 9 8C30 2 62 2 96 4" />
+        </svg>
+    </template>
 </body>
 </html>
+
