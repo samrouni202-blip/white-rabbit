@@ -1,5 +1,6 @@
 
-/* The parts of the laptop page that aren't Burrow: circles, notes, the case file and the ending.
+
+/* The parts of the laptop page that aren't Burrow: the guide, circles, notes, the case file and the ending.
    Loads after laptop.css and uses its colors. */
 
 :root {
@@ -26,39 +27,38 @@
 }
 
 .workspace {
-  --side: 3vw;
+  --side: 2.4vw;
+  --file-width: max(400px, 38vw);
+  position: relative;
   flex: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(390px, 36vw);
+  grid-template-columns: minmax(0, 1fr) var(--file-width);
   background: #0e100e;
 }
 
 .laptop-side {
   display: flex;
   flex-direction: column;
-  min-height: calc(100vh - var(--bar-height));
   background: var(--white);
-}
-
-.pointed-at {
-  outline: 4px solid var(--marker);
-  outline-offset: -4px;
 }
 
 /* tabs */
 
 .tabs {
   display: flex;
-  padding: 10px 0 0 calc(var(--side) - 20px);
   background: #1c201c;
 }
 
 .tabs button {
-  padding: 13px 20px;
+  padding: 13px 22px;
   border: 0;
   background: none;
   color: #d3d7d1;
   font: 700 15px/1.2 Archivo, sans-serif;
+}
+
+.tabs button:focus-visible {
+  outline-offset: -4px;
 }
 
 .tabs button:hover {
@@ -72,6 +72,31 @@
 }
 
 /* circling */
+
+/* so dragging a circle doesn't select the text */
+[data-draw] {
+  user-select: none;
+}
+
+/* needs its own color to go dark in Alice's guide */
+.screen {
+  background: var(--white);
+}
+
+/* the line that follows the mouse while you draw */
+.pen-line {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  width: 100vw;
+  height: 100vh;
+  fill: none;
+  stroke: var(--pen);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
 
 .post-clue {
   display: block;
@@ -99,8 +124,15 @@
   box-shadow: none;
 }
 
-.page__photo {
+.photo-area {
   position: relative;
+  cursor: crosshair;
+}
+
+.photo-tip {
+  margin-top: 12px;
+  font-size: 16px;
+  font-weight: 600;
 }
 
 /* the numbers are where each thing is in the drawing, in % */
@@ -163,53 +195,106 @@
 .notes {
   flex: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(220px, 34%);
+  grid-template-columns: minmax(0, 1fr) minmax(210px, 31%);
+  min-height: 0;
   background: #c6cac4;
 }
 
-.notes-page {
+.notes-side {
   display: flex;
   flex-direction: column;
-  box-sizing: border-box;
-  margin: 26px 2vw 0 var(--side);
-  padding: 34px 34px 0;
-  background: #fff;
+  min-height: 0;
 }
 
-.notes h2 {
-  font-size: 30px;
+.notes-tools {
+  display: flex;
+  gap: 4px;
+  padding: 8px 2vw;
+  border-bottom: 1.5px solid;
+  background: var(--paper);
+}
+
+.notes-tools button {
+  padding: 9px 13px;
+  border: 0;
+  background: none;
+  font: 600 15px/1.2 Archivo, sans-serif;
+}
+
+.notes-tools button:hover {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.notes-paper {
+  flex: 1;
+  min-height: 0;
+  padding: 24px 2vw 0;
+  overflow-y: auto;
+}
+
+.notes-doc {
+  box-sizing: border-box;
+  max-width: 640px;
+  min-height: 100%;
+  margin: 0 auto;
+  padding: 44px 46px 60px;
+  background: #fff;
+  font-size: 18px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+/* the white page already shows where you're typing */
+.notes-doc:focus {
+  outline: none;
+}
+
+.notes-doc h1 {
+  margin-bottom: 6px;
+  font-size: 31px;
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.02em;
 }
 
-.notes-page label {
-  margin: 4px 0 16px;
-  font-size: 18px;
+.notes-doc h2 {
+  margin: 20px 0 4px;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.25;
 }
 
-#notes-text {
-  flex: 1;
-  box-sizing: border-box;
-  width: 100%;
-  min-height: 300px;
-  padding: 0 0 24px;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: 400 18px/1.55 Archivo, sans-serif;
-  resize: none;
+.notes-doc p {
+  margin-bottom: 10px;
 }
 
-/* the white page already shows where you're typing */
-#notes-text:focus {
-  outline: none;
+.notes-doc ul {
+  margin-bottom: 10px;
+  padding-left: 22px;
+  list-style: disc;
+}
+
+/* what "Put in my notes" copies over */
+.notes-doc blockquote {
+  margin: 14px 0;
+  font: 700 16px/1.45 var(--mono);
+  letter-spacing: -0.02em;
+}
+
+.notes-doc cite {
+  display: block;
+  margin-top: 3px;
+  color: var(--grey);
+  font: 500 14px/1.35 Archivo, sans-serif;
+  letter-spacing: 0;
 }
 
 .circled-side {
-  padding: 26px 20px;
+  padding: 20px 18px;
   border-left: 1.5px solid;
   background: var(--paper);
+  overflow-y: auto;
 }
 
 .notes h3 {
@@ -262,8 +347,20 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px 28px;
+  gap: 24px;
   z-index: 1;
+  box-sizing: border-box;
+  min-height: 78px;
+}
+
+.alice [role="status"] {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.alice :focus-visible {
+  outline-color: var(--white);
 }
 
 .hint-button,
@@ -271,50 +368,169 @@
   padding: 10px 0;
   border: 0;
   background: none;
-  font: 700 15px/1.2 Archivo, sans-serif;
+  font: 600 15px/1.2 Archivo, sans-serif;
   text-decoration: underline;
   text-underline-offset: 4px;
   white-space: nowrap;
 }
 
+/* Alice's guide: she points at one part and the rest goes dark */
+
+.tour-card {
+  position: fixed;
+  top: min(300px, 100vh - 350px);
+  z-index: 4;
+  box-sizing: border-box;
+  width: 400px;
+  padding: 24px 26px;
+  background: var(--white);
+  box-shadow: 4px 6px 0 #000;
+}
+
+.tour-card:focus {
+  outline: none;
+}
+
+.tour-name {
+  margin-bottom: 7px;
+  color: var(--red);
+  font: 700 15px/1.2 var(--mono);
+}
+
+.tour-title {
+  margin-bottom: 8px;
+  font: 700 27px/1.15 var(--mono);
+  letter-spacing: -0.03em;
+}
+
+.tour-text {
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.38;
+}
+
 .tour-buttons {
   display: flex;
-  gap: 20px;
+  align-items: center;
+  gap: 22px;
+  margin-top: 20px;
 }
 
 .next-button {
-  padding: 13px 20px;
+  padding: 14px 24px;
   border: 0;
-  background: var(--marker);
-  color: var(--ink);
-  font: 800 16px/1.2 Archivo, sans-serif;
-  white-space: nowrap;
+  background: var(--ink);
+  color: var(--white);
+  font: 700 17px/1.1 Archivo, sans-serif;
 }
 
 .next-button:hover {
-  background: var(--white);
+  background: #3a3f3a;
 }
 
-.alice :focus-visible {
-  outline-color: var(--white);
+.tour-arrow {
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  width: 62px;
+  height: 26px;
+  margin-top: -13px;
+  fill: none;
+  stroke: var(--marker);
+  stroke-width: 4;
+}
+
+[data-tour="1"] .tour-card {
+  left: 5vw;
+}
+
+[data-tour="2"] .tour-card {
+  left: 46vw;
+}
+
+[data-tour="3"] .tour-card {
+  left: 15vw;
+}
+
+[data-tour="4"] .tour-card {
+  left: min(64vw, 100vw - 428px);
+}
+
+[data-tour="5"] .tour-card,
+[data-tour="6"] .tour-card {
+  right: calc(max(400px, 38vw) + 34px);
+}
+
+/* these three point to the right */
+[data-tour="1"] .tour-arrow,
+[data-tour="5"] .tour-arrow,
+[data-tour="6"] .tour-arrow {
+  right: auto;
+  left: 100%;
+  transform: scaleX(-1);
+}
+
+/* and this one points up at the search box */
+[data-tour="3"] .tour-arrow {
+  top: auto;
+  right: auto;
+  bottom: calc(100% + 18px);
+  left: 28px;
+  transform: rotate(90deg);
+}
+
+.notes-side,
+.circled-side,
+.screen,
+.case-file,
+.laptop-side {
+  transition: filter 0.25s;
+}
+
+[data-tour="1"] .notes-side,
+[data-tour="2"] .circled-side,
+[data-tour="3"] .screen,
+[data-tour="1"] .case-file,
+[data-tour="2"] .case-file,
+[data-tour="3"] .case-file,
+[data-tour="4"] .case-file,
+[data-tour="5"] .laptop-side,
+[data-tour="6"] .laptop-side {
+  filter: brightness(0.3);
+}
+
+[data-tour] .alice > * {
+  visibility: hidden;
+}
+
+[data-tour="3"] .search__input {
+  box-shadow: 0 0 0 5px var(--marker);
+}
+
+[data-tour="4"] .search__logo {
+  text-decoration: underline 5px var(--marker);
+  text-underline-offset: 7px;
+}
+
+[data-tour="6"] .name-guest input {
+  border-color: var(--red);
+  box-shadow: inset 0 0 0 3px var(--marker);
 }
 
 /* case file */
 
 .case-file {
-  position: sticky;
-  top: var(--bar-height);
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
-  height: calc(100vh - var(--bar-height));
-  padding: 18px 0 0 24px;
+  min-height: 0;
+  padding: 20px 0 0 3.4vw;
 }
 
 .file-tab {
   box-sizing: border-box;
   width: 210px;
-  padding: 12px 0 10px 20px;
+  padding: 12px 0 8px 20px;
   background: var(--folder);
   color: var(--paper);
   font: 700 15px/1.2 var(--mono);
@@ -387,10 +603,18 @@
 }
 
 .name-guest input {
+  appearance: none;
+  box-sizing: border-box;
   width: 19px;
   height: 19px;
   margin: 0;
-  accent-color: var(--red);
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+}
+
+.name-guest input:checked {
+  background: var(--red);
+  box-shadow: inset 0 0 0 3px var(--paper);
 }
 
 .crossed-out label span {
@@ -514,7 +738,6 @@
 
 .solved {
   box-sizing: border-box;
-  max-width: calc(780px + 2 * var(--side));
   padding: 52px var(--side) 50px;
 }
 
@@ -526,6 +749,7 @@
 }
 
 .solved dl {
+  max-width: 780px;
   margin: 30px 0 24px;
   border-bottom: 1.5px solid;
 }
@@ -570,6 +794,54 @@
   color: var(--white);
 }
 
+/* bigger screens: the laptop has a frame, and each part scrolls by itself */
+
+@media (min-width: 901px) {
+  .workspace {
+    flex: none;
+    height: calc(100vh - var(--bar-height));
+    overflow: hidden;
+  }
+
+  .laptop-side {
+    min-height: 0;
+    margin: 16px 0 30px 1.6vw;
+    border: 13px solid #1c201c;
+    border-radius: 15px 15px 0 0;
+    overflow: hidden;
+  }
+
+  /* the front edge of the laptop */
+  .workspace::after {
+    content: "";
+    position: absolute;
+    right: calc(var(--file-width) - 1.4vw);
+    bottom: 0;
+    left: 0.2vw;
+    box-sizing: border-box;
+    height: 30px;
+    border-top: 4px solid #4c4e4c;
+    background: #7b7e7b;
+  }
+
+  .search {
+    padding: 18px 4vw 16px var(--side);
+  }
+
+  .screen,
+  .solved {
+    flex: 1;
+    max-width: none;
+    min-height: 0;
+    padding-right: 4vw;
+    overflow-y: auto;
+  }
+
+  .screen > * {
+    max-width: 720px;
+  }
+}
+
 /* small screens: one side at a time, with buttons at the bottom to switch */
 
 .side-buttons {
@@ -595,25 +867,24 @@
     min-height: calc(100vh - var(--bar-height) - 58px);
   }
 
-  .tabs {
-    padding-left: 0;
-  }
-
   .tabs button {
     padding: 13px 16px;
   }
 
   .alice {
     bottom: 58px;
-    flex-wrap: wrap;
-    padding-top: 12px;
+    gap: 16px;
+    min-height: 72px;
+    padding-top: 10px;
     padding-bottom: 10px;
   }
 
+  .alice [role="status"] {
+    display: block;
+  }
+
   .case-file {
-    position: static;
     display: none;
-    height: auto;
     min-height: calc(100vh - var(--bar-height) - 58px);
     padding: 12px 0 0 10px;
   }
@@ -646,18 +917,21 @@
     grid-template-rows: auto 1fr;
   }
 
-  .notes-page {
-    margin: 12px 12px 0;
-    padding: 22px 20px 0;
+  .notes-tools {
+    padding: 4px 8px;
   }
 
-  .notes h2 {
-    font-size: 25px;
+  .notes-paper {
+    padding: 12px 12px 0;
   }
 
-  #notes-text {
-    min-height: 200px;
+  .notes-doc {
+    padding: 24px 20px 30px;
     font-size: 17px;
+  }
+
+  .notes-doc h1 {
+    font-size: 26px;
   }
 
   .circled-side {
@@ -668,6 +942,42 @@
 
   .circled-list button {
     padding: 11px 0;
+  }
+
+  /* the card goes at the top or the bottom, wherever it isn't in the way */
+  .tour-card,
+  [data-tour] .tour-card {
+    top: auto;
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    width: auto;
+    padding: 16px 18px;
+    border: 2px solid var(--ink);
+    box-shadow: none;
+  }
+
+  [data-tour="1"] .tour-card,
+  [data-tour="5"] .tour-card,
+  [data-tour="6"] .tour-card {
+    top: 64px;
+    bottom: auto;
+  }
+
+  .tour-title {
+    font-size: 19px;
+  }
+
+  .tour-text {
+    font-size: 16px;
+  }
+
+  .tour-buttons {
+    margin-top: 12px;
+  }
+
+  .tour-arrow {
+    display: none;
   }
 
   .side-buttons {
@@ -720,6 +1030,14 @@
   .fact::after,
   .solved-stamp {
     animation: none;
+  }
+
+  .notes-side,
+  .circled-side,
+  .screen,
+  .case-file,
+  .laptop-side {
+    transition: none;
   }
 }
 

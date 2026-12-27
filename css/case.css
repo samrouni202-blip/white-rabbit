@@ -1,3 +1,4 @@
+
 /* ---------- Page ---------- */
 
 :root {
@@ -622,6 +623,30 @@ button {
 
 
 /* ---------- Circling ---------- */
+
+/* So dragging a circle doesn't select the text. */
+[data-draw] {
+    user-select: none;
+}
+
+[data-photo] {
+    cursor: crosshair;
+}
+
+/* The line that follows the mouse while you draw. */
+.pen-line {
+    position: fixed;
+    inset: 0;
+    z-index: 9;
+    width: 100vw;
+    height: 100vh;
+    fill: none;
+    stroke: var(--pen);
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+}
 
 .clue {
     position: relative;

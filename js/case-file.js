@@ -1,23 +1,27 @@
 
-// Circling, notes and the case file. Burrow itself is in laptop.js, which has to load first
-// because it draws the pages that get circled here.
 
+// The guide, circling, notes and the case file. Burrow itself is in laptop.js, which has to load
+// first because it draws the pages that get circled here. Drawing circles is in circling.js.
+
+const laptopSide = document.querySelector('.laptop-side');
 const searchBar = document.querySelector('.search');
 const burrowScreen = document.querySelector('.screen');
+const photoArea = document.querySelector('.photo-area');
 const notes = document.querySelector('.notes');
-const notesText = document.querySelector('#notes-text');
+const notesDoc = document.querySelector('.notes-doc');
 const burrowTab = document.querySelector('#burrow-tab');
 const notesTab = document.querySelector('#notes-tab');
+const sideButtons = document.querySelector('.side-buttons');
 const searchButton = document.querySelector('#search-button');
 const fileButton = document.querySelector('#file-button');
 const caseFile = document.querySelector('.case-file');
 const verdict = document.querySelector('.verdict');
 const aliceText = document.querySelector('#alice-text');
-const hintButton = document.querySelector('.hint-button');
-const tourButtons = document.querySelector('.tour-buttons');
+const tourCard = document.querySelector('.tour-card');
 const nextButton = document.querySelector('.next-button');
+const skipButton = document.querySelector('.skip-button');
 
-const progress = load('case01Laptop', { circled: [], picked: '', notes: '', toured: false, solved: false });
+const progress = load('case01Laptop', { circled: [], picked: '', doc: '', guided: false, solved: false });
 const folder = load('case01', { circled: [] });
 let tourStep = -1;
 
@@ -42,14 +46,19 @@ function say(text) {
 function describeClue(key) {
   const [id, part] = key.split('-');
   const page = PAGES[id];
+  const photoSource = `${page.title}, ${page.site}`;
 
-  if (id === 'photo' && part in photoSpots) {
-    return { text: photoSpots[part], source: `${page.title}, ${page.site}` };
-  }
+  if (isMark(part)) return { text: 'Something in the photo', source: photoSource };
+  if (id === 'photo' && part in photoSpots) return { text: photoSpots[part], source: photoSource };
 
   const post = page.posts[part];
   const source = [page.title, page.site, post.when].filter(Boolean).join(', ');
   return { text: post.text, source };
+}
+
+function describeFolderClue(name) {
+  const [text, source] = isMark(name) ? ['Something in the photo', 'The last photo'] : folderClues[name];
+  return { text, source };
 }
 
 function isFound(name) {
@@ -60,17 +69,15 @@ function countFound() {
   return Object.keys(facts).filter(isFound).length;
 }
 
-function react(key) {
-  const name = clearedNames[proofs[key]];
-
-  if (name) {
-    const cleared = Object.keys(clearedNames).filter(isFound).length;
-    return cleared === 1
-      ? `That clears ${name}, so I’ve crossed out the name. After this case, you’ll have to do that alone.`
-      : `That clears ${name} too.`;
+function reactTo(key) {
+  if (cleared.includes(proofs[key]) && cleared.filter(isFound).length === 1) {
+    return 'That clears them, so I’ve crossed out their name. After this case, you’ll have to do that alone.';
   }
+  if (key === 'duchess-1' && isFound('table')) return 'Haven’t we seen pepper somewhere else?';
 
-  return progress.circled.length === 1 ? `${aliceSays[key]} I’ve put it in your notes.` : aliceSays[key];
+  const line = aliceSays[key] ?? 'I don’t see anything there, but keep it if you do.';
+  const isFirst = progress.circled.length + folder.circled.length === 1;
+  return isFirst ? `${line} Everything you circle goes in Notes.` : line;
 }
 
 function toggleClue(key) {
@@ -79,7 +86,7 @@ function toggleClue(key) {
     say('Rubbed out.');
   } else {
     progress.circled.push(key);
-    say(react(key));
+    say(reactTo(key));
   }
 
   save();
@@ -88,17 +95,30 @@ function toggleClue(key) {
   showCaseFile();
 }
 
+function makeRing() {
+  return document.querySelector('#ring-template').content.cloneNode(true);
+}
+
 function showCircles() {
   document.querySelectorAll('[data-key]').forEach((button) => {
     const circled = progress.circled.includes(button.dataset.key);
     button.classList.toggle('circled', circled);
     button.setAttribute('aria-pressed', circled);
   });
+
+  const marks = progress.circled.filter((key) => key.startsWith('photo-mark:'));
+  showMarks(photoArea, marks.map((key) => key.replace('photo-', '')), (mark) => {
+    const button = document.createElement('button');
+    button.className = 'photo-spot circled';
+    button.append(makeRing());
+    button.addEventListener('click', () => toggleClue(`photo-${mark}`));
+    return button;
+  });
 }
 
 function makeClue(button, key) {
   button.dataset.key = key;
-  button.append(document.querySelector('#ring-template').content.cloneNode(true));
+  button.append(makeRing());
   button.addEventListener('click', () => toggleClue(key));
 }
 
@@ -114,6 +134,7 @@ function setUpPage() {
 
     // the ring goes around the words, not the whole row
     const words = document.createElement('span');
+    words.className = 'clue-words';
     words.textContent = text.textContent;
     button.append(words);
 
@@ -124,10 +145,15 @@ function setUpPage() {
 
   showCircles();
 
-  if (progress.circled.length === 0) {
-    say(PAGES[id].hasPhoto
-      ? 'Click anything that matters to circle it. That works in the photo too.'
-      : 'Click anything that matters to circle it.');
+  // laptop.js already has a line for the photo
+  if (PAGES[id].hasPhoto) return;
+
+  if (progress.circled.length + folder.circled.length > 0) {
+    say('Anything here worth circling?');
+  } else {
+    say(canDraw
+      ? 'Drag a circle round anything that matters, or just click it.'
+      : 'Tap anything that matters to circle it.');
   }
 }
 
@@ -135,10 +161,7 @@ function setUpPage() {
 
 function showNotes() {
   const clues = [
-    ...folder.circled.filter((name) => name in folderClues).map((name) => {
-      const [text, source] = folderClues[name];
-      return { text, source };
-    }),
+    ...folder.circled.filter((name) => isMark(name) || name in folderClues).map(describeFolderClue),
     ...progress.circled.map(describeClue),
   ];
 
@@ -155,15 +178,38 @@ function showNotes() {
   notesTab.textContent = clues.length > 0 ? `Notes, ${clues.length} circled` : 'Notes';
 }
 
-function addToNotes(text, source) {
-  const before = notesText.value.trimEnd();
-  notesText.value = `${before}${before ? '\n\n' : ''}${text}\n(${source})\n`;
-  progress.notes = notesText.value;
+function saveNotes() {
+  progress.doc = notesDoc.innerHTML;
   save();
+}
 
-  notesText.focus();
-  notesText.scrollTop = notesText.scrollHeight;
+function addToNotes(text, source) {
+  const quote = document.createElement('blockquote');
+  const from = document.createElement('cite');
+  from.textContent = source;
+  quote.append(text, from);
+
+  // an empty line under it, with the cursor there ready to type
+  const line = document.createElement('p');
+  line.append(document.createElement('br'));
+
+  const last = notesDoc.lastElementChild;
+  if (last && !last.textContent.trim()) last.remove();
+  notesDoc.append(quote, line);
+  saveNotes();
+
+  notesDoc.focus();
+  window.getSelection().collapse(line, 0);
+  line.scrollIntoView({ block: 'nearest' });
   say('Good. Now write what you think it means.');
+}
+
+// execCommand is old, but it's still the only simple way to do this and it keeps undo working
+function formatNotes(command, value) {
+  notesDoc.focus();
+  const isHeading = document.queryCommandValue('formatBlock') === 'h2';
+  document.execCommand(command, false, command === 'formatBlock' && isHeading ? 'p' : value);
+  saveNotes();
 }
 
 /* case file */
@@ -178,7 +224,7 @@ function showCaseFile() {
     fact.classList.toggle('missing', !found);
     fact.querySelector('span').textContent = text;
     fact.querySelector('small').textContent = source;
-    row.classList.toggle('crossed-out', found && name in clearedNames);
+    row.classList.toggle('crossed-out', found && cleared.includes(name));
   });
 
   fileButton.textContent = `Case file, ${countFound()} of ${Object.keys(facts).length}`;
@@ -191,8 +237,8 @@ function nameGuest(event) {
 
   if (!picked) {
     verdict.textContent = 'Pick a name first.';
-  } else if (picked in clearedNames && isFound(picked)) {
-    verdict.textContent = 'We crossed that one out. They were somewhere else at six.';
+  } else if (cleared.includes(picked) && isFound(picked)) {
+    verdict.textContent = 'You already crossed that one out.';
   } else if (picked === answer.name && answer.needs.every(isFound)) {
     solveCase();
   } else {
@@ -218,7 +264,6 @@ function showSolved() {
   document.body.classList.add('is-solved');
   document.querySelector('.solved').hidden = false;
   caseFile.inert = true;
-  window.scrollTo(0, 0);
 }
 
 // so "Play again" on the desk starts from the beginning
@@ -248,7 +293,6 @@ function showFile(show) {
 }
 
 function openNotes() {
-  endTour();
   showTab('notes');
   window.scrollTo(0, 0);
   say(notesTab.textContent === 'Notes'
@@ -257,52 +301,55 @@ function openNotes() {
 }
 
 function openBurrow() {
-  endTour();
+  if (!notes.hidden) say('Back to it. What haven’t you checked yet?');
   showTab('burrow');
-  say('Back to it. What haven’t you checked yet?');
 }
 
 function giveHint() {
+  if (!isFound('table') && !location.hash) {
+    say('Try a place from the receipt.');
+    return;
+  }
+
   const hint = hints.find(([name]) => !isFound(name));
-  say(hint ? hint[1] : 'You have enough. Read your case file again and decide.');
+  say(hint ? hint[1] : 'You have enough. Read your file again and decide.');
 }
 
-/* Alice's tour */
-
-function pointAt(targets) {
-  document.querySelector('.pointed-at')?.classList.remove('pointed-at');
-
-  // things that are hidden don't have any boxes on the page
-  const target = targets
-    .map((selector) => document.querySelector(selector))
-    .find((element) => element.getClientRects().length > 0);
-  target?.classList.add('pointed-at');
-}
+/* Alice's guide */
 
 function showTourStep(step) {
+  const { tab, file, title, text } = tour[step];
+  const isLast = step === tour.length - 1;
   tourStep = step;
-  tourButtons.hidden = false;
-  hintButton.hidden = true;
-  nextButton.textContent = step === tour.length - 1 ? 'Start searching' : 'Next';
-  pointAt(tour[step].targets);
-  say(tour[step].text);
+
+  // case-file.css uses the number to move the card and darken everything else
+  document.body.dataset.tour = step + 1;
+  showTab(tab);
+  showFile(Boolean(file));
+  [laptopSide, caseFile, sideButtons].forEach((part) => { part.inert = true; });
+
+  tourCard.hidden = false;
+  tourCard.querySelector('.tour-title').textContent = title;
+  tourCard.querySelector('.tour-text').textContent = text;
+  nextButton.textContent = isLast ? 'Start searching' : 'Next';
+  skipButton.hidden = isLast;
+  tourCard.focus({ preventScroll: true });
 }
 
 function endTour() {
   if (tourStep === -1) return;
 
   tourStep = -1;
-  tourButtons.hidden = true;
-  hintButton.hidden = false;
-  pointAt([]);
-  progress.toured = true;
-  save();
-}
+  delete document.body.dataset.tour;
+  tourCard.hidden = true;
+  [laptopSide, caseFile, sideButtons].forEach((part) => { part.inert = false; });
 
-function finishTour() {
-  endTour();
+  progress.guided = true;
+  save();
+  showTab('burrow');
+  showFile(false);
   say('Over to you. Try searching for something from the folder.');
-  document.querySelector('#search-input').focus({ preventScroll: true });
+  document.querySelector('#home h2').focus({ preventScroll: true });
 }
 
 /* start */
@@ -310,6 +357,7 @@ function finishTour() {
 document.querySelectorAll('[data-spot]').forEach((button) => {
   makeClue(button, `photo-${button.dataset.spot}`);
 });
+photoArea.addEventListener('mark', (event) => toggleClue(`photo-${event.detail}`));
 
 document.querySelectorAll('[name="suspect"]').forEach((input) => {
   input.checked = input.value === progress.picked;
@@ -320,16 +368,24 @@ document.querySelectorAll('[name="suspect"]').forEach((input) => {
   });
 });
 
-notesText.value = progress.notes;
-notesText.addEventListener('input', () => {
-  progress.notes = notesText.value;
-  save();
+if (progress.doc) notesDoc.innerHTML = progress.doc;
+document.execCommand('defaultParagraphSeparator', false, 'p');
+notesDoc.addEventListener('input', saveNotes);
+notesDoc.addEventListener('paste', (event) => {
+  // only the words, not the fonts and colors from wherever it was copied
+  event.preventDefault();
+  document.execCommand('insertText', false, event.clipboardData.getData('text/plain'));
+});
+
+document.querySelectorAll('[data-format]').forEach((button) => {
+  // keeps what you selected in your notes selected
+  button.addEventListener('mousedown', (event) => event.preventDefault());
+  button.addEventListener('click', () => formatNotes(button.dataset.format, button.dataset.value));
 });
 
 // the "Look up" links, in case you're on Notes or the same search is already open
 caseFile.addEventListener('click', (event) => {
   if (event.target.closest('a')) {
-    endTour();
     showTab('burrow');
     showFile(false);
   }
@@ -338,21 +394,18 @@ caseFile.addEventListener('click', (event) => {
 burrowTab.addEventListener('click', openBurrow);
 notesTab.addEventListener('click', openNotes);
 searchButton.addEventListener('click', () => showFile(false));
-fileButton.addEventListener('click', () => {
-  endTour();
-  showFile(true);
-});
-hintButton.addEventListener('click', giveHint);
+fileButton.addEventListener('click', () => showFile(true));
+document.querySelector('.hint-button').addEventListener('click', giveHint);
+document.querySelector('.name-guest').addEventListener('submit', nameGuest);
+document.querySelector('.close-case').addEventListener('click', forgetCase);
+skipButton.addEventListener('click', endTour);
 nextButton.addEventListener('click', () => {
   if (tourStep < tour.length - 1) {
     showTourStep(tourStep + 1);
   } else {
-    finishTour();
+    endTour();
   }
 });
-document.querySelector('.skip-button').addEventListener('click', finishTour);
-document.querySelector('.name-guest').addEventListener('submit', nameGuest);
-document.querySelector('.close-case').addEventListener('click', forgetCase);
 
 // laptop.js added its own listener first, so the new page is already there
 window.addEventListener('hashchange', () => {
@@ -361,6 +414,7 @@ window.addEventListener('hashchange', () => {
   endTour();
   showTab('burrow');
   setUpPage();
+  burrowScreen.scrollTop = 0;
 });
 
 setUpPage();
@@ -369,7 +423,7 @@ showCaseFile();
 
 if (progress.solved) {
   showSolved();
-} else if (!progress.toured && !location.hash) {
+} else if (!progress.guided && !location.hash) {
   showTourStep(0);
 }
 

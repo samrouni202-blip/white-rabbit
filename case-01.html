@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -6,6 +7,8 @@
     <title>The Tea Party | White Rabbit</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;700&family=Reenie+Beanie&display=swap">
     <link rel="stylesheet" href="css/case.css">
+    <script src="js/circling.js" defer></script>
+    <script src="js/case-01-clues.js" defer></script>
     <script src="js/case-01.js" defer></script>
 </head>
 <body>
@@ -167,7 +170,7 @@
 
     <dialog class="closeup" id="receipt" aria-labelledby="receipt-title">
         <div class="closeup__inner">
-            <div class="closeup__item closeup__item--receipt">
+            <div class="closeup__item closeup__item--receipt" data-draw>
                 <div class="receipt">
                     <span class="receipt__name">Mad Tea Party</span>
                     <button class="receipt__row clue" type="button" data-clue="address">
@@ -223,9 +226,9 @@
 
     <dialog class="closeup" id="photo" aria-labelledby="photo-title">
         <div class="closeup__inner">
-            <div class="closeup__item closeup__item--photo">
+            <div class="closeup__item closeup__item--photo" data-draw>
                 <div class="photo">
-                    <div class="photo__picture">
+                    <div class="photo__picture" id="last-photo-area" data-photo>
                         <svg class="photo__drawing" role="img" aria-label="The White Rabbit alone on a dark street"><use href="#last-photo" /></svg>
                         <button class="photo__spot photo__spot--rabbit clue" type="button" data-clue="rabbit" aria-label="The Rabbit">
                             <svg class="clue__ring" aria-hidden="true"><use href="#ring" /></svg>
@@ -266,7 +269,7 @@
 
     <dialog class="closeup" id="note" aria-labelledby="note-title">
         <div class="closeup__inner">
-            <div class="closeup__item closeup__item--note">
+            <div class="closeup__item closeup__item--note" data-draw>
                 <div class="note">
                     <span class="note__title">who I told:</span>
                     <button class="note__name clue" type="button" data-clue="hatter">
@@ -308,5 +311,6 @@
     </dialog>
 </body>
 </html>
+
 
 

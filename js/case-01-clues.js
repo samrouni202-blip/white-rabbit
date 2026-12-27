@@ -1,33 +1,34 @@
 
+
 // What counts as a clue on the laptop in case 01, and what Alice says about it.
 // cafe-1 means the second post on the "cafe" page in case-01-pages.js, they count from 0.
 
 const aliceSays = {
-  'cafe-0': 'One white glove. Keep an eye out for it.',
-  'cafe-1': 'Pepper, in tea. Who does that?',
-  'cafe-2': 'So table 7 looks out on the street.',
-  'rabbit-0': 'Same street as the receipt.',
-  'rabbit-1': 'Four people. That matches the note.',
-  'fair-0': 'That’s a witness for the Hatter.',
-  'fair-1': 'Nice hat. It doesn’t help us, though.',
-  'hatter-0': 'That’s only what the Hatter says. Did anyone else see it?',
-  'hatter-1': 'Good advice, but it isn’t proof.',
-  'library-0': 'That’s a witness for the Dormouse.',
+  'cafe-0': 'The Rabbit wears white gloves.',
+  'cafe-1': 'That’s unusual.',
+  'cafe-2': 'So table 7 looks out on the street. Worth remembering.',
+  'rabbit-0': 'That puts the Rabbit there. Who else?',
+  'rabbit-1': 'Four people. They’re the four names in your case file.',
+  'fair-0': 'That’s somebody else saying it. Check the time.',
+  'fair-1': 'Nice hat. Not a clue.',
+  'hatter-0': 'That’s only the Hatter’s word. Did anyone else see it?',
+  'hatter-1': 'Good advice. Not a clue.',
+  'library-0': 'That’s a second source. Check the time.',
   'library-1': 'That backs up the librarian.',
-  'dormouse-0': 'That’s only what the Dormouse says. Did anyone else see it?',
-  'dormouse-1': 'I’d like to know that too.',
-  'court-0': 'That’s a public record for the Knave.',
-  'court-1': 'Poor flamingo. Not our case.',
-  'knave-0': 'Nobody asked about tarts.',
-  'knave-1': 'Thursday was 4 May. What was on that day?',
-  'photo-0': 'That’s what the caption says. Does the photo agree?',
-  'photo-sign': 'The caption says home. The sign says Teacup Lane.',
-  'photo-cup': 'That’s one cup.',
-  'photo-cup2': 'Two cups, so two people.',
-  'photo-mill': 'Pepper, right next to the tea.',
-  'photo-glove': 'One white glove. Somebody else mentioned one of those.',
-  'duchess-0': 'At home, seeing nobody. Remember that one.',
-  'duchess-1': 'Even tea. Does that remind you of anything?',
+  'dormouse-0': 'It’s a start. Did anyone see the Dormouse there?',
+  'dormouse-1': 'A fair question. Not a clue.',
+  'court-0': 'That’s a public record. Check the time.',
+  'court-1': 'Not a clue.',
+  'knave-0': 'Two jam tarts on the receipt. Suspicious, but it’s not proof.',
+  'knave-1': 'Thursday was 4 May. Where was the Knave going?',
+  'photo-0': 'That’s what it says. What does the photo show?',
+  'photo-sign': 'Now compare that with the caption.',
+  'photo-cup': 'One cup. Is there another?',
+  'photo-cup2': 'That makes two cups.',
+  'photo-mill': 'Funny thing to have next to the tea.',
+  'photo-glove': 'One white glove. Whose is that?',
+  'duchess-0': 'That’s only the Duchess’s word. Check it against something else.',
+  'duchess-1': 'Odd habit.',
 };
 
 // the buttons on the Duchess's photo
@@ -75,31 +76,55 @@ const facts = {
 };
 
 // these three were somewhere else at six
-const clearedNames = {
-  hatter: 'the Hatter',
-  dormouse: 'the Dormouse',
-  knave: 'the Knave',
-};
+const cleared = ['hatter', 'dormouse', 'knave'];
 
 const answer = { name: 'duchess', needs: ['duchess', 'table'] };
 
 // Alice gives the first one you haven't found yet
 const hints = [
-  ['table', 'Search for the café. Did table 7 ask for anything unusual?'],
+  ['table', 'Has the café posted anything about that day?'],
   ['hatter', 'Look up the Hatter. Does anyone else say the same thing?'],
   ['dormouse', 'Look up the Dormouse. Did anyone else see it?'],
   ['knave', 'Look up the Knave. Public notices are worth a read.'],
   ['duchess', 'Look up the Duchess. Check the photos as well as the posts.'],
 ];
 
-// Alice shows you around the first time. She points at the first target that's on screen,
-// because the case file is behind a button on phones.
+// Alice shows you around the first time. "tab" is what's open on the laptop, and "file" means
+// it's about the case file, which is behind a button on phones.
+// Where the card goes and what's dark on each step is in case-file.css.
 const tour = [
-  { targets: ['.search'], text: 'This is Burrow. You can search for a name, a place or a time.' },
-  { targets: ['.sites'], text: 'Or open one of the four sites and look around.' },
-  { targets: ['#notes-tab'], text: 'Everything you circle goes in Notes, with where you found it. You can write there too.' },
-  { targets: ['.sheet', '#file-button'], text: 'This is your case file. When you circle proof that clears someone, I’ll cross out their name. I only do that on this case.' },
-  { targets: ['.name-button', '#file-button'], text: 'When you know who it was, pick them in the case file and click “Name the guest”. You’ll need proof first.' },
+  {
+    tab: 'notes',
+    title: 'This is Notes',
+    text: 'Everything you circle shows up here, with where you found it. If you circled anything in the folder, it’s here already.',
+  },
+  {
+    tab: 'notes',
+    title: 'You can type here',
+    text: 'Click the page and write whatever you want to remember. “Put in my notes” copies over something you circled.',
+  },
+  {
+    tab: 'burrow',
+    title: 'This is Burrow',
+    text: 'It’s how you search. Type a name, a place or a time in the box at the top.',
+  },
+  {
+    tab: 'burrow',
+    title: 'These are the four sites',
+    text: 'Click one to look around. Click the word burrow whenever you want to come back here.',
+  },
+  {
+    tab: 'burrow',
+    file: true,
+    title: 'I’ll cross names out for you',
+    text: 'When you circle proof that clears someone, I’ll cross out their name. I only do that on this case. After this one, you’ll have to do it alone.',
+  },
+  {
+    tab: 'burrow',
+    file: true,
+    title: 'This is how you finish',
+    text: 'When you think you know who it was, click their name. Then click Name the guest. You’ll need proof in your file first.',
+  },
 ];
 
 
