@@ -1,5 +1,5 @@
 // The folder for case 02. Nobody says what's a clue in this one, so it only keeps what you circle.
-// Drawing the circles is in circling.js.
+// Drawing the circles is in circling.js, and the laptop opening is in open-laptop.js.
 
 const aliceTitle = document.querySelector('.alice__title');
 const photo = document.querySelector('[data-photo]');
@@ -102,7 +102,7 @@ clueButtons.forEach((button) => {
 
 photo.addEventListener('mark', (event) => toggleCircle(event.detail));
 document.querySelector('.object--laptop').addEventListener('click', () => {
-  window.location.href = 'case-02-laptop.html';
+  openLaptop('case-02-laptop.html');
 });
 
 showCircles();

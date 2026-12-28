@@ -2,7 +2,7 @@
 /*
  * Case 01, The Tea Party.
  * Pick things up from the folder, circle what matters, and Alice tells you what to do next.
- * Drawing the circles is in circling.js.
+ * Drawing the circles is in circling.js, and the laptop opening is in open-laptop.js.
  */
 
 // What Alice says when you pick something up.
@@ -176,7 +176,7 @@ class CaseTable {
     }
 
     openLaptop() {
-        window.location.href = "case-01-laptop.html";
+        openLaptop("case-01-laptop.html");
     }
 
     load() {
