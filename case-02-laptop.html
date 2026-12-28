@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Burrow | White Rabbit</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;700&display=swap">
+  <!-- the same laptop as in case 01 -->
+  <link rel="stylesheet" href="css/laptop.css">
+  <link rel="stylesheet" href="css/case-file.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="bar__back" href="case-02.html">Close the laptop</a>
+    <h1 class="bar__title">The Wrong Street</h1>
+  </header>
+
+  <div class="workspace">
+    <div class="laptop-side">
+      <form class="search" id="search" role="search">
+        <a class="search__logo" href="#" aria-label="Burrow, start page">burrow</a>
+        <input class="search__input" id="search-input" type="search" aria-label="Search Burrow" placeholder="Name, place or time" autocomplete="off" spellcheck="false">
+        <button class="search__button" type="submit">Search</button>
+      </form>
+
+      <!-- laptop.js shows one of these three at a time -->
+      <main class="screen">
+        <section id="home">
+          <h2 class="screen__title" tabindex="-1">Search, or pick a site.</h2>
+          <!-- Lookinglass goes in here once the shop photos are drawn -->
+          <ul class="sites">
+            <li>
+              <a class="site" href="#site=Chirper">
+                <span class="site__name">Chirper</span>
+                <span>Short posts. People say where they are, and it isn’t always true.</span>
+              </a>
+            </li>
+            <li>
+              <a class="site" href="#site=The+Wonderland+Gazette">
+                <span class="site__name">The Gazette</span>
+                <span>Local news and public notices.</span>
+              </a>
+            </li>
+            <li>
+              <a class="site" href="#site=Teapot">
+                <span class="site__name">Teapot</span>
+                <span>A forum where neighbours talk.</span>
+              </a>
+            </li>
+          </ul>
+        </section>
+
+        <section id="results" hidden>
+          <h2 class="results__count" id="results-count" tabindex="-1"></h2>
+          <ul id="results-list"></ul>
+        </section>
+
+        <article class="page" id="page" hidden>
+          <a class="page__back" id="page-back" href="#">Back to results</a>
+          <p class="page__site" id="page-site"></p>
+          <h2 class="page__title" id="page-title" tabindex="-1"></h2>
+          <p class="page__about" id="page-about"></p>
+          <!-- empty until the photos are drawn, but laptop.js needs it -->
+          <div class="page__photo" id="page-photo" hidden></div>
+          <ul id="page-posts"></ul>
+        </article>
+      </main>
+
+      <div class="alice">
+        <div role="status">
+          <p class="alice__name">Alice</p>
+          <p class="alice__text" id="alice-text"></p>
+        </div>
+      </div>
+    </div>
+
+    <aside class="case-file" aria-label="Case file">
+      <p class="file-tab">CASE 02</p>
+      <div class="sheet">
+        <h2>Where was this photo taken?</h2>
+        <p><a href="#search=Hatter">The Hatter</a> posted this on 5 May, with <a href="#search=Teacup+Lane">Teacup Lane</a> as the caption. Four shops have an awning like that.</p>
+
+        <div class="name-guest">
+          <ul>
+            <li>
+              <h3>Dodo’s Prizes</h3>
+              <a class="look-up" href="#search=Dodo%E2%80%99s+Prizes" aria-label="Look up Dodo’s Prizes">Look up</a>
+            </li>
+            <li>
+              <h3>Mock Turtle Soup</h3>
+              <a class="look-up" href="#search=Mock+Turtle+Soup" aria-label="Look up Mock Turtle Soup">Look up</a>
+            </li>
+            <li>
+              <h3>Bill’s Ladders</h3>
+              <a class="look-up" href="#search=Bill%E2%80%99s+Ladders" aria-label="Look up Bill’s Ladders">Look up</a>
+            </li>
+            <li>
+              <h3>Cheshire Cheese</h3>
+              <a class="look-up" href="#search=Cheshire+Cheese" aria-label="Look up Cheshire Cheese">Look up</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+
+    <nav class="side-buttons" aria-label="Switch view">
+      <button id="search-button" type="button" aria-pressed="true">Search</button>
+      <button id="file-button" type="button" aria-pressed="false">Case file</button>
+    </nav>
+  </div>
+
+  <template id="result-template">
+    <li>
+      <a class="result">
+        <span class="result__url"></span>
+        <span class="result__title"></span>
+        <span class="result__preview"></span>
+      </a>
+    </li>
+  </template>
+
+  <template id="post-template">
+    <li class="post">
+      <p class="post__when"></p>
+      <p class="post__text"></p>
+    </li>
+  </template>
+
+  <script src="js/case-02-pages.js"></script>
+  <script src="js/laptop.js"></script>
+  <script src="js/case-02-file.js"></script>
+</body>
+</html>
