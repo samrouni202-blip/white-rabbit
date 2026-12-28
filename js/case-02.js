@@ -1,9 +1,7 @@
 // The folder for case 02. Nobody says what's a clue in this one, so it only keeps what you circle.
 // Drawing the circles is in circling.js.
 
-const alice = document.querySelector('.alice');
 const aliceTitle = document.querySelector('.alice__title');
-const aliceText = document.querySelector('.alice__text');
 const photo = document.querySelector('[data-photo]');
 const clueButtons = [...document.querySelectorAll('[data-clue]')];
 
@@ -80,19 +78,6 @@ function showCircles() {
   showMarks(photo, saved.circled.filter(isMark), makeMark);
 }
 
-/* Alice */
-
-function aliceSays(title, text) {
-  aliceTitle.textContent = title;
-  aliceText.textContent = text;
-}
-
-// The laptop for this case isn't made yet. When it is, this only has to open case-02-laptop.html.
-function openLaptop() {
-  aliceSays('The laptop isn’t ready yet', 'You can still look through the folder. Everything you circle is saved for later.');
-  alice.scrollIntoView({ block: 'nearest' });
-}
-
 /* start */
 
 document.querySelectorAll('[data-opens]').forEach((button) => {
@@ -116,7 +101,9 @@ clueButtons.forEach((button) => {
 });
 
 photo.addEventListener('mark', (event) => toggleCircle(event.detail));
-document.querySelector('.object--laptop').addEventListener('click', openLaptop);
+document.querySelector('.object--laptop').addEventListener('click', () => {
+  window.location.href = 'case-02-laptop.html';
+});
 
 showCircles();
 
