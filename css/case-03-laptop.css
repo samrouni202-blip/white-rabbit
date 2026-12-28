@@ -1,0 +1,285 @@
+/*
+ * The laptop in case 03: the street cameras, the blanks in the case file and typing a name.
+ * Loads after laptop.css and case-file.css and uses their colors.
+ */
+
+.drawings {
+    position: absolute;
+    width: 0;
+    height: 0;
+}
+
+.sign-text {
+    fill: var(--ink);
+    font-family: Archivo, sans-serif;
+    font-weight: 800;
+    text-anchor: middle;
+}
+
+/* The kitchen photo is almost square, so full width would push the caption off the screen. */
+.page__photo {
+    max-width: 600px;
+}
+
+
+/* ---------- Town Cameras ---------- */
+
+/* The controls and the picture should fit on the screen together. */
+.screen:has(.page--cameras:not([hidden])) {
+    padding-top: 16px;
+}
+
+.page--cameras .page__site {
+    display: none;
+}
+
+.page--cameras .page__title {
+    font-size: 25px;
+    line-height: 1.1;
+}
+
+.page--cameras .page__about {
+    margin: 3px 0 11px;
+    font-size: 15px;
+}
+
+.cameras {
+    max-width: max(360px, (100vh - 520px) * 1.777);
+}
+
+.cameras__list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border: 2px solid var(--ink);
+    border-bottom: 0;
+}
+
+.cameras__list button {
+    padding: 10px 11px;
+    border: 0;
+    border-right: 1.5px solid var(--ink);
+    background: none;
+    font: 700 14.5px/1.25 Archivo, sans-serif;
+    text-align: left;
+}
+
+.cameras__list button:last-child {
+    border-right: 0;
+}
+
+.cameras__list button:hover {
+    background: #d9dcd7;
+}
+
+.cameras__list [aria-current="true"],
+.cameras__list [aria-current="true"]:hover {
+    background: var(--ink);
+    color: var(--white);
+}
+
+.cameras__time {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 14px;
+    align-items: center;
+    padding: 7px 10px;
+    background: var(--ink);
+}
+
+.cameras__time button {
+    padding: 10px 13px;
+    border: 0;
+    background: var(--white);
+    color: var(--ink);
+    font: 700 15px/1.2 Archivo, sans-serif;
+}
+
+.cameras__time button:hover {
+    background: var(--line);
+}
+
+.cameras__time input {
+    width: 100%;
+    height: 28px;
+    margin: 0;
+    accent-color: var(--marker);
+    cursor: pointer;
+}
+
+.cameras__time :focus-visible {
+    outline-color: var(--white);
+}
+
+.cameras__screen {
+    position: relative;
+    border: 2px solid var(--ink);
+    background: #1c201c;
+}
+
+.cameras__screen svg {
+    display: block;
+    width: 100%;
+}
+
+.cameras__label {
+    position: absolute;
+    top: 9px;
+    left: 10px;
+    padding: 4px 8px;
+    background: var(--ink);
+    color: var(--white);
+    font: 700 14px/1.2 var(--mono);
+    pointer-events: none;
+}
+
+.cameras .ring {
+    top: 0;
+    left: 0;
+    display: none;
+    width: 100%;
+    height: 100%;
+}
+
+.cameras .circled .ring {
+    display: block;
+}
+
+
+/* ---------- Messages ---------- */
+
+/* Where Alice stands in the other cases. Gone when there's nothing to say. */
+.message {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    padding: 24px var(--side);
+    background: var(--ink);
+    color: var(--white);
+}
+
+.message:has(.message__text:empty) {
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.message__text {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.is-solved .message {
+    display: none;
+}
+
+
+/* ---------- Case file ---------- */
+
+.blanks__row {
+    padding: 11px 0;
+    border-top: 1.5px solid var(--ink);
+    font: 700 16px/21px var(--mono);
+    letter-spacing: -0.03em;
+}
+
+.blanks__row::before {
+    content: "";
+    display: block;
+    width: var(--bar);
+    height: 21px;
+    background: var(--ink);
+}
+
+.blanks__row span,
+.is-solved .blanks__row::before {
+    display: none;
+}
+
+.is-solved .blanks__row span {
+    display: inline;
+}
+
+.accusation {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    margin-top: 20px;
+}
+
+.accusation__name {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    height: 52px;
+    margin-bottom: 10px;
+    padding: 0 14px;
+    border: 2px solid var(--ink);
+    border-radius: 0;
+    background: #fff;
+    color: var(--ink);
+    font: 400 17px/1 var(--mono);
+}
+
+.accusation__name::placeholder {
+    color: #5e645d;
+    opacity: 1;
+}
+
+.accusation__name:focus {
+    outline: none;
+    box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+.is-solved .accusation__name {
+    display: none;
+}
+
+
+/* ---------- Phones and tablets ---------- */
+
+@media (max-width: 900px) {
+    .cameras {
+        max-width: none;
+    }
+
+    .cameras__list {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .cameras__list button:nth-child(2) {
+        border-right: 0;
+    }
+
+    .cameras__list button:nth-child(-n + 2) {
+        border-bottom: 1.5px solid var(--ink);
+    }
+
+    .cameras__time {
+        gap: 8px;
+        padding: 8px;
+    }
+
+    .cameras__time button {
+        padding: 11px 9px;
+        font-size: 14px;
+    }
+
+    .cameras__label {
+        top: 6px;
+        left: 6px;
+        font-size: 12px;
+    }
+
+    .message {
+        bottom: 58px;
+        padding-top: 16px;
+        padding-bottom: 16px;
+    }
+
+    .message__text {
+        font-size: 16px;
+    }
+}
+
+
+

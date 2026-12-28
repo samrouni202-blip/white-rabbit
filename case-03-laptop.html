@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Burrow | White Rabbit</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;700&display=swap">
+    <link rel="stylesheet" href="css/laptop.css">
+    <link rel="stylesheet" href="css/case-file.css">
+    <link rel="stylesheet" href="css/case-03-laptop.css">
+    <script src="js/case-03-pages.js" defer></script>
+    <script src="js/case-03-clues.js" defer></script>
+    <script src="js/circling.js" defer></script>
+    <script src="js/laptop.js" defer></script>
+    <script src="js/town-cameras.js" defer></script>
+    <script src="js/notes.js" defer></script>
+    <script src="js/case-03-laptop.js" defer></script>
+</head>
+<body>
+    <!-- Everything the street cameras are drawn with. town-cameras.js puts the pieces together. -->
+    <svg class="drawings" aria-hidden="true">
+        <defs>
+            <pattern id="dots" width="1.5" height="1.5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+                <circle cx="0.75" cy="0.75" r="0.34" fill="#101310" />
+            </pattern>
+
+            <g id="window">
+                <rect width="8" height="11" />
+                <path d="M4 0V11M0 5.5H8" stroke="#969c95" stroke-width="0.8" />
+            </g>
+
+            <!-- Camera 1: Lantern Row -->
+            <g id="camera-1">
+                <rect width="160" height="90" fill="#1c201c" />
+                <rect y="14" width="52" height="58" fill="#5e645d" />
+                <rect x="52" y="6" width="66" height="66" fill="#969c95" />
+                <rect x="118" y="18" width="42" height="54" fill="#6d736c" />
+                <g fill="#363b36">
+                    <use href="#window" x="8" y="24" />
+                    <use href="#window" x="26" y="24" fill="#f4f6f4" />
+                    <use href="#window" x="8" y="46" />
+                    <use href="#window" x="26" y="46" />
+                    <use href="#window" x="60" y="14" />
+                    <use href="#window" x="76" y="14" />
+                    <use href="#window" x="126" y="28" />
+                    <use href="#window" x="142" y="28" />
+                    <use href="#window" x="126" y="50" />
+                </g>
+
+                <!-- The mender's shop, with a clock over the door -->
+                <rect x="58" y="36" width="28" height="28" fill="#1c201c" />
+                <path d="M67 36V64M77 36V64" stroke="#969c95" />
+                <rect x="94" y="38" width="15" height="34" fill="#363b36" />
+                <circle cx="101" cy="22" r="9.5" fill="#f4f6f4" stroke="#0c0e0c" stroke-width="2" />
+                <path d="M101 14.5V18M101 26V29.5M93.5 22H97M105 22H108.5" stroke="#0c0e0c" stroke-width="1.8" />
+
+                <!-- Street and lamp -->
+                <rect y="72" width="160" height="18" fill="#4a4f4a" />
+                <rect y="72" width="160" height="2" fill="#969c95" />
+                <path d="M120.5 24H133.5L142.5 74H112.5Z" fill="#d9dcd7" opacity="0.32" />
+                <path d="M122 82V24H130" fill="none" stroke="#0c0e0c" stroke-width="1.8" />
+                <rect x="126" y="24" width="8" height="3" fill="#f4f6f4" />
+                <rect width="160" height="90" fill="url(#dots)" opacity="0.4" />
+            </g>
+
+            <!-- Camera 2: Mill Street -->
+            <g id="camera-2">
+                <rect width="160" height="90" fill="#1c201c" />
+                <rect x="12" y="8" width="9" height="46" fill="#363b36" />
+                <rect x="10" y="6" width="13" height="4" fill="#0c0e0c" />
+                <path d="M0 72V42L12 32L24 42V38L36 28L48 38V72Z" fill="#5e645d" />
+                <rect x="48" y="4" width="112" height="68" fill="#969c95" />
+                <g fill="#363b36">
+                    <use href="#window" x="58" y="10" />
+                    <use href="#window" x="80" y="10" fill="#f4f6f4" />
+                    <use href="#window" x="102" y="10" />
+                    <use href="#window" x="130" y="10" />
+                </g>
+
+                <!-- The shop with the striped awning -->
+                <rect x="62" y="42" width="48" height="28" fill="#1c201c" />
+                <path d="M58 34H114L118 44H54Z" fill="#f4f6f4" />
+                <path d="M69 34H80L79 44H66ZM92 34H103L106 44H93Z" fill="#363b36" />
+                <rect x="126" y="42" width="16" height="30" fill="#363b36" />
+
+                <!-- Street and sign -->
+                <rect y="72" width="160" height="18" fill="#4a4f4a" />
+                <rect y="72" width="160" height="2" fill="#c2c6c0" />
+                <path d="M36 84V22" stroke="#0c0e0c" stroke-width="2.4" />
+                <rect x="20" y="22" width="32" height="10" fill="#f4f6f4" stroke="#0c0e0c" stroke-width="1.2" />
+                <text class="sign-text" x="36" y="29.5" font-size="6.5">MILL ST</text>
+                <rect width="160" height="90" fill="url(#dots)" opacity="0.4" />
+            </g>
+
+            <!-- Camera 3: the bridge -->
+            <g id="camera-3">
+                <rect width="160" height="90" fill="#363b36" />
+                <path d="M0 50L20 38L44 48L70 34L104 46L132 36L160 46V70H0Z" fill="#1c201c" />
+                <rect y="62" width="160" height="28" fill="#1c201c" />
+                <path d="M8 82H34M52 86H86M104 81H134M126 87H148" stroke="#7b817a" stroke-width="1.2" />
+                <path d="M0 60H160V74H130C124 60 98 60 92 74H68C62 60 36 60 30 74H0Z" fill="#969c95" />
+                <rect y="56" width="160" height="5" fill="#c2c6c0" />
+                <path d="M6 56V44M26 56V44M46 56V44M66 56V44M86 56V44M106 56V44M126 56V44M146 56V44M0 44H160" stroke="#0c0e0c" stroke-width="1.4" />
+                <path d="M78 6H92L112 56H58Z" fill="#d9dcd7" opacity="0.5" />
+                <path d="M85 56V6" stroke="#0c0e0c" stroke-width="1.8" />
+                <rect x="80" y="4" width="10" height="4" fill="#f4f6f4" />
+                <rect width="160" height="90" fill="url(#dots)" opacity="0.4" />
+            </g>
+
+            <!-- Camera 4: Garden Lane -->
+            <g id="camera-4">
+                <rect width="160" height="90" fill="#1c201c" />
+
+                <!-- The Duchess's house -->
+                <path d="M58 72V26L90 8L122 26V72Z" fill="#969c95" />
+                <path d="M54 28L90 6L126 28" fill="none" stroke="#0c0e0c" stroke-width="3" />
+                <rect x="106" y="4" width="8" height="16" fill="#4a4f4a" />
+                <use href="#window" x="68" y="34" fill="#363b36" />
+                <rect x="98" y="36" width="17" height="36" fill="#363b36" />
+                <rect x="64" y="52" width="20" height="11" fill="#f4f6f4" />
+                <path d="M74 52V63" stroke="#969c95" />
+
+                <!-- Hedges -->
+                <rect y="48" width="58" height="24" fill="#5e645d" />
+                <rect x="122" y="48" width="38" height="24" fill="#5e645d" />
+                <path d="M0 48C6 39 12 39 18 46C24 37 32 37 38 45C44 38 52 38 58 48M122 48C128 39 136 39 141 47C147 39 154 39 160 48" fill="#363b36" />
+
+                <!-- Street and lamp -->
+                <rect y="72" width="160" height="18" fill="#4a4f4a" />
+                <rect y="72" width="160" height="2" fill="#969c95" />
+                <path d="M122.5 26H135.5L144.5 74H114.5Z" fill="#d9dcd7" opacity="0.32" />
+                <path d="M124 82V26H132" fill="none" stroke="#0c0e0c" stroke-width="1.8" />
+                <rect x="128" y="26" width="8" height="3" fill="#f4f6f4" />
+                <rect width="160" height="90" fill="url(#dots)" opacity="0.4" />
+            </g>
+
+            <!-- The mender's door, once somebody has opened it -->
+            <g id="open-door">
+                <rect x="94" y="38" width="15" height="34" fill="#f4f6f4" />
+                <path d="M94 38L86 41V76L94 72Z" fill="#363b36" />
+            </g>
+
+            <!-- People and animals. Their feet are at 0,0. -->
+            <g id="hare">
+                <path d="M-8 0L-7 -22Q0 -29 7 -22L8 0Z" fill="#0c0e0c" />
+                <circle cy="-28" r="5" fill="#363b36" />
+                <path d="M-4 -31Q-8 -48 -3 -48Q1 -46 -1 -32ZM1 -32Q1 -48 6 -47Q10 -44 4 -31Z" fill="#363b36" />
+            </g>
+
+            <g id="cat">
+                <path d="M-9 0V-7Q-4 -11 4 -9L5 -14L8 -12L11 -14V-6L8 -5V0H5V-4H-5V0Z" fill="#0c0e0c" />
+                <path d="M-9 -6Q-15 -8 -13 -16" fill="none" stroke="#0c0e0c" stroke-width="1.8" />
+            </g>
+
+            <g id="umbrella">
+                <path d="M-7 0L-6 -22Q0 -28 6 -22L7 0Z" fill="#1c201c" />
+                <circle cy="-28" r="4" fill="#363b36" />
+                <path d="M-15 -32A15 12 0 0 1 15 -32Z" fill="#0c0e0c" />
+                <path d="M0 -44V-20" stroke="#0c0e0c" stroke-width="1.2" />
+            </g>
+
+            <g id="coat">
+                <path d="M-10 0L-8 -24Q0 -32 8 -24L10 0Z" fill="#0c0e0c" />
+                <circle cy="-31" r="4.8" fill="#363b36" />
+            </g>
+
+            <g id="ticket">
+                <rect width="11.5" height="6.5" fill="#f4f6f4" />
+            </g>
+
+            <!-- The real Hatter: a shorter hat, and the ticket says 10/6 -->
+            <g id="hatter">
+                <use href="#coat" />
+                <path d="M-9.5 -36.5H9.5V-34.1H-9.5ZM-6.5 -49H6.5V-36H-6.5Z" fill="#0c0e0c" />
+                <g transform="translate(-1 -45) rotate(6)">
+                    <use href="#ticket" />
+                    <text class="sign-text" x="5.75" y="5" font-size="4.9">10/6</text>
+                </g>
+            </g>
+
+            <!-- Whoever took the watch, too far away to read the ticket -->
+            <g id="tall-hat">
+                <use href="#coat" />
+                <path d="M-9.5 -36.5H9.5V-34.1H-9.5ZM-6.5 -58H6.5V-36H-6.5Z" fill="#0c0e0c" />
+            </g>
+
+            <g id="tall-hat-close">
+                <use href="#tall-hat" />
+                <g transform="translate(-1 -50) rotate(6)">
+                    <use href="#ticket" />
+                    <text class="sign-text" x="5.75" y="5" font-size="4.9">10/9</text>
+                </g>
+            </g>
+
+            <g id="cook">
+                <path d="M-11 0L-7 -25Q0 -32 7 -25L11 0Z" fill="#0c0e0c" />
+                <path d="M-5 -23H4L7 -2H-7Z" fill="#f4f6f4" />
+                <circle cy="-32" r="5" fill="#363b36" />
+                <path d="M-5 -32A5 5 0 0 1 5 -32Z" fill="#0c0e0c" />
+                <circle cx="2.5" cy="-39" r="3.3" fill="#0c0e0c" />
+            </g>
+
+            <g id="cook-with-hat">
+                <use href="#cook" />
+                <path d="M10 -14H26V-11.6H10ZM12.5 -33H23.5V-13H12.5Z" fill="#0c0e0c" />
+                <g transform="translate(13 -28) rotate(6)">
+                    <use href="#ticket" />
+                    <text class="sign-text" x="5.75" y="5" font-size="4.9">10/9</text>
+                </g>
+            </g>
+        </defs>
+    </svg>
+
+    <header class="bar">
+        <a class="bar__back" href="case-03.html">Close the laptop</a>
+        <h1 class="bar__title">The Stolen Watch</h1>
+    </header>
+
+    <div class="workspace">
+        <div class="laptop-side">
+            <div class="tabs">
+                <button id="burrow-tab" type="button" aria-pressed="true">Burrow</button>
+                <button id="notes-tab" type="button" aria-pressed="false">Notes</button>
+            </div>
+
+            <form class="search" id="search" role="search">
+                <a class="search__logo" href="#" aria-label="Burrow, start page">burrow</a>
+                <input class="search__input" id="search-input" type="search" aria-label="Search Burrow" placeholder="Name, place or time" autocomplete="off" spellcheck="false">
+                <button class="search__button" type="submit">Search</button>
+            </form>
+
+            <!-- laptop.js shows one of these three at a time -->
+            <main class="screen" id="screen" data-draw>
+                <section id="home">
+                    <h2 class="screen__title" tabindex="-1">Search for anything.</h2>
+                    <ul class="sites">
+                        <li>
+                            <a class="site" href="#site=Chirper">
+                                <span class="site__name">Chirper</span>
+                                <span>Short posts. People say where they are, and it isn’t always true.</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="site" href="#site=Lookinglass">
+                                <span class="site__name">Lookinglass</span>
+                                <span>Photos. Look at the background.</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="site" href="#site=The+Wonderland+Gazette">
+                                <span class="site__name">The Gazette</span>
+                                <span>Local news and public notices.</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="site" href="#site=Teapot">
+                                <span class="site__name">Teapot</span>
+                                <span>A forum where neighbours talk.</span>
+                            </a>
+                        </li>
+                    </ul>
+                </section>
+
+                <section id="results" hidden>
+                    <h2 class="results__count" id="results-count" tabindex="-1"></h2>
+                    <ul id="results-list"></ul>
+                </section>
+
+                <article class="page" id="page" hidden>
+                    <a class="page__back" id="page-back" href="#">Back to results</a>
+                    <p class="page__site" id="page-site"></p>
+                    <h2 class="page__title" id="page-title" tabindex="-1"></h2>
+                    <p class="page__about" id="page-about"></p>
+
+                    <div class="page__photo" id="page-photo" hidden>
+                        <div class="photo-area" id="kitchen" data-photo>
+                            <svg viewBox="0 0 100 80" role="img" aria-label="A cook with a bun and a white apron, next to a stove with a steaming pan">
+                                <rect width="100" height="80" fill="#c2c6c0" />
+                                <rect width="100" height="14" fill="#7b817a" />
+
+                                <!-- Pans on the wall -->
+                                <path d="M8 14V22M24 14V20M40 14V24" stroke="#0c0e0c" stroke-width="1.4" />
+                                <circle cx="8" cy="28" r="6.5" fill="#363b36" />
+                                <circle cx="24" cy="26" r="6" fill="#1c201c" />
+                                <circle cx="40" cy="29" r="5.5" fill="#363b36" />
+
+                                <!-- Stove and soup -->
+                                <rect y="54" width="56" height="26" fill="#363b36" />
+                                <rect x="4" y="59" width="20" height="17" fill="#1c201c" />
+                                <rect x="30" y="59" width="20" height="17" fill="#1c201c" />
+                                <path d="M10 40H40L37 54H13Z" fill="#0c0e0c" />
+                                <path d="M20 37C17 33 23 32 20 28M29 37C26 33 32 32 29 28" fill="none" stroke="#f4f6f4" stroke-width="1.4" />
+
+                                <use href="#cook" transform="translate(76 82) scale(1.65)" />
+
+                                <!-- Pepper mill, on its own stool -->
+                                <rect x="88" y="58" width="9" height="16" fill="#5e645d" />
+                                <path d="M88 58H97L95 52H90Z" fill="#0c0e0c" />
+                                <rect x="84" y="74" width="16" height="6" fill="#363b36" />
+
+                                <rect width="100" height="80" fill="url(#dots)" opacity="0.34" />
+                            </svg>
+                        </div>
+                        <p class="photo-tip">Circle anything in the photo you want to keep.</p>
+                    </div>
+
+                    <!-- town-cameras.js draws what each camera saw -->
+                    <div class="cameras" id="cameras" hidden>
+                        <div class="cameras__controls">
+                            <div class="cameras__list">
+                                <button type="button" data-camera="1">1. Lantern Row</button>
+                                <button type="button" data-camera="2">2. Mill Street</button>
+                                <button type="button" data-camera="3">3. The bridge</button>
+                                <button type="button" data-camera="4">4. Garden Lane</button>
+                            </div>
+                            <div class="cameras__time">
+                                <button type="button" data-step="-1">Earlier</button>
+                                <input id="camera-time" type="range" min="0" max="35" value="0" aria-label="Time">
+                                <button type="button" data-step="1">Later</button>
+                            </div>
+                        </div>
+
+                        <div class="cameras__screen" data-draw>
+                            <div class="photo-area" id="camera-picture" role="group" data-photo>
+                                <svg viewBox="0 0 160 90" aria-hidden="true">
+                                    <use id="camera-street" />
+                                    <use id="camera-door" href="#open-door" />
+                                    <use id="camera-figure" />
+                                    <rect id="camera-daylight" width="160" height="90" fill="#d9dcd7" opacity="0.2" />
+                                </svg>
+                            </div>
+                            <p class="cameras__label" id="camera-label" aria-live="polite"></p>
+                        </div>
+                        <p class="photo-tip">Friday 5 May, 18:00 to 23:50. You can circle anything in the picture.</p>
+                    </div>
+
+                    <ul id="page-posts"></ul>
+                </article>
+            </main>
+
+            <section class="notes" id="notes" hidden>
+                <div class="notes-side">
+                    <div class="notes-tools" role="toolbar" aria-label="Formatting">
+                        <button type="button" data-format="formatBlock" data-value="h2">Heading</button>
+                        <button type="button" data-format="bold"><b>Bold</b></button>
+                        <button type="button" data-format="insertUnorderedList">List</button>
+                    </div>
+                    <div class="notes-paper">
+                        <div class="notes-doc" id="notes-page" contenteditable="true" spellcheck="false" role="textbox" aria-multiline="true" aria-label="Your notes"><h1>The Stolen Watch</h1><p>Who took it?</p><p><br></p></div>
+                    </div>
+                </div>
+                <div class="circled-side">
+                    <h3>What you circled</h3>
+                    <p class="nothing-circled" id="nothing-circled">Nothing yet. Circle something in Burrow or in the folder and it shows up here.</p>
+                    <ul class="circled-list" id="circled-list"></ul>
+                </div>
+            </section>
+
+            <section class="solved" id="solved" hidden>
+                <h2 id="solved-title" tabindex="-1">It was the Cook</h2>
+                <dl>
+                    <div><dt>Where and when</dt><dd>The March Hare’s shop on Lantern Row. The clock on the floor stopped at 21:40.</dd></div>
+                    <div><dt>What the camera saw</dt><dd>Ten minutes later, somebody left in a very tall hat with a 10/9 ticket.</dd></div>
+                    <div><dt>Why not the Hatter</dt><dd>The Hatter was at the library until eleven, in a 10/6 hat.</dd></div>
+                    <div><dt>Who had that hat</dt><dd>There’s only one, and it was paid for in pepper. The Duchess was at the palace, but the Duchess’s cook had the night off.</dd></div>
+                    <div><dt>What settled it</dt><dd>At 22:20 a camera on Garden Lane caught the Cook with the hat off. The Cook had said “Never left the kitchen.”</dd></div>
+                </dl>
+                <p><b>You found all of that from one question.</b> The Cook set up the second Hatter account so people would blame the wrong person.</p>
+                <p>Some real cameras are open to everyone too, like the ones for traffic and weather. If a camera asks for a password, it isn’t public, so leave it alone. And don’t use the open ones to follow real people.</p>
+                <p>The White Rabbit is safe and has the watch back. It’s still two days slow.</p>
+                <a class="close-case" id="close-case" href="desk.html">Close the case</a>
+            </section>
+
+            <!-- Alice stays out of this case. laptop.js still needs somewhere to put her lines. -->
+            <p id="alice-text" hidden></p>
+
+            <div class="message" role="status">
+                <p class="message__text" id="message"></p>
+            </div>
+        </div>
+
+        <aside class="case-file" id="case-file" aria-label="Case file">
+            <p class="file-tab">CASE 03</p>
+            <div class="sheet">
+                <h2>Who took the White Rabbit’s watch?</h2>
+                <p>Stolen: one gold pocket watch.</p>
+
+                <form class="accusation" id="accusation">
+                    <!-- Stays blacked out until the case is solved -->
+                    <ul class="blanks" id="blanks" aria-label="Not known yet">
+                        <li class="blanks__row" style="--bar: 74%"><span>The March Hare’s, Lantern Row</span></li>
+                        <li class="blanks__row" style="--bar: 46%"><span>Friday 5 May, 21:40</span></li>
+                        <li class="blanks__row" style="--bar: 90%"><span>In a hat that cost 10/9</span></li>
+                        <li class="blanks__row" style="--bar: 58%"><span>The Duchess’s cook</span></li>
+                    </ul>
+
+                    <div class="name-end">
+                        <p class="verdict" id="verdict" role="status"></p>
+                        <input class="accusation__name" id="thief-name" type="text" aria-label="Who took it" placeholder="Type a name" autocomplete="off" spellcheck="false">
+                        <button class="name-button" type="submit">Name the thief</button>
+                        <p class="solved-stamp">Solved</p>
+                    </div>
+                </form>
+            </div>
+        </aside>
+
+        <nav class="side-buttons" aria-label="Switch view">
+            <button id="search-button" type="button" aria-pressed="true">Search</button>
+            <button id="file-button" type="button" aria-pressed="false">Case file</button>
+        </nav>
+    </div>
+
+    <template id="result-template">
+        <li>
+            <a class="result">
+                <span class="result__url"></span>
+                <span class="result__title"></span>
+                <span class="result__preview"></span>
+            </a>
+        </li>
+    </template>
+
+    <template id="post-template">
+        <li class="post">
+            <p class="post__when"></p>
+            <p class="post__text"></p>
+        </li>
+    </template>
+
+    <!-- Replaces .post__text above, so posts can be circled -->
+    <template id="post-button-template">
+        <button class="post__text post-clue" type="button">
+            <span class="clue-words"></span>
+        </button>
+    </template>
+
+    <template id="spot-template">
+        <button class="photo-spot" type="button"></button>
+    </template>
+
+    <template id="circled-template">
+        <li>
+            <p class="circled-text"></p>
+            <p class="circled-source"></p>
+            <button type="button">Put in my notes</button>
+        </li>
+    </template>
+
+    <template id="ring-template">
+        <svg class="ring" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M22 7C70 0 150 -1 187 5C202 10 201 49 189 54C150 61 48 61 11 55C-2 50 -1 13 9 8C30 2 62 2 96 4" />
+        </svg>
+    </template>
+</body>
+</html>
+
+
+

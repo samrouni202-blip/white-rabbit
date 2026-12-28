@@ -1,0 +1,111 @@
+/*
+ * The folder for case 03. Only what's different from case 01, the rest is in case.css.
+ */
+
+/* ---------- Question card ---------- */
+
+.card--question .card__text {
+    font-size: 9.4cqi;
+    line-height: 1.2;
+}
+
+
+/* ---------- Blacked-out report ---------- */
+
+.object--report {
+    --x: -256;
+    --y: -318;
+    --w: 268;
+    --turn: 2deg;
+}
+
+/* It isn't a button, so it doesn't light up like the others. */
+.object--report:hover .object__item {
+    box-shadow: none;
+}
+
+.report {
+    box-sizing: border-box;
+    height: 128cqi;
+    padding: 10cqi 9cqi;
+    background: #d9dcd7;
+}
+
+.report__bar {
+    display: block;
+    height: 6.5cqi;
+    margin-bottom: 4.4cqi;
+    background: var(--ink);
+}
+
+.report__bar--40 {
+    width: 40%;
+}
+
+.report__bar--55 {
+    width: 55%;
+}
+
+.report__bar--62 {
+    width: 62%;
+}
+
+.report__bar--84 {
+    width: 84%;
+}
+
+.report__bar--92 {
+    width: 92%;
+}
+
+.report__line {
+    display: flex;
+    gap: 3cqi;
+    align-items: center;
+    margin-bottom: 4.4cqi;
+    font: 700 7cqi/1 var(--mono);
+    white-space: nowrap;
+}
+
+.report__line .report__bar {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+
+/* ---------- Close-ups ---------- */
+
+.briefing--question .briefing__title {
+    max-width: 12em;
+    margin-top: 44px;
+    font-size: clamp(34px, 5vw, 74px);
+}
+
+.briefing--question .briefing__text {
+    margin-top: 26px;
+    font-size: clamp(18px, 1.7vw, 23px);
+}
+
+.photo__spot--watch {
+    top: 21%;
+    left: 24%;
+    width: 56%;
+    height: 70%;
+}
+
+
+/* ---------- Phones, tablets and short screens ---------- */
+
+@media (max-width: 900px), (max-height: 600px) {
+    .object--report {
+        --x: 228;
+        --y: 68;
+        --w: 150;
+    }
+
+    .briefing--question .briefing__title {
+        margin-top: 30px;
+    }
+}
+
+
