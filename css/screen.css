@@ -1,0 +1,130 @@
+/* Fits a case folder to every kind of screen. case.css does computers and upright phones,
+   this adds the sizes in between. Link it last, after the other css files. */
+
+/* browsers with bars that slide away: use the height you can really see */
+
+@media (min-width: 901px) and (min-height: 601px) {
+  .table {
+    --u: min(100vw / 1440, (100dvh - var(--bar-height)) / 835);
+    height: calc(100dvh - var(--bar-height));
+  }
+}
+
+/* big tablets and monitors standing upright: the laptop goes under the folder */
+
+@media (min-width: 901px) and (min-height: 601px) and (max-aspect-ratio: 5 / 6) {
+  .table {
+    --u: min(100vw / 780, (100dvh - var(--bar-height)) / 1440);
+  }
+
+  .table__items {
+    top: calc(50% - 300 * var(--u));
+    left: calc(50% + 319 * var(--u));
+  }
+
+  .alice {
+    top: calc(400 * var(--u));
+    left: calc(-577 * var(--u));
+  }
+
+  .object--laptop {
+    --x: -611;
+    --y: 588;
+  }
+
+  /* the folder isn't next to her any more */
+  .alice .alice__arrow--left {
+    display: none;
+  }
+}
+
+/* small tablets: bigger close-ups */
+
+@media (min-width: 600px) and (max-width: 900px) and (min-height: 601px) {
+  .closeup__inner {
+    padding: 40px 48px;
+  }
+
+  .closeup__item--photo {
+    width: min(520px, 48vh);
+  }
+
+  .closeup__item--post,
+  .closeup__item--receipt,
+  .closeup__item--note {
+    width: min(360px, 36vh);
+  }
+
+  .closeup__text h2 {
+    font-size: 36px;
+  }
+
+  .closeup__text ul {
+    max-width: none;
+  }
+}
+
+/* phones on their side: the picture stays next to the text */
+
+@media (min-width: 560px) and (max-height: 600px) {
+  .closeup__inner {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 32px;
+    padding: 20px 24px;
+  }
+
+  /* stays in view while the text scrolls */
+  .closeup__item {
+    position: sticky;
+    top: 20px;
+    align-self: start;
+  }
+
+  .closeup__item--photo {
+    width: min(44vw, 100vh - 110px);
+  }
+
+  .closeup__item--post,
+  .closeup__item--receipt,
+  .closeup__item--note {
+    width: min(34vw, 100vh - 130px);
+  }
+
+  .briefing__columns {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* very big monitors: everything on the table grows by itself, the close-ups need help */
+
+@media (min-width: 2200px) and (min-height: 1100px) {
+  .closeup__item--photo {
+    width: min(42vw, 72vh);
+  }
+
+  .closeup__item--post,
+  .closeup__item--receipt,
+  .closeup__item--note {
+    width: min(30vw, 52vh);
+  }
+
+  .closeup__text,
+  .briefing {
+    zoom: 1.35;
+  }
+
+  .bar {
+    font-size: 19px;
+  }
+}
+
+@media (min-width: 3400px) and (min-height: 1700px) {
+  .closeup__text,
+  .briefing {
+    zoom: 2;
+  }
+
+  .bar {
+    font-size: 26px;
+  }
+}

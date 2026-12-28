@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Wrong Street | White Rabbit</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;700&family=Reenie+Beanie&display=swap">
+  <!-- the table and the close-ups are the same as in case 01 -->
+  <link rel="stylesheet" href="css/case.css">
+  <link rel="stylesheet" href="css/case-02.css">
+  <link rel="stylesheet" href="css/screens.css">
+</head>
+<body>
+  <!-- drawings used more than once -->
+  <svg class="drawings" aria-hidden="true">
+    <pattern id="dots" width="1.5" height="1.5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <circle cx="0.75" cy="0.75" r="0.34" fill="#101310" />
+    </pattern>
+
+    <symbol id="ring" viewBox="0 0 200 60" preserveAspectRatio="none">
+      <path d="M22 7C70 0 150 -1 187 5C202 10 201 49 189 54C150 61 48 61 11 55C-2 50 -1 13 9 8C30 2 62 2 96 4" />
+    </symbol>
+
+    <symbol id="shop-photo" viewBox="0 0 100 80" preserveAspectRatio="none">
+      <rect width="100" height="80" fill="#d9dcd7" />
+
+      <!-- the old mill chimney, then the houses in front of it -->
+      <path d="M17 50V9H23L24.5 50Z" fill="#4a4f4a" />
+      <path d="M16 9H24V12H16Z" fill="#1c201c" />
+      <path d="M0 60V37L7 31L14 37V34L21 28L28 34V40L34 35L40 40V60Z" fill="#7b817a" />
+      <path d="M4 41h3v5H4zM9 41h3v5H9zM18 39h3v5h-3zM23 39h3v5h-3zM31 44h2.5v4H31zM35.5 44H38v4h-2.5z" fill="#363b36" />
+
+      <!-- wall and upstairs windows -->
+      <path d="M40 0H100V68L40 60Z" fill="#969c95" />
+      <path d="M47 5H57V21L47 20.5ZM64 5H75V22L64 21.5ZM82 5H94V23.5L82 22.5Z" fill="#363b36" />
+      <path d="M52 5V20.7M69.5 5V21.7M88 5V23M47 13H57M64 13.3H75M82 14H94" stroke="#c2c6c0" stroke-width="0.9" />
+
+      <!-- shop window, door and awning -->
+      <path d="M44 36L74 37.5V62.5L44 58.6Z" fill="#1c201c" />
+      <path d="M54 36.5V60M64 37V61.2" stroke="#969c95" />
+      <path d="M81 38L94 38.6V67.2L81 65.5Z" fill="#363b36" />
+      <path d="M84 42L91 42.3V52L84 51.5Z" fill="#c2c6c0" />
+      <path d="M43 29H76L79 40H40Z" fill="#f4f6f4" />
+      <path d="M49.5 29H56L55 40H47ZM62.5 29H69L71 40H63Z" fill="#363b36" />
+
+      <!-- road -->
+      <path d="M0 60L40 58.5L100 67V80H0Z" fill="#5e645d" />
+      <path d="M40 60.5L100 70" stroke="#c2c6c0" stroke-width="1.2" />
+      <path d="M6 70L22 69.4M34 71.5L52 73.5" stroke="#c2c6c0" stroke-width="1.3" />
+
+      <!-- street sign -->
+      <path d="M30.5 80V18" stroke="#0c0e0c" stroke-width="2" />
+      <g transform="rotate(-2 30 21)">
+        <rect x="15" y="16.5" width="31" height="10" fill="#f4f6f4" stroke="#0c0e0c" stroke-width="1.1" />
+        <text x="30.5" y="23.5" text-anchor="middle" font-family="Archivo, sans-serif" font-size="5.6" font-weight="800" fill="#0c0e0c">MILL ST</text>
+      </g>
+
+      <rect width="100" height="80" fill="url(#dots)" opacity="0.34" />
+    </symbol>
+  </svg>
+
+  <header class="bar">
+    <a class="bar__back" href="desk.html">Back to all cases</a>
+    <h1 class="bar__title">The Wrong Street</h1>
+  </header>
+
+  <main class="table">
+    <div class="table__items">
+      <!-- case-02.js changes this once you've circled something -->
+      <div class="alice alice--points-down" role="status">
+        <svg class="alice__arrow alice__arrow--down" viewBox="0 0 26 58" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M13 0V54M2 42L13 54L24 42" />
+        </svg>
+        <p class="alice__name">Alice</p>
+        <p class="alice__title">You know how this works</p>
+        <p class="alice__text">Look through the folder, then open the laptop. I’ll stay out of it unless you ask me for a hint.</p>
+      </div>
+
+      <div class="table__case">
+        <div class="folder" aria-hidden="true">
+          <span class="folder__tab">CASE 02</span>
+        </div>
+
+        <button class="object object--briefing" type="button" data-opens="briefing" aria-label="Read the briefing">
+          <span class="object__item">
+            <span class="card">
+              <span class="card__title">Briefing</span>
+              <span class="card__text">Find out where the photo was really taken.</span>
+              <span class="card__link">Read it again</span>
+            </span>
+          </span>
+        </button>
+
+        <button class="object object--post" type="button" data-opens="post" aria-label="Look at the post">
+          <span class="object__item">
+            <span class="post">
+              <span class="post-site">Chirper</span>
+              <span class="post-line post-account">@the_hatter</span>
+              <span class="post-line">The White Rabbit went in here this morning.</span>
+              <span class="post-line">Teacup Lane.</span>
+              <span class="post-line post-time">5 May, 09:14</span>
+            </span>
+          </span>
+        </button>
+
+        <button class="object object--photo" type="button" data-opens="photo" aria-label="Look at the photo">
+          <span class="object__item">
+            <span class="photo">
+              <span class="photo__picture">
+                <svg class="photo__drawing"><use href="#shop-photo" /></svg>
+              </span>
+              <span class="photo__caption">Teacup Lane</span>
+            </span>
+          </span>
+        </button>
+
+        <button class="object object--note" type="button" data-opens="list" aria-label="Look at Mary Ann’s list">
+          <span class="object__item">
+            <span class="note">
+              <span class="note__title">striped awnings:</span>
+              <span class="note__name">Dodo’s Prizes</span>
+              <span class="note__name">Mock Turtle Soup</span>
+              <span class="note__name">Bill’s Ladders</span>
+              <span class="note__name">Cheshire Cheese</span>
+            </span>
+          </span>
+        </button>
+
+        <button class="object object--laptop" type="button">
+          <span class="laptop">
+            <svg class="laptop__sticker" viewBox="0 0 100 60" aria-hidden="true">
+              <path d="M6 8H94V52H6Z" fill="#eceeea" />
+              <path d="M14 18H70M14 29H86M14 40H56" stroke="#0c0e0c" stroke-width="7" />
+            </svg>
+            <span class="laptop__label">Open laptop</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <dialog class="closeup" id="briefing" aria-labelledby="briefing-title">
+    <div class="briefing">
+      <p class="briefing__top"><span>Briefing</span><span>Case 02</span></p>
+      <h2 class="briefing__title" id="briefing-title" tabindex="-1" autofocus>Find out where the photo was really taken.</h2>
+      <p class="briefing__text">On 5 May, somebody posted a photo of a shop and said the White Rabbit went in that morning. The caption says Teacup Lane. Mary Ann walked the whole lane and isn’t sure she found it.</p>
+
+      <div class="briefing__columns">
+        <section>
+          <h3>What you’re looking for</h3>
+          <ul>
+            <li>The shop in the photo. There are four it could be.</li>
+            <li>Something in the photo that proves it, and a second source that agrees.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>What’s different this time</h3>
+          <ul>
+            <li>Nobody crosses names out for you. Do it yourself, and change your mind if you need to.</li>
+            <li>Nobody tells you what’s a clue. Circle what you think matters.</li>
+            <li>Alice only helps if you ask for a hint.</li>
+          </ul>
+        </section>
+      </div>
+
+      <button class="button" type="button" data-close>See what’s in the case</button>
+    </div>
+  </dialog>
+
+  <!-- case-02.js puts a ring in everything with data-clue -->
+  <dialog class="closeup" id="post" aria-labelledby="post-title">
+    <div class="closeup__inner">
+      <div class="closeup__item closeup__item--post" data-draw>
+        <div class="post">
+          <span class="post-site">Chirper</span>
+          <button class="post-line post-account clue" type="button" data-clue="account">@the_hatter</button>
+          <button class="post-line clue" type="button" data-clue="claim">The White Rabbit went in here this morning.</button>
+          <button class="post-line clue" type="button" data-clue="caption">Teacup Lane.</button>
+          <button class="post-line post-time clue" type="button" data-clue="posted">5 May, 09:14</button>
+        </div>
+      </div>
+
+      <div class="closeup__text">
+        <h2 id="post-title" tabindex="-1" autofocus>The post</h2>
+        <p>It’s public, so anyone can read it.</p>
+        <ul>
+          <li>It went up at 09:14 on 5 May.</li>
+          <li>It’s the only post that says where the Rabbit went.</li>
+        </ul>
+        <div class="closeup__buttons">
+          <button class="button" type="button" data-opens="photo">Next: the photo</button>
+          <button class="text-button" type="button" data-close>Put it back</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="closeup" id="photo" aria-labelledby="photo-title">
+    <div class="closeup__inner">
+      <div class="closeup__item closeup__item--photo" data-draw>
+        <div class="photo">
+          <div class="photo__picture" data-photo>
+            <svg class="photo__drawing" role="img" aria-label="A small shop on a street corner"><use href="#shop-photo" /></svg>
+            <button class="photo__spot spot-windows clue" type="button" data-clue="windows" aria-label="Three windows upstairs"></button>
+            <button class="photo__spot spot-shop clue" type="button" data-clue="shop" aria-label="The shop window is dark"></button>
+            <button class="photo__spot spot-awning clue" type="button" data-clue="awning" aria-label="A striped awning"></button>
+            <button class="photo__spot spot-door clue" type="button" data-clue="door" aria-label="The door is to the right of the shop window"></button>
+            <button class="photo__spot spot-chimney clue" type="button" data-clue="chimney" aria-label="A tall chimney behind the houses"></button>
+            <button class="photo__spot spot-sign clue" type="button" data-clue="sign" aria-label="The sign says Mill St"></button>
+          </div>
+          <span class="photo__caption">Teacup Lane</span>
+        </div>
+      </div>
+
+      <div class="closeup__text">
+        <h2 id="photo-title" tabindex="-1" autofocus>The photo</h2>
+        <p>It came with the post.</p>
+        <ul>
+          <li>The caption says Teacup Lane.</li>
+          <li>There’s nobody in it, and no shop name.</li>
+        </ul>
+        <div class="closeup__buttons">
+          <button class="button" type="button" data-opens="list">Next: Mary Ann’s list</button>
+          <button class="text-button" type="button" data-close>Put it back</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="closeup" id="list" aria-labelledby="list-title">
+    <div class="closeup__inner">
+      <div class="closeup__item closeup__item--note" data-draw>
+        <div class="note">
+          <span class="note__title">striped awnings:</span>
+          <button class="note__name clue" type="button" data-clue="dodo">Dodo’s Prizes</button>
+          <button class="note__name clue" type="button" data-clue="turtle">Mock Turtle Soup</button>
+          <button class="note__name clue" type="button" data-clue="bill">Bill’s Ladders</button>
+          <button class="note__name clue" type="button" data-clue="cheese">Cheshire Cheese</button>
+        </div>
+      </div>
+
+      <div class="closeup__text">
+        <h2 id="list-title" tabindex="-1" autofocus>Mary Ann’s list</h2>
+        <p>Every shop Mary Ann could think of with a striped awning.</p>
+        <ul>
+          <li>Mary Ann wrote this from memory.</li>
+          <li>All four shops are on Burrow.</li>
+        </ul>
+        <div class="closeup__buttons">
+          <button class="button" type="button" data-close>Put it back</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/circling.js"></script>
+  <script src="js/case-02.js"></script>
+</body>
+</html>

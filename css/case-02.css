@@ -1,0 +1,127 @@
+/* only what's different from case 01, the rest is in case.css */
+
+/* the post, sized in cqi like everything else in the folder */
+
+.object--post {
+  --x: -248;
+  --y: -330;
+  --w: 232;
+  --turn: 2.4deg;
+}
+
+.closeup__item--post {
+  width: min(400px, 54vh);
+}
+
+.post {
+  display: block;
+  padding: 8cqi 8cqi 9cqi;
+  background: #f8f9f7;
+  font-size: 7.6cqi;
+  font-weight: 600;
+  line-height: 1.32;
+}
+
+.post-site {
+  display: block;
+  margin-bottom: 5cqi;
+  padding-bottom: 3.5cqi;
+  border-bottom: 1.2cqi solid var(--ink);
+  font-size: 11cqi;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.post-line {
+  display: block;
+  width: 100%;
+}
+
+.post-account {
+  margin-bottom: 2.5cqi;
+  font: 700 6.2cqi/1.2 var(--mono);
+  letter-spacing: -0.04em;
+}
+
+.post-time {
+  margin-top: 4cqi;
+  color: #545c54;
+  font: 400 6cqi/1.2 var(--mono);
+}
+
+/* leaves room for the rings */
+.post-line.clue + .post-line.clue {
+  margin-top: 3cqi;
+}
+
+.post-line.clue:not(.clue--circled):hover {
+  background: #e0e4de;
+}
+
+/* the photo, in % so the spots stay on the drawing */
+
+.spot-windows {
+  top: 4%;
+  left: 45%;
+  width: 51%;
+  height: 27%;
+}
+
+.spot-shop {
+  top: 51%;
+  left: 44%;
+  width: 31%;
+  height: 27%;
+}
+
+.spot-awning {
+  top: 35%;
+  left: 39%;
+  width: 41%;
+  height: 16%;
+}
+
+.spot-door {
+  top: 46%;
+  left: 79%;
+  width: 17%;
+  height: 40%;
+}
+
+.spot-chimney {
+  top: 8%;
+  left: 13%;
+  width: 14%;
+  height: 13%;
+}
+
+.spot-sign {
+  top: 18%;
+  left: 13%;
+  width: 36%;
+  height: 18%;
+}
+
+/* the list, shop names are longer than the names in case 01 */
+
+.note {
+  font-size: 13.2cqi;
+}
+
+.note__title {
+  font-size: 13.6cqi;
+}
+
+/* small screens, same sizes as in case.css */
+
+@media (max-width: 900px), (max-height: 600px) {
+  .object--post {
+    --x: 228;
+    --y: 68;
+    --w: 146;
+  }
+
+  .closeup__item--post {
+    width: 240px;
+  }
+}
