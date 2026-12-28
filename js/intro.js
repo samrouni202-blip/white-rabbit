@@ -5,6 +5,9 @@ const dark = document.querySelector('.dark');
 const smallScreen = window.matchMedia('(max-width: 700px)');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+// How fast the intro plays. 1 is the speed the times below are written for, lower is slower.
+const SPEED = 0.87;
+
 // All times are in seconds from the start of the intro.
 const WATCH_IN = 23.7;
 const CASE_FILE_IN = 25.7;
@@ -48,6 +51,7 @@ function animate(target, frames, start, length, options) {
     ...options,
   });
 
+  animation.playbackRate = SPEED;
   animations.push(animation);
   return animation;
 }
@@ -183,6 +187,7 @@ function playIntro() {
   window.scrollTo(0, 0);
 
   dark.getAnimations().forEach((lamp) => {
+    lamp.playbackRate = SPEED;
     lamp.currentTime = 0;
     lamp.play();
   });
@@ -200,6 +205,7 @@ function playIntro() {
       caseFileTime: CASE_FILE_IN + 0.4,
       barTime: BARS_IN,
       stampTime: STAMP_IN + 0.18,
+      speed: SPEED,
       // the stamp is the last animation to finish
       clock: animations.at(-1),
     });

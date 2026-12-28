@@ -18,6 +18,7 @@ const sounds = {};
 let cues = [];
 let playing = [];
 let soundMuted = false;
+let introSpeed = 1;
 
 for (const name in volumes) {
   sounds[name] = new Audio(`sounds/${name}.wav`);
@@ -29,6 +30,8 @@ function playSound(name) {
   const sound = sounds[name].cloneNode();
   sound.volume = volumes[name];
   sound.muted = soundMuted;
+  // the only long one, so it has to slow down with the intro
+  if (name === 'drone') sound.playbackRate = introSpeed;
   // skipping stops sounds that are still loading, which counts as an error
   sound.play().catch(() => {});
   playing.push(sound);
@@ -55,8 +58,9 @@ function followClock(clock) {
   }
 }
 
-function startSound({ clues, pinTimes, watchTime, caseFileTime, barTime, stampTime, clock }) {
+function startSound({ clues, pinTimes, watchTime, caseFileTime, barTime, stampTime, speed, clock }) {
   stopSound();
+  introSpeed = speed;
 
   playAt('lamp', 0.5);
   // the drone file is cut to end when the watch lands
@@ -72,7 +76,8 @@ function startSound({ clues, pinTimes, watchTime, caseFileTime, barTime, stampTi
 
   playAt('watch', watchTime);
   for (let i = 1; i <= 5; i++) {
-    playAt('tick', watchTime + i);
+    // always a real second apart, however fast the intro is
+    playAt('tick', watchTime + i * speed);
   }
 
   playAt('slide', caseFileTime);
