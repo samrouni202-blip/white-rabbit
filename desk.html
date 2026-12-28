@@ -24,6 +24,24 @@
   <main class="desk">
     <h1 class="visually-hidden">Your desk</h1>
 
+    <!-- Alice's guide, desk-guide.js fills it in and shows it -->
+    <form class="guide" tabindex="-1" aria-labelledby="guide-title" aria-describedby="guide-text" hidden>
+      <svg class="guide-arrow" viewBox="0 0 74 26" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M74 13H4M16 2L4 13L16 24" />
+      </svg>
+      <p class="guide-name">Alice</p>
+      <h2 id="guide-title"></h2>
+      <p id="guide-text"></p>
+      <label class="detective-name">
+        Pick a detective name, not your real one. You can leave it blank.
+        <input type="text" maxlength="24" placeholder="Detective name" autocomplete="off" spellcheck="false">
+      </label>
+      <div class="guide-buttons">
+        <button class="next-guide">Next</button>
+        <button class="skip-guide" type="button">Skip</button>
+      </div>
+    </form>
+
     <!-- desk.js changes open, locked and solved as you play -->
     <div class="folders">
       <article class="folder open">
@@ -196,5 +214,6 @@
   </main>
 
   <script src="js/desk.js"></script>
+  <script src="js/desk-guide.js"></script>
 </body>
 </html>
