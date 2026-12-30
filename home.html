@@ -1,0 +1,359 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>OffScript home</title>
+    <link rel="icon" href="images/script-face.svg">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&display=swap">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/badges.css">
+    <link rel="stylesheet" href="css/stats.css">
+    <link rel="stylesheet" href="css/desk.css">
+    <!-- Order matters: home.js uses every class above it. -->
+    <script src="js/game-data.js" defer></script>
+    <script src="js/player.js" defer></script>
+    <script src="js/card-view.js" defer></script>
+    <script src="js/tour.js" defer></script>
+    <script src="js/desk-screen.js" defer></script>
+    <script src="js/pack-screen.js" defer></script>
+    <script src="js/secret-card.js" defer></script>
+    <script src="js/card-wall.js" defer></script>
+    <script src="js/badge-screen.js" defer></script>
+    <script src="js/stats-screen.js" defer></script>
+    <script src="js/reward-popup.js" defer></script>
+    <script src="js/home.js" defer></script>
+</head>
+<body>
+<div class="page">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+        <symbol id="face" viewBox="0 0 120 110">
+            <path d="M44 92h32v12H44zM30 102h60v8H30z" fill="#9aa5c9"></path>
+            <path d="M4 2H116V94H4Z" fill="#e9ecf7" stroke="#000" stroke-width="4"></path>
+            <path d="M13 11H107V80H13Z" fill="#0a1f8f"></path>
+            <path fill="#7cff9b" shape-rendering="crispEdges" d="M30 28h20v7H30zM70 28h20v7H70zM30 49h7v7h-7zM37 56h7v7h-7zM44 63h32v7H44zM76 56h7v7h-7zM83 49h7v7h-7z"></path>
+        </symbol>
+        <symbol id="pack-top" viewBox="0 0 300 60">
+            <path d="M4 60V10L14 2L24 10L34 2L44 10L54 2L64 10L74 2L84 10L94 2L104 10L114 2L124 10L134 2L144 10L154 2L164 10L174 2L184 10L194 2L204 10L214 2L224 10L234 2L244 10L254 2L264 10L274 2L284 10L296 2V60Z" fill="#e4e8f4" stroke="#000" stroke-width="4"></path>
+            <path d="M20 24V52M44 24V52M68 24V52M92 24V52M116 24V52M140 24V52M164 24V52M188 24V52M212 24V52M236 24V52M260 24V52M284 24V52" stroke="#a9b4d6" stroke-width="5"></path>
+        </symbol>
+        <symbol id="pack-body" viewBox="0 0 300 370">
+            <path d="M4 2H296V360L284 368L274 360L264 368L254 360L244 368L234 360L224 368L214 360L204 368L194 360L184 368L174 360L164 368L154 360L144 368L134 360L124 368L114 360L104 368L94 360L84 368L74 360L64 368L54 360L44 368L34 360L24 368L14 360L4 368Z" fill="currentColor" stroke="#000" stroke-width="4"></path>
+            <path d="M6 250L294 150V174L6 274Z" fill="#ff2e63"></path>
+            <path d="M6 274L294 174V198L6 298Z" fill="#ffe600"></path>
+            <path d="M6 298L294 198V222L6 322Z" fill="#4be06a"></path>
+            <path d="M6 322L294 222V246L6 346Z" fill="#4fc3ff"></path>
+            <path d="M6 4H40V356L30 362L24 366L14 360L6 364Z" fill="#fff" opacity=".25"></path>
+            <use href="#face" x="65" y="84" width="170" height="156"></use>
+            <text x="150" y="60" text-anchor="middle" textLength="250" lengthAdjust="spacingAndGlyphs" font-family="'Rubik Mono One','Arial Black',sans-serif" font-size="38" fill="#fff" stroke="#000" stroke-width="9" stroke-linejoin="round" paint-order="stroke">OFFSCRIPT</text>
+            <path d="M46 290H254V340H46Z" fill="#fff" stroke="#000" stroke-width="4"></path>
+            <text x="150" y="323" text-anchor="middle" font-family="Tahoma,Verdana,sans-serif" font-weight="700" font-size="18.5">5 facts (unverified)</text>
+        </symbol>
+    </svg>
+
+    <header class="header">
+        <h1 class="header__logo" aria-label="OffScript">
+            <svg viewBox="0 0 880 250" aria-hidden="true" font-family="'Rubik Mono One','Arial Black',sans-serif">
+                <defs>
+                    <linearGradient id="rainbow" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0" stop-color="#ff2e63"></stop>
+                        <stop offset=".28" stop-color="#ff9a1f"></stop>
+                        <stop offset=".5" stop-color="#ffe600"></stop>
+                        <stop offset=".74" stop-color="#4be06a"></stop>
+                        <stop offset="1" stop-color="#4fc3ff"></stop>
+                    </linearGradient>
+                </defs>
+                <g transform="skewY(-5) translate(0 62)" font-size="122">
+                    <g fill="#0a1f8f">
+                        <text x="28" y="164" textLength="826" lengthAdjust="spacingAndGlyphs">OffScript</text>
+                        <text x="25" y="160" textLength="826" lengthAdjust="spacingAndGlyphs">OffScript</text>
+                        <text x="22" y="156" textLength="826" lengthAdjust="spacingAndGlyphs">OffScript</text>
+                        <text x="19" y="152" textLength="826" lengthAdjust="spacingAndGlyphs">OffScript</text>
+                        <text x="16" y="148" textLength="826" lengthAdjust="spacingAndGlyphs">OffScript</text>
+                    </g>
+                    <text x="12" y="144" textLength="826" lengthAdjust="spacingAndGlyphs" fill="url(#rainbow)" stroke="#fff" stroke-width="3">OffScript</text>
+                </g>
+            </svg>
+        </h1>
+        <div class="toolbar">
+            <nav class="toolbar__tabs" aria-label="Go to" hidden>
+                <button type="button" class="button" data-screen="home">Home</button>
+                <button type="button" class="button" data-screen="packs">Open cards</button>
+                <button type="button" class="button" data-wall>My cards</button>
+                <button type="button" class="button" data-screen="badges">Badges</button>
+                <button type="button" class="button" data-screen="stats">My stats</button>
+            </nav>
+            <span class="toolbar__xp"></span>
+            <button type="button" class="profile" aria-label="Maya, my stats" data-screen="stats">
+                <img class="badge profile__badge" src="images/badges/fake-spotter.svg" alt="">
+                Maya
+            </button>
+            <a class="button toolbar__logout" href="index.html">Log out</a>
+        </div>
+    </header>
+
+    <!-- Home: the desk with SCRIPT in the middle -->
+    <div class="screen" data-name="home">
+        <main class="desk">
+            <div class="desk__surface">
+                <div class="desk__shade" hidden></div>
+
+                <section class="computer">
+                    <h1 class="visually-hidden computer__status"></h1>
+                    <div class="speech" role="group" aria-label="SCRIPT says">
+                        <div class="speech__text" aria-live="polite">
+                            <b class="speech__tip" hidden></b>
+                            <p class="speech__line"></p>
+                        </div>
+                        <div class="speech__controls" hidden>
+                            <button type="button" class="speech__skip">Skip</button>
+                            <span class="speech__count"></span>
+                            <button type="button" class="button speech__next">Next</button>
+                        </div>
+                    </div>
+                    <div class="computer__screen" aria-hidden="true">
+                        <svg viewBox="0 0 160 110">
+                            <path d="M4 2H156V108H4Z" fill="#e9ecf7" stroke="#000" stroke-width="4"></path>
+                            <path d="M13 11H147V96H13Z" fill="#0a1f8f"></path>
+                            <path fill="#7cff9b" shape-rendering="crispEdges" d="M42 28h24v7H42zM94 28h24v7H94zM42 49h7v7h-7zM49 56h7v7h-7zM56 63h48v7H56zM104 56h7v7h-7zM111 49h7v7h-7z"></path>
+                        </svg>
+                    </div>
+                    <div class="computer__folder">
+                        <button type="button" class="button button--main computer__continue">
+                            <span class="computer__action"></span>
+                            <span class="computer__module"></span>
+                            <span class="computer__steps" aria-hidden="true">
+                                <span></span><span></span><span></span><span></span>
+                            </span>
+                        </button>
+                    </div>
+                </section>
+
+                <section class="folders">
+                    <div class="label">
+                        <b class="label__summary">All modules</b>
+                        <small class="label__summary folders__done"></small>
+                        <b class="label__module folders__name"></b>
+                        <small class="label__module folders__state"></small>
+                    </div>
+                </section>
+
+                <button type="button" class="pack-tile" data-screen="packs">
+                    <span class="pack-tile__stack">
+                        <span class="pack-tile__first">
+                            <span class="pack">
+                                <svg class="pack__top" viewBox="0 0 300 60" aria-hidden="true"><use href="#pack-top"></use></svg>
+                                <svg class="pack__body" viewBox="0 0 300 370" aria-hidden="true"><use href="#pack-body"></use></svg>
+                            </span>
+                        </span>
+                        <span class="pack-tile__second">
+                            <span class="pack">
+                                <svg class="pack__top" viewBox="0 0 300 60" aria-hidden="true"><use href="#pack-top"></use></svg>
+                                <svg class="pack__body" viewBox="0 0 300 370" aria-hidden="true"><use href="#pack-body"></use></svg>
+                            </span>
+                        </span>
+                        <span class="pack-tile__free"></span>
+                    </span>
+                    <span class="label">
+                        <b>Open cards</b>
+                        <small class="pack-tile__price">200 XP a pack</small>
+                    </span>
+                </button>
+
+                <button type="button" class="card-tile" data-wall>
+                    <span class="card-tile__fan">
+                        <span class="mini-card mini-card--1">
+                            <span class="picture picture--module-1" style="background-image: url('images/cards/calculator-allegedly.svg')"></span>
+                            <span class="mini-card__line"></span>
+                            <span class="mini-card__line-short"></span>
+                        </span>
+                        <span class="mini-card mini-card--2">
+                            <span class="picture picture--module-2" style="background-image: url('images/cards/exclusive-link.svg')"></span>
+                            <span class="mini-card__line"></span>
+                            <span class="mini-card__line-short"></span>
+                        </span>
+                        <span class="mini-card mini-card--3">
+                            <span class="picture picture--module-3" style="background-image: url('images/cards/essay-about-horses.svg')"></span>
+                            <span class="mini-card__line"></span>
+                            <span class="mini-card__line-short"></span>
+                        </span>
+                    </span>
+                    <span class="label"><b>My cards</b><small class="card-tile__count"></small></span>
+                </button>
+
+                <button type="button" class="rank-tile" data-screen="badges">
+                    <img class="medal" src="images/ranks/mildly-suspicious.svg" alt="">
+                    <span class="label rank-tile__name"></span>
+                </button>
+
+                <button type="button" class="badge-tile" data-screen="badges">
+                    <span class="badge-tile__grid"></span>
+                    <span class="label"><b>Badges</b><small class="badge-tile__count"></small></span>
+                </button>
+
+                <button type="button" class="help-tile"><span class="label"><b>How this works</b></span></button>
+                <button type="button" class="stats-tile" data-screen="stats"><span class="label"><b>My stats</b></span></button>
+            </div>
+        </main>
+    </div>
+
+    <!-- My stats -->
+    <main class="screen screen--panels stats" data-name="stats" hidden>
+        <section class="panel stats-rank">
+            <img class="medal" src="images/ranks/mildly-suspicious.svg" alt="">
+            <div class="stats-rank__text">
+                <h1 class="stats-rank__name" tabindex="-1"></h1>
+                <div class="meter" aria-hidden="true"><i class="stats-rank__fill"></i></div>
+                <p class="stats-rank__next"></p>
+            </div>
+            <p class="stats-rank__xp"><b class="stats-rank__earned"></b>XP earned</p>
+            <p class="stats-rank__xp"><b class="stats-rank__spendable"></b>XP to spend</p>
+        </section>
+        <div class="stats__grid">
+            <section class="panel stats-modules">
+                <h2>My modules</h2>
+                <div class="stats-modules__rows"></div>
+                <p class="stats-modules__note">Modules 4 to 7 are coming soon.</p>
+            </section>
+            <div class="stats__side">
+                <section class="panel stats-caught">
+                    <b class="stats-caught__percent"></b>
+                    <p class="stats-caught__total"></p>
+                    <p class="stats-caught__line"></p>
+                </section>
+                <section class="panel stats-next">
+                    <h2>Practice next</h2>
+                    <h3>How to check before you trust it</h3>
+                    <p>On the Hallucinations quiz, 3 of your 4 misses were about this.</p>
+                    <a class="button button--main" href="module-2.html">Go to Module 2</a>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Badges and ranks -->
+    <main class="screen screen--panels" data-name="badges" hidden>
+        <div class="badges">
+            <section>
+                <h1 class="badges__title"></h1>
+                <div class="badges__grid"></div>
+            </section>
+            <section class="badge-info" aria-live="polite">
+                <img class="badge badge-info__picture" src="images/badges/fake-spotter.svg" alt="">
+                <h2 class="badge-info__name"></h2>
+                <p class="badge-info__task"></p>
+                <p class="badge-info__state"></p>
+                <button type="button" class="button badge-info__action"></button>
+            </section>
+        </div>
+        <section>
+            <div class="ranks__header">
+                <h2 class="ranks__title"></h2>
+                <span class="ranks__next"></span>
+            </div>
+            <div class="ranks"></div>
+        </section>
+    </main>
+
+    <!-- Opening packs -->
+    <div class="screen screen--packs" data-name="packs" hidden>
+        <main class="packs__middle">
+            <div class="packs__sealed">
+                <button type="button" class="pack-button">
+                    <span class="pack">
+                        <svg class="pack__top" viewBox="0 0 300 60" aria-hidden="true"><use href="#pack-top"></use></svg>
+                        <svg class="pack__body" viewBox="0 0 300 370" aria-hidden="true"><use href="#pack-body"></use></svg>
+                    </span>
+                </button>
+                <p class="packs__price"></p>
+            </div>
+            <div class="packs__cards" hidden></div>
+        </main>
+        <footer class="packs__footer">
+            <div class="script-says">
+                <div class="script-says__face">
+                    <svg viewBox="0 0 120 110" aria-hidden="true"><use href="#face"></use></svg>
+                    <img class="script-says__hat" src="images/party-hat.svg" alt="" hidden>
+                </div>
+                <p class="script-says__line" aria-live="polite"></p>
+            </div>
+            <div class="packs__actions">
+                <button type="button" class="button packs__flip-all">Flip all</button>
+                <button type="button" class="button packs__again"></button>
+                <button type="button" class="button button--wide packs__close">Close</button>
+                <button type="button" class="button button--main packs__rip">Rip it open</button>
+                <button type="button" class="button packs__earn" data-screen="home">Go earn some</button>
+            </div>
+        </footer>
+        <div class="odds">
+            <p class="odds__text">Odds per card: about 70% common, 21% rare, 7% epic, 2% legendary. The last one is rare or better, and you always get at least one new card.</p>
+        </div>
+    </div>
+
+    <!-- Every card, found or not -->
+    <div class="overlay" data-overlay="wall" role="dialog" aria-modal="true" aria-label="My cards" hidden>
+        <div class="wall__header">
+            <h1>My cards</h1>
+            <div class="toolbar">
+                <span class="wall__count"></span>
+                <span class="wall__extras"></span>
+                <button type="button" class="button wall__close">Close</button>
+            </div>
+        </div>
+        <div class="wall"></div>
+    </div>
+
+    <!-- One card up close -->
+    <div class="overlay overlay--card" data-overlay="viewer" role="dialog" aria-modal="true" aria-label="Card" hidden>
+        <div class="viewer">
+            <div class="viewer__card"></div>
+            <section class="viewer__info">
+                <h2 class="viewer__title"></h2>
+                <p class="viewer__text"></p>
+                <p class="viewer__note"></p>
+                <button type="button" class="button viewer__swap" hidden></button>
+                <button type="button" class="button viewer__close">Close</button>
+            </section>
+        </div>
+    </div>
+
+    <!-- The sixth card that shouldn't exist -->
+    <div class="overlay overlay--card" data-overlay="secret" role="dialog" aria-modal="true" aria-label="Secret card" hidden>
+        <div class="viewer">
+            <div class="secret__card"></div>
+            <section class="viewer__info">
+                <h2 class="secret__title"></h2>
+                <p class="secret__text"></p>
+                <div class="secret__choices"></div>
+                <button type="button" class="button secret__done" hidden></button>
+            </section>
+        </div>
+    </div>
+
+    <!-- New badge or new rank -->
+    <div class="overlay overlay--reward" data-overlay="reward" role="dialog" aria-modal="true" aria-label="You earned something" hidden>
+        <div class="reward">
+            <h2 class="reward__reason"></h2>
+            <div class="reward__ranks">
+                <img class="medal reward__old-rank" src="images/ranks/believes-everything.svg" alt="">
+                <svg viewBox="0 0 60 40" aria-hidden="true"><path d="M3 14H32V3L57 20L32 37V26H3Z" fill="#ffe600" stroke="#000" stroke-width="4" stroke-linejoin="round"></path></svg>
+                <img class="medal reward__new-rank" src="images/ranks/mildly-suspicious.svg" alt="">
+            </div>
+            <h1 class="reward__title"></h1>
+            <ul class="reward__list"></ul>
+            <div class="reward__actions">
+                <button type="button" class="button button--main reward__open-pack">Open my free pack</button>
+                <button type="button" class="button reward__done">Keep going</button>
+            </div>
+        </div>
+    </div>
+
+    <p class="toast" role="status" hidden></p>
+</div>
+</body>
+</html>
+
+
+

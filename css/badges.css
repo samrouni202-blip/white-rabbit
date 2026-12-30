@@ -1,0 +1,394 @@
+
+/* Badge screen */
+.badges {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 400px;
+    gap: 28px;
+}
+
+.badges__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px 12px;
+    margin-top: 14px;
+}
+
+.page .badges__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 10px 6px;
+    border: 4px solid transparent;
+    border-radius: 14px;
+    color: #fff;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.badges__item .badge {
+    width: 132px;
+    height: 132px;
+}
+
+.badges__item span + span {
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.badges__item:hover {
+    background: rgba(0, 0, 0, 0.18);
+}
+
+.page .badges__item[aria-pressed="true"] {
+    border-color: var(--yellow);
+    background: rgba(0, 0, 0, 0.25);
+}
+
+.badge-info {
+    display: flex;
+    flex-direction: column;
+    padding: 26px;
+    border: 4px solid #000;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 6px 0 rgba(0, 0, 0, 0.35);
+}
+
+.badge-info .badge {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 14px;
+}
+
+.badge-info h2 {
+    font-size: 30px;
+    line-height: 1.1;
+}
+
+.badge-info p {
+    margin-top: 12px !important;
+    font-size: 20px;
+}
+
+.badge-info .button {
+    margin-top: auto;
+}
+
+/* Ranks */
+.ranks {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.page .ranks__item {
+    display: grid;
+    grid-template-columns: 62px minmax(0, 1fr);
+    gap: 4px 12px;
+    align-items: center;
+    align-content: center;
+    min-height: 112px;
+    padding: 10px 12px;
+    border: 4px solid #000;
+    border-radius: 12px;
+    background: #fff;
+    text-align: left;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.12;
+}
+
+.ranks__item .medal {
+    grid-row: span 2;
+    width: 62px;
+    height: 62px;
+}
+
+.ranks__item span + span {
+    font-size: 15px;
+    font-weight: 400;
+}
+
+.page .ranks__item.ranks__item--locked {
+    background: rgba(0, 0, 0, 0.3);
+    color: #fff;
+    border-color: rgba(0, 0, 0, 0.35);
+}
+
+.ranks__item.ranks__item--locked .medal {
+    filter: grayscale(1);
+    opacity: 0.55;
+}
+
+.page .ranks__item.ranks__item--current {
+    background: var(--yellow);
+}
+
+.ranks__header {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 20px;
+    color: #fff;
+    font-size: 19px;
+}
+
+.ranks__header h2 {
+    font-size: 30px;
+    line-height: 1.1;
+}
+
+/* New badge or rank popup */
+.reward__ranks {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+}
+
+.reward__ranks .medal {
+    width: 104px;
+    height: 104px;
+    opacity: 0.75;
+}
+
+.reward__ranks svg {
+    width: 66px;
+    height: 44px;
+}
+
+.reward__ranks svg + .medal {
+    width: 176px;
+    height: 176px;
+    opacity: 1;
+}
+
+.reward__list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+    margin: 4px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.reward__list li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 206px;
+    padding: 16px 12px;
+    border: 4px solid #000;
+    border-radius: 16px;
+    background: #fff;
+    color: #000;
+    font-size: 17px;
+    line-height: 1.2;
+    box-shadow: 0 6px 0 rgba(0, 0, 0, 0.35);
+}
+
+.reward__list b {
+    margin: 10px 0 3px;
+    font-size: 21px;
+    line-height: 1.12;
+}
+
+.reward__list .badge {
+    width: 112px;
+    height: 112px;
+}
+
+.reward__list .swatch {
+    display: block;
+    width: 112px;
+    height: 112px;
+    border: 4px solid #000;
+    border-radius: 14px;
+}
+
+.reward__list .reward__xp {
+    display: grid;
+    place-items: center;
+    height: 112px;
+    font: 400 46px/1 "Rubik Mono One", "Arial Black", sans-serif;
+    color: #0a8f3c;
+}
+
+.reward__pack .pack {
+    display: block;
+    width: 80px;
+    color: var(--blue);
+}
+
+.reward__pack .pack__top {
+    width: 100%;
+    height: 16px;
+}
+
+.reward__pack .pack__body {
+    width: 100%;
+    height: 98px;
+    margin-top: -1px;
+}
+
+.page .swatch--rank-0 {
+    background: var(--teal);
+}
+
+.page .swatch--rank-1 {
+    background: #1d5a9e;
+}
+
+.page .swatch--rank-2 {
+    background: #5b3a9e;
+}
+
+.page .swatch--rank-3 {
+    background: #a32a44;
+}
+
+.page .swatch--rank-4 {
+    background: #1e6b3a;
+}
+
+.page .swatch--rank-5 {
+    background: repeating-linear-gradient(115deg, #c2185b 0 28px, #b34700 28px 56px, #1b7a3d 56px 84px, #1f62b0 84px 112px);
+}
+
+.reward__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 8px;
+}
+
+@media (max-width: 1240px) {
+    .badges {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ranks {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .badge-info .button {
+        margin-top: 20px;
+    }
+}
+
+@media (max-width: 760px) {
+    .badges__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .badges__item .badge {
+        width: 104px;
+        height: 104px;
+    }
+
+    .ranks {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .page .ranks__item {
+        min-height: 88px;
+    }
+
+    .ranks__header {
+        display: block;
+    }
+
+    .reward__ranks .medal {
+        width: 70px;
+        height: 70px;
+    }
+
+    .reward__ranks svg + .medal {
+        width: 120px;
+        height: 120px;
+    }
+
+    .reward__ranks svg {
+        width: 48px;
+        height: 32px;
+    }
+
+    .reward__list {
+        gap: 12px;
+    }
+
+    .reward__list li {
+        width: calc(50% - 6px);
+        padding: 12px 6px;
+    }
+
+    .reward__list b {
+        font-size: 18px;
+    }
+
+    .reward__actions {
+        flex-direction: column;
+        align-self: stretch;
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .reward__ranks svg + .medal {
+        animation: stamp 0.45s cubic-bezier(0.2, 1.5, 0.4, 1);
+    }
+
+    .reward__list li {
+        animation: rise 0.4s cubic-bezier(0.2, 1.4, 0.4, 1) backwards;
+    }
+
+    .reward__list li:nth-child(1) {
+        animation-delay: 0.25s;
+    }
+
+    .reward__list li:nth-child(2) {
+        animation-delay: 0.45s;
+    }
+
+    .reward__list li:nth-child(3) {
+        animation-delay: 0.65s;
+    }
+
+    .reward__list li:nth-child(4) {
+        animation-delay: 0.85s;
+    }
+
+    .reward__list li:nth-child(5) {
+        animation-delay: 1.05s;
+    }
+}
+
+@keyframes stamp {
+    from {
+        transform: scale(2.2) rotate(-14deg);
+    }
+
+    to {
+        transform: none;
+    }
+}
+
+@keyframes rise {
+    from {
+        transform: translateY(60px) scale(0.6);
+        opacity: 0;
+    }
+
+    to {
+        transform: none;
+        opacity: 1;
+    }
+}
+
+
+
