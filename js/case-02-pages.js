@@ -9,10 +9,55 @@ const PAGES = {
     title: 'The Hatter',
     about: '@the_hatter. Joined this week.',
     words: 'the_hatter hatter hat white rabbit teacup lane shop awning photo post 5 may',
+    hasPhoto: true,
     posts: [
       { when: '5 May, 09:14', text: 'The White Rabbit went in here this morning. Teacup Lane.' },
       { when: '5 May, 09:31', text: 'No need to look on any other street.' },
     ],
+  },
+
+  cheesePhoto: {
+    site: 'Lookinglass',
+    url: 'lookinglass.wl/cheshirecheese',
+    title: 'Cheshire Cheese',
+    about: 'Posted by cheshirecheese, 1 May',
+    words: 'cheshire cheese cat mill street shop front awning striped chimney photo 1 may',
+    preview: 'Photo by cheshirecheese, 1 May',
+    hasPhoto: true,
+    posts: [{ when: 'Caption', text: '“The shop. The Cat was in this one a minute ago.”' }],
+  },
+
+  dodoPhoto: {
+    site: 'Lookinglass',
+    url: 'lookinglass.wl/dodosprizes',
+    title: 'Dodo’s Prizes',
+    about: 'Posted by dodosprizes, 28 April',
+    words: 'dodo dodos prizes prize teacup lane shop front awning striped photo 28 april',
+    preview: 'Photo by dodosprizes, 28 April',
+    hasPhoto: true,
+    posts: [{ when: 'Caption', text: '“Front of the shop, freshly painted.”' }],
+  },
+
+  turtlePhoto: {
+    site: 'Lookinglass',
+    url: 'lookinglass.wl/mockturtlesoup',
+    title: 'Mock Turtle Soup',
+    about: 'Posted by mockturtlesoup, 30 April',
+    words: 'mock turtle soup mill street shop front awning striped chimney photo 30 april',
+    preview: 'Photo by mockturtlesoup, 30 April',
+    hasPhoto: true,
+    posts: [{ when: 'Caption', text: '“Come in. Mind the pot.”' }],
+  },
+
+  billPhoto: {
+    site: 'Lookinglass',
+    url: 'lookinglass.wl/billsladders',
+    title: 'Bill’s Ladders',
+    about: 'Posted by billsladders, 12 August last year',
+    words: 'bill bills ladders ladder lizard mill street shop front awning striped photo august',
+    preview: 'Photo by billsladders, 12 August last year',
+    hasPhoto: true,
+    posts: [{ when: 'Caption', text: '“Open for business.”' }],
   },
 
   signs: {

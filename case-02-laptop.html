@@ -8,8 +8,136 @@
   <!-- the same laptop as in case 01 -->
   <link rel="stylesheet" href="css/laptop.css">
   <link rel="stylesheet" href="css/case-file.css">
+  <link rel="stylesheet" href="css/case-02-laptop.css">
 </head>
 <body>
+  <!-- The shops look a lot alike, so the photos are built out of the same parts. -->
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <defs>
+      <pattern id="dots" width="1.5" height="1.5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+        <circle cx="0.75" cy="0.75" r="0.34" fill="#101310" />
+      </pattern>
+
+      <g id="chimney">
+        <path d="M17 50V9H23L24.5 50Z" fill="#4a4f4a" />
+        <path d="M16 9H24V12H16Z" fill="#1c201c" />
+      </g>
+
+      <g id="houses">
+        <path d="M0 60V37L7 31L14 37V34L21 28L28 34V40L34 35L40 40V60Z" fill="#7b817a" />
+        <path d="M4 41h3v5H4zM9 41h3v5H9zM18 39h3v5h-3zM23 39h3v5h-3zM31 44h2.5v4H31zM35.5 44H38v4h-2.5z" fill="#363b36" />
+      </g>
+
+      <path id="wall" d="M40 0H100V68L40 60Z" fill="#969c95" />
+
+      <g id="three-windows">
+        <path d="M47 5H57V21L47 20.5ZM64 5H75V22L64 21.5ZM82 5H94V23.5L82 22.5Z" fill="#363b36" />
+        <path d="M52 5V20.7M69.5 5V21.7M88 5V23M47 13H57M64 13.3H75M82 14H94" stroke="#c2c6c0" stroke-width="0.9" />
+      </g>
+
+      <g id="shop-window">
+        <path d="M44 36L74 37.5V62.5L44 58.6Z" fill="#1c201c" />
+        <path d="M54 36.5V60M64 37V61.2" stroke="#969c95" />
+      </g>
+
+      <g id="door">
+        <path d="M81 38L94 38.6V67.2L81 65.5Z" fill="#363b36" />
+        <path d="M84 42L91 42.3V52L84 51.5Z" fill="#c2c6c0" />
+      </g>
+
+      <g id="awning">
+        <path d="M43 29H76L79 40H40Z" fill="#f4f6f4" />
+        <path d="M49.5 29H56L55 40H47ZM62.5 29H69L71 40H63Z" fill="#363b36" />
+      </g>
+
+      <g id="road">
+        <path d="M0 60L40 58.5L100 67V80H0Z" fill="#5e645d" />
+        <path d="M40 60.5L100 70" stroke="#c2c6c0" stroke-width="1.2" />
+        <path d="M6 70L22 69.4M34 71.5L52 73.5" stroke="#c2c6c0" stroke-width="1.3" />
+      </g>
+
+      <!-- the photo everyone is arguing about -->
+      <g id="photo-post">
+        <rect width="100" height="80" fill="#d9dcd7" />
+        <use href="#chimney" />
+        <use href="#houses" />
+        <use href="#wall" />
+        <use href="#three-windows" />
+        <use href="#shop-window" />
+        <use href="#door" />
+        <use href="#awning" />
+        <use href="#road" />
+        <path d="M30.5 80V18" stroke="#0c0e0c" stroke-width="2" />
+        <g transform="rotate(-2 30 21)">
+          <rect x="15" y="16.5" width="31" height="10" fill="#f4f6f4" stroke="#0c0e0c" stroke-width="1.1" />
+          <text x="30.5" y="23.5" text-anchor="middle" font-family="Archivo, sans-serif" font-size="5.6" font-weight="800" fill="#0c0e0c">MILL ST</text>
+        </g>
+        <rect width="100" height="80" fill="url(#dots)" opacity="0.34" />
+      </g>
+
+      <!-- Teacup Lane: a brick wall with the sign on it, and only two windows -->
+      <g id="photo-dodo">
+        <rect width="100" height="80" fill="#d9dcd7" />
+        <path d="M0 0H40V60L0 62Z" fill="#7b817a" />
+        <path d="M3 9h9M18 6h11M8 30h10M25 36h11M5 47h12M24 51h9" stroke="#5e645d" />
+        <rect x="4" y="15" width="32" height="9.5" fill="#f4f6f4" stroke="#0c0e0c" stroke-width="1.1" />
+        <text x="20" y="21.8" text-anchor="middle" font-family="Archivo, sans-serif" font-size="5" font-weight="800" fill="#0c0e0c">TEACUP LN</text>
+        <use href="#wall" />
+        <path d="M50 5H63V21.3L50 20.7ZM77 5H90V23L77 22.2Z" fill="#363b36" />
+        <path d="M56.5 5V21M83.5 5V22.6M50 13H63M77 13.6H90" stroke="#c2c6c0" stroke-width="0.9" />
+        <use href="#shop-window" />
+        <use href="#door" />
+        <use href="#awning" />
+        <use href="#road" />
+        <rect width="100" height="80" fill="url(#dots)" opacity="0.34" />
+      </g>
+
+      <!-- the door is on the other side, and there's a pot of soup out front -->
+      <g id="photo-turtle">
+        <rect width="100" height="80" fill="#d9dcd7" />
+        <use href="#chimney" />
+        <use href="#houses" />
+        <use href="#wall" />
+        <use href="#three-windows" />
+        <use href="#shop-window" x="18" y="2.2" />
+        <use href="#door" x="-37.5" y="-4" />
+        <use href="#awning" x="18" y="1.8" />
+        <use href="#road" />
+        <path d="M5 66H19L17.5 77H6.5Z" fill="#1c201c" />
+        <path d="M3 64.5H21V67H3Z" fill="#0c0e0c" />
+        <path d="M9 61c-2-3 2-4 0-7M14 61c-2-3 2-4 0-7" fill="none" stroke="#f4f6f4" />
+        <rect width="100" height="80" fill="url(#dots)" opacity="0.34" />
+      </g>
+
+      <!-- no chimney behind this one -->
+      <g id="photo-bill">
+        <rect width="100" height="80" fill="#d9dcd7" />
+        <use href="#houses" />
+        <use href="#wall" />
+        <use href="#three-windows" />
+        <use href="#shop-window" />
+        <use href="#door" />
+        <use href="#awning" />
+        <use href="#road" />
+        <path d="M4 72L15 34M10 73.5L21 35M6 66l6 1.2M8 58.5l6 1.2M10.2 51l6 1.2M12.4 43.5l6 1.2" fill="none" stroke="#0c0e0c" stroke-width="1.6" />
+        <rect width="100" height="80" fill="url(#dots)" opacity="0.34" />
+      </g>
+
+      <g id="photo-cheese">
+        <rect width="100" height="80" fill="#d9dcd7" />
+        <use href="#chimney" />
+        <use href="#houses" />
+        <use href="#wall" />
+        <use href="#three-windows" />
+        <use href="#shop-window" />
+        <use href="#door" />
+        <use href="#awning" />
+        <use href="#road" />
+        <rect width="100" height="80" fill="url(#dots)" opacity="0.34" />
+      </g>
+    </defs>
+  </svg>
+
   <header class="bar">
     <a class="bar__back" href="case-02.html">Close the laptop</a>
     <h1 class="bar__title">The Wrong Street</h1>
@@ -17,6 +145,11 @@
 
   <div class="workspace">
     <div class="laptop-side">
+      <div class="tabs">
+        <button id="burrow-tab" type="button" aria-pressed="true">Burrow</button>
+        <button id="notes-tab" type="button" aria-pressed="false">Notes</button>
+      </div>
+
       <form class="search" id="search" role="search">
         <a class="search__logo" href="#" aria-label="Burrow, start page">burrow</a>
         <input class="search__input" id="search-input" type="search" aria-label="Search Burrow" placeholder="Name, place or time" autocomplete="off" spellcheck="false">
@@ -24,15 +157,20 @@
       </form>
 
       <!-- laptop.js shows one of these three at a time -->
-      <main class="screen">
+      <main class="screen" data-draw>
         <section id="home">
-          <h2 class="screen__title" tabindex="-1">Search, or pick a site.</h2>
-          <!-- Lookinglass goes in here once the shop photos are drawn -->
+          <h2 class="screen__title" tabindex="-1">Four sites are open to everyone.</h2>
           <ul class="sites">
             <li>
               <a class="site" href="#site=Chirper">
                 <span class="site__name">Chirper</span>
                 <span>Short posts. People say where they are, and it isn’t always true.</span>
+              </a>
+            </li>
+            <li>
+              <a class="site" href="#site=Lookinglass">
+                <span class="site__name">Lookinglass</span>
+                <span>Photos. Look at the background.</span>
               </a>
             </li>
             <li>
@@ -60,17 +198,58 @@
           <p class="page__site" id="page-site"></p>
           <h2 class="page__title" id="page-title" tabindex="-1"></h2>
           <p class="page__about" id="page-about"></p>
-          <!-- empty until the photos are drawn, but laptop.js needs it -->
-          <div class="page__photo" id="page-photo" hidden></div>
+
+          <!-- there's only one photo on a page, case-02-file.js puts the right one in -->
+          <div class="page__photo" id="page-photo" hidden>
+            <div class="photo-area shop-photo" data-photo>
+              <svg viewBox="0 0 100 80" role="img"><use href="#photo-post" /></svg>
+            </div>
+            <p class="photo-tip">Circle anything in the photo you want to keep.</p>
+          </div>
+
           <ul id="page-posts"></ul>
         </article>
       </main>
+
+      <!-- notes.js looks for these ids -->
+      <section class="notes" hidden>
+        <div class="notes-side">
+          <div class="notes-tools" role="toolbar" aria-label="Formatting">
+            <button type="button" data-format="formatBlock" data-value="h2">Heading</button>
+            <button type="button" data-format="bold"><b>Bold</b></button>
+            <button type="button" data-format="insertUnorderedList">List</button>
+          </div>
+          <div class="notes-paper">
+            <div class="notes-doc" id="notes-page" contenteditable="true" spellcheck="false" role="textbox" aria-multiline="true" aria-label="Your notes"><h1>The Wrong Street</h1><p>Where was the photo taken?</p><p><br></p></div>
+          </div>
+        </div>
+        <div class="circled-side">
+          <h3>What you circled</h3>
+          <p class="nothing-circled" id="nothing-circled">Nothing yet. Circle something in Burrow or in the folder and it shows up here.</p>
+          <ul class="circled-list" id="circled-list"></ul>
+        </div>
+      </section>
+
+      <section class="solved" hidden>
+        <h2 tabindex="-1">It was the Cheshire Cheese</h2>
+        <dl>
+          <div><dt>What the caption said</dt><dd>“Teacup Lane.”</dd></div>
+          <div><dt>What the photo showed</dt><dd>A Mill Street sign. It only went up on 4 May, so the photo had to be new.</dd></div>
+          <div><dt>Why not the others</dt><dd>The Dodo is on Teacup Lane. The Mock Turtle’s door is on the other side. Bill’s awning blew away on 2 May.</dd></div>
+          <div><dt>What settled it</dt><dd>A neighbour complained that the new sign is right outside the cheese shop.</dd></div>
+        </dl>
+        <p><b>This is called geolocation.</b> You matched what’s in a photo with things anyone can check, and you didn’t trust the caption.</p>
+        <p>If a real person is missing, tell the police or their family what you found. Don’t post the place, and don’t go there yourself.</p>
+        <p>One thing is still odd. The Hatter says the account that posted this photo isn’t theirs.</p>
+        <a class="close-case" href="desk.html">Close the case</a>
+      </section>
 
       <div class="alice">
         <div role="status">
           <p class="alice__name">Alice</p>
           <p class="alice__text" id="alice-text"></p>
         </div>
+        <button class="hint-button" type="button">Ask for a hint</button>
       </div>
     </div>
 
@@ -78,28 +257,52 @@
       <p class="file-tab">CASE 02</p>
       <div class="sheet">
         <h2>Where was this photo taken?</h2>
-        <p><a href="#search=Hatter">The Hatter</a> posted this on 5 May, with <a href="#search=Teacup+Lane">Teacup Lane</a> as the caption. Four shops have an awning like that.</p>
+        <div class="file-top">
+          <div class="file-photo">
+            <svg viewBox="0 0 100 80" role="img" aria-label="The photo from the post"><use href="#photo-post" /></svg>
+            <p>“Teacup Lane”</p>
+          </div>
+          <p class="file-text"><a href="#search=Hatter">The Hatter</a> posted this on 5 May, with <a href="#search=Teacup+Lane">Teacup Lane</a> as the caption. Four shops have an awning like that.</p>
+        </div>
 
-        <div class="name-guest">
+        <form class="name-guest">
           <ul>
-            <li>
-              <h3>Dodo’s Prizes</h3>
-              <a class="look-up" href="#search=Dodo%E2%80%99s+Prizes" aria-label="Look up Dodo’s Prizes">Look up</a>
+            <li data-shop="dodo">
+              <label><input type="radio" name="shop" value="dodo"><span>Dodo’s Prizes</span></label>
+              <div class="shop-buttons">
+                <a class="look-up" href="#search=Dodo%E2%80%99s+Prizes" aria-label="Look up Dodo’s Prizes">Look up</a>
+                <button class="cross-out" type="button">Cross out</button>
+              </div>
             </li>
-            <li>
-              <h3>Mock Turtle Soup</h3>
-              <a class="look-up" href="#search=Mock+Turtle+Soup" aria-label="Look up Mock Turtle Soup">Look up</a>
+            <li data-shop="turtle">
+              <label><input type="radio" name="shop" value="turtle"><span>Mock Turtle Soup</span></label>
+              <div class="shop-buttons">
+                <a class="look-up" href="#search=Mock+Turtle+Soup" aria-label="Look up Mock Turtle Soup">Look up</a>
+                <button class="cross-out" type="button">Cross out</button>
+              </div>
             </li>
-            <li>
-              <h3>Bill’s Ladders</h3>
-              <a class="look-up" href="#search=Bill%E2%80%99s+Ladders" aria-label="Look up Bill’s Ladders">Look up</a>
+            <li data-shop="bill">
+              <label><input type="radio" name="shop" value="bill"><span>Bill’s Ladders</span></label>
+              <div class="shop-buttons">
+                <a class="look-up" href="#search=Bill%E2%80%99s+Ladders" aria-label="Look up Bill’s Ladders">Look up</a>
+                <button class="cross-out" type="button">Cross out</button>
+              </div>
             </li>
-            <li>
-              <h3>Cheshire Cheese</h3>
-              <a class="look-up" href="#search=Cheshire+Cheese" aria-label="Look up Cheshire Cheese">Look up</a>
+            <li data-shop="cheese">
+              <label><input type="radio" name="shop" value="cheese"><span>Cheshire Cheese</span></label>
+              <div class="shop-buttons">
+                <a class="look-up" href="#search=Cheshire+Cheese" aria-label="Look up Cheshire Cheese">Look up</a>
+                <button class="cross-out" type="button">Cross out</button>
+              </div>
             </li>
           </ul>
-        </div>
+
+          <div class="name-end">
+            <p class="verdict" role="status"></p>
+            <button class="name-button" type="submit">Name the place</button>
+            <p class="solved-stamp">Solved</p>
+          </div>
+        </form>
       </div>
     </aside>
 
@@ -126,8 +329,26 @@
     </li>
   </template>
 
+  <template id="circled-template">
+    <li>
+      <p class="circled-text"></p>
+      <p class="circled-source"></p>
+      <button type="button">Put in my notes</button>
+    </li>
+  </template>
+
+  <template id="ring-template">
+    <svg class="ring" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M22 7C70 0 150 -1 187 5C202 10 201 49 189 54C150 61 48 61 11 55C-2 50 -1 13 9 8C30 2 62 2 96 4" />
+    </svg>
+  </template>
+
   <script src="js/case-02-pages.js"></script>
+  <script src="js/case-02-clues.js"></script>
+  <script src="js/circling.js"></script>
   <script src="js/laptop.js"></script>
+  <script src="js/notes.js"></script>
   <script src="js/case-02-file.js"></script>
+  <script src="js/footprints.js" data-case="2"></script>
 </body>
 </html>

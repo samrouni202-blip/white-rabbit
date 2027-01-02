@@ -17,6 +17,14 @@ function loadCase() {
   }
 }
 
+function hasLaptopNotes() {
+  try {
+    return JSON.parse(localStorage.getItem('case02Laptop')).circled.length > 0;
+  } catch {
+    return false;
+  }
+}
+
 function saveCase() {
   localStorage.setItem('case02', JSON.stringify(saved));
 }
@@ -107,7 +115,7 @@ document.querySelector('.object--laptop').addEventListener('click', () => {
 
 showCircles();
 
-if (saved.circled.length > 0) {
+if (saved.circled.length > 0 || hasLaptopNotes()) {
   aliceTitle.textContent = 'Your notes are still here';
 }
 

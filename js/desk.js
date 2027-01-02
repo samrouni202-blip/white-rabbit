@@ -14,6 +14,18 @@ function setUpFolder(folder, i, solvedCount) {
   folder.querySelector('.paper').inert = solved;
 }
 
+// the last folder is about the player, your-file.js saves it when it gets closed
+function setUpYourFile() {
+  const yourFile = document.querySelector('.your-file');
+  const { closed } = JSON.parse(localStorage.getItem('yourFile')) ?? {};
+
+  yourFile.hidden = false;
+  yourFile.classList.toggle('closed', Boolean(closed));
+  yourFile.querySelector('h2').textContent = localStorage.getItem('detectiveName') || 'Detective';
+  yourFile.querySelector('.closed-stamp').hidden = !closed;
+  if (closed) yourFile.querySelector('.your-note').textContent = 'Your file.';
+}
+
 function setUpDesk() {
   // Each case page saves this when it gets solved.
   const solvedCount = Math.min(Number(localStorage.getItem('solvedCases')) || 0, folders.length);
@@ -33,6 +45,8 @@ function setUpDesk() {
     folders[solvedCount - 1].classList.add('just-solved');
   }
   localStorage.setItem('solvedCasesSeen', solvedCount);
+
+  if (solvedCount === folders.length) setUpYourFile();
 }
 
 setUpDesk();

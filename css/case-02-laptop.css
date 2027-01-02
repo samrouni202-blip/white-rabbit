@@ -1,0 +1,93 @@
+/* What's only on the laptop in case 02. Loads after laptop.css and case-file.css. */
+
+/* shop photos */
+
+.shop-photo {
+  max-width: 600px;
+}
+
+/* the photo at the top of the case file */
+
+.file-top {
+  display: grid;
+  grid-template-columns: minmax(120px, 38%) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  margin-top: 16px;
+}
+
+.file-photo {
+  box-sizing: border-box;
+  padding: 7px 7px 0;
+  background: #f8f9f7;
+  box-shadow: 1px 2px 0 rgb(0 0 0 / 0.45);
+}
+
+.file-photo svg {
+  display: block;
+  width: 100%;
+}
+
+.file-photo p {
+  padding: 6px 1px 7px;
+  font: 700 13px/1.2 var(--mono);
+}
+
+.file-text {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.file-text a {
+  font-weight: 700;
+  text-decoration: underline 2px var(--red);
+  text-underline-offset: 3px;
+}
+
+.file-text a:hover {
+  color: var(--red);
+}
+
+/* the four shops */
+
+.shop-buttons {
+  display: flex;
+  gap: 14px;
+  white-space: nowrap;
+}
+
+.cross-out {
+  min-width: 62px;
+  padding: 7px 0 3px;
+  border: 0;
+  background: none;
+  font: 600 14px/1.3 Archivo, sans-serif;
+  text-align: right;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cross-out:hover {
+  color: var(--red);
+}
+
+.is-solved .cross-out {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .cross-out {
+    padding: 11px 0;
+  }
+}
+
+/* room for the name and both buttons on one line */
+@media (max-width: 400px) {
+  .name-guest label {
+    font-size: 16px;
+  }
+
+  .shop-buttons {
+    gap: 8px;
+  }
+}
