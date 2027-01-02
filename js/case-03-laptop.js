@@ -40,7 +40,7 @@ class WatchCase {
     start() {
         this.addSpots(this.kitchen, "kitchen");
         this.kitchen.addEventListener("mark", (event) => this.toggle(`kitchen/${event.detail}`));
-        this.cameras.picture.addEventListener("mark", (event) => this.toggle(`this.cameras.id/{event.detail}`));
+        this.cameras.picture.addEventListener("mark", (event) => this.toggle(`${this.cameras.id}/${event.detail}`));
 
         this.burrowTab.addEventListener("click", () => this.showTab("burrow"));
         this.notesTab.addEventListener("click", () => this.showTab("notes"));
@@ -110,7 +110,7 @@ class WatchCase {
             words.textContent = text.textContent;
             words.append(this.makeRing());
 
-            this.makeClue(button, `id/{index}`);
+            this.makeClue(button, `${id}/${index}`);
             text.replaceWith(button);
         });
     }
@@ -170,7 +170,7 @@ class WatchCase {
             button.style.setProperty("--height", `${height}%`);
             button.append(this.makeRing());
 
-            this.makeClue(button, `pictureId/{name}`);
+            this.makeClue(button, `${pictureId}/${name}`);
             picture.append(button);
         }
     }
@@ -342,6 +342,3 @@ class WatchCase {
 }
 
 new WatchCase().start();
-
-
-

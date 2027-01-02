@@ -70,7 +70,7 @@ class TownCameras {
 
     /* Names the picture on screen the same way as SIGHTINGS and SPOTS. */
     get id() {
-        return `this.camera-{this.time}`;
+        return `${this.camera}-${this.time}`;
     }
 
     show(camera, time) {
@@ -95,7 +95,7 @@ class TownCameras {
         if (sighting) {
             const { figure, x, y, scale } = sighting;
             this.figure.setAttribute("href", `#${figure}`);
-            this.figure.setAttribute("transform", `translate(${x} y)scale({scale})`);
+            this.figure.setAttribute("transform", `translate(${x} ${y}) scale(${scale})`);
         }
     }
 
@@ -120,7 +120,7 @@ class TownCameras {
     static clock(time) {
         const hours = 18 + Math.floor(time / 6);
         const minutes = (time % 6) * 10;
-        return `hours:{String(minutes).padStart(2, "0")}`;
+        return `${hours}:${String(minutes).padStart(2, "0")}`;
     }
 
     static isPicture(id) {
@@ -133,4 +133,3 @@ class TownCameras {
         return `Town Cameras, ${CAMERA_NAMES[camera]}, 5 May, ${TownCameras.clock(time)}`;
     }
 }
-

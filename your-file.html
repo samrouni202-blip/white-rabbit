@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Your file | White Rabbit</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;700&display=swap">
+    <link rel="stylesheet" href="css/your-file.css">
+    <script src="js/clue-report.js" defer></script>
+    <script src="js/your-file.js" defer></script>
+</head>
+<body>
+    <header class="bar">
+        <a class="bar__back" href="desk.html">Back to all cases</a>
+        <h1 class="bar__title">Your file</h1>
+    </header>
+
+    <main class="table">
+        <div class="file">
+            <!-- your-file.js marks the one you're on -->
+            <nav class="file__tabs" aria-label="Pages in your file">
+                <a class="file__tab" href="#report">Clue report</a>
+                <a class="file__tab" href="#finding">Finding you</a>
+                <a class="file__tab" href="#checklist">Checklist</a>
+            </nav>
+
+            <div class="file__paper">
+                <aside class="profile">
+                    <div class="profile__photo">
+                        <svg viewBox="0 0 100 84" role="img" aria-label="You from behind, looking at Burrow on a screen">
+                            <pattern id="dots" width="1.5" height="1.5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+                                <circle cx="0.75" cy="0.75" r="0.34" fill="#101310" />
+                            </pattern>
+
+                            <!-- Room and window -->
+                            <rect width="100" height="84" fill="#5e645d" />
+                            <rect x="4" y="6" width="22" height="26" fill="#1c201c" />
+                            <path d="M15 6v26M4 19h22" stroke="#969c95" stroke-width="1.6" />
+                            <rect y="60" width="100" height="24" fill="#363b36" />
+
+                            <!-- Screen -->
+                            <rect x="22" y="14" width="66" height="46" fill="#1c201c" />
+                            <rect x="26" y="18" width="58" height="38" fill="#f4f6f4" />
+                            <text x="29" y="28" font-family="Archivo, sans-serif" font-size="8" font-weight="900" letter-spacing="-0.4" fill="#0c0e0c">burrow</text>
+                            <path d="M29 34h20M29 39h13M66 26h14M70 34h10M72 39h8" stroke="#0c0e0c" stroke-width="2.2" />
+
+                            <!-- You -->
+                            <path d="M22 84C22 66 40 63 47 61V54H63V61C70 63 88 66 88 84Z" fill="#0c0e0c" />
+                            <circle cx="55" cy="44" r="13" fill="#0c0e0c" />
+
+                            <rect width="100" height="84" fill="url(#dots)" opacity="0.34" />
+                        </svg>
+                        <p class="profile__name" id="detective-name">Detective</p>
+                    </div>
+
+                    <dl class="profile__stats" id="stats"></dl>
+
+                    <div class="profile__alice" role="status">
+                        <p class="profile__speaker">Alice</p>
+                        <p id="alice-text"></p>
+                    </div>
+                </aside>
+
+                <section class="sheet" id="report-page" hidden>
+                    <h2 class="sheet__title" tabindex="-1">The clues you left</h2>
+                    <p class="sheet__intro">While you were looking into everyone else, this file was looking at you. Here’s what a stranger could make of it. Black something out to see what changes.</p>
+
+                    <!-- your-file.js fills this in from clue-report.js -->
+                    <ul class="clues" id="clues"></ul>
+
+                    <div class="together" role="status">
+                        <h3 class="together__title">Put together</h3>
+                        <p class="together__text" id="put-together"></p>
+                    </div>
+
+                    <p class="sheet__note">Guesses like these are often wrong. People make them anyway.</p>
+                    <p class="sheet__note">You can black things out here. Online it’s harder, because somebody may already have a copy.</p>
+                    <p class="sheet__note">This file only uses what you did in the game. It’s saved in this browser and isn’t sent anywhere. “Start over” on the last page deletes it.</p>
+                    <a class="button" href="#finding">See how someone could find you</a>
+                </section>
+
+                <section class="sheet" id="finding-page" hidden>
+                    <h2 class="sheet__title" tabindex="-1">How someone could find you</h2>
+                    <p class="sheet__intro">The same tricks you used on the Hatter and the Cook work on real people.</p>
+
+                    <dl class="tricks">
+                        <div class="tricks__row">
+                            <dt>Case 01: a street sign in the photo</dt>
+                            <dd>A school badge, a house number or a bus stop behind you works the same way.</dd>
+                        </div>
+                        <div class="tricks__row">
+                            <dt>Case 01: other people’s posts</dt>
+                            <dd>Friends say where you are too. Someone might never need to see your account.</dd>
+                        </div>
+                        <div class="tricks__row">
+                            <dt>Case 02: the chimney behind the shops</dt>
+                            <dd>You can turn your location off and the view can still give the place away.</dd>
+                        </div>
+                        <div class="tricks__row">
+                            <dt>Case 03: two accounts, one Hatter</dt>
+                            <dd>Anyone can copy your name and your photo. Make sure friends know which account is yours.</dd>
+                        </div>
+                        <div class="tricks__row">
+                            <dt>Case 03: a hat ticket that matched</dt>
+                            <dd>If you use the same username everywhere, one account leads to all the others.</dd>
+                        </div>
+                    </dl>
+
+                    <div class="together">
+                        <h3 class="together__title">Why it works</h3>
+                        <p class="together__text">One clue doesn’t say much. Five clues that fit together say who you are and where you’ll be.</p>
+                    </div>
+
+                    <a class="button" href="#checklist">Get the checklist</a>
+                </section>
+
+                <section class="sheet" id="checklist-page" hidden>
+                    <h2 class="sheet__title" tabindex="-1">Now look yourself up</h2>
+                    <p class="sheet__intro">Do this for real when you get a minute. Only look up yourself, or somebody who’s said yes.</p>
+
+                    <!-- Not id="checklist", or the browser would jump down to it -->
+                    <ul class="checklist" id="things-to-do">
+                        <li>
+                            <label class="checklist__row">
+                                <input class="checklist__box" type="checkbox" value="name">
+                                <span><b>Search your own name</b>Put it in quote marks. Then do the same with your usernames.</span>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="checklist__row">
+                                <input class="checklist__box" type="checkbox" value="profiles">
+                                <span><b>Look at your profiles while logged out</b>That’s what a stranger sees.</span>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="checklist__row">
+                                <input class="checklist__box" type="checkbox" value="photos">
+                                <span><b>Check behind you</b>Go through your last ten photos and look for signs, badges and house numbers.</span>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="checklist__row">
+                                <input class="checklist__box" type="checkbox" value="location">
+                                <span><b>Turn off location where you don’t need it</b>Start with your camera, then go through your apps.</span>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="checklist__row">
+                                <input class="checklist__box" type="checkbox" value="username">
+                                <span><b>Change a username</b>Use a different one for anything you don’t want linked to the rest.</span>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="checklist__row">
+                                <input class="checklist__box" type="checkbox" value="accounts">
+                                <span><b>Close accounts you’ve stopped using</b>Old ones still show up in searches.</span>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="checklist__row">
+                                <input class="checklist__box" type="checkbox" value="friends">
+                                <span><b>Talk to your friends</b>Ask them to check with you before they post where you are.</span>
+                            </label>
+                        </li>
+                    </ul>
+
+                    <p class="sheet__help">If you find something that worries you, tell someone you trust. If somebody is using it against you, take screenshots, then report it.</p>
+                    <a class="button" id="close-file" href="credits.html">Close your file</a>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <template id="stat-template">
+        <div class="profile__stat">
+            <dt></dt>
+            <dd></dd>
+        </div>
+    </template>
+
+    <template id="clue-template">
+        <li class="clues__row">
+            <h3 class="clues__heading"></h3>
+            <p class="clues__fact"></p>
+            <span class="clues__bar" role="img" aria-label="Blacked out"></span>
+            <div class="clues__guess">
+                <p class="clues__label"></p>
+                <p class="clues__text"></p>
+            </div>
+            <button class="clues__button" type="button"></button>
+        </li>
+    </template>
+</body>
+</html>

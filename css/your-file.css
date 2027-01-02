@@ -1,0 +1,492 @@
+/* ---------- Page ---------- */
+
+:root {
+    --black: #050605;
+    --ink: #0c0e0c;
+    --grey: #4c524c;
+    --folder: #4c4e4c;
+    --folder-light: #616361;
+    --paper: #eceeea;
+    --white: #f4f6f4;
+    --marker: #e5484d;
+    --red: #c22b31;
+    --mono: "JetBrains Mono", monospace;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    background: var(--black);
+    color: var(--ink);
+    font-family: Archivo, sans-serif;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd {
+    margin: 0;
+    padding: 0;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    color: inherit;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+:focus-visible {
+    outline: 3px solid var(--marker);
+    outline-offset: 2px;
+}
+
+
+/* ---------- Top bar ---------- */
+
+.bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    height: 65px;
+    padding: 0 3vw;
+    border-bottom: 1px solid #232a23;
+    color: var(--white);
+    font-size: 15px;
+}
+
+.bar__back {
+    padding: 12px 0;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.bar__back:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.bar__title {
+    color: #c9cdc7;
+    font-size: inherit;
+    font-weight: 500;
+}
+
+
+/* ---------- Table ---------- */
+
+/* The wood stays still while the file scrolls over it. */
+.table {
+    position: relative;
+    flex: 1;
+}
+
+.table::before {
+    content: "";
+    position: fixed;
+    inset: 65px 0 0;
+    background:
+        radial-gradient(ellipse 88% 84% at 50% 42%, transparent 46%, rgb(0 0 0 / 0.5) 80%, rgb(0 0 0 / 0.78)),
+        url("../images/wood-1.webp") 0 0 / 260px,
+        url("../images/wood-2.webp") 0 0 / 300px,
+        url("../images/wood-3.webp") 0 0 / 340px,
+        #131313;
+    filter: grayscale(1);
+}
+
+.file {
+    position: relative;
+    box-sizing: border-box;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 26px 4vw 60px;
+}
+
+.file__tabs {
+    display: flex;
+    gap: 4px;
+}
+
+.file__tab {
+    padding: 13px 40px 12px 22px;
+    background: var(--folder);
+    color: var(--paper);
+    font: 700 15px/1.2 var(--mono);
+    text-decoration: none;
+    clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 100%, 0 100%);
+}
+
+.file__tab:hover {
+    background: var(--folder-light);
+}
+
+.file__tab[aria-current] {
+    background: var(--paper);
+    color: var(--ink);
+}
+
+/* The corner is cut off, so a line around the outside wouldn't show. */
+.file__tab:focus-visible {
+    outline-offset: -4px;
+}
+
+.file__paper {
+    display: grid;
+    grid-template-columns: minmax(210px, 270px) minmax(0, 1fr);
+    gap: 0 clamp(32px, 5vw, 76px);
+    padding: 44px clamp(24px, 4vw, 60px) 52px;
+    background: var(--paper);
+    box-shadow: 3px 5px 0 rgb(0 0 0 / 0.6);
+}
+
+
+/* ---------- You, on the left ---------- */
+
+.profile {
+    position: sticky;
+    top: 30px;
+    align-self: start;
+}
+
+.profile__photo {
+    padding: 9px 9px 12px;
+    background: #f8f9f7;
+    box-shadow: 1px 2px 0 rgb(0 0 0 / 0.45);
+    transform: rotate(-2deg);
+}
+
+.profile__photo svg {
+    display: block;
+    width: 100%;
+}
+
+.profile__name {
+    margin-top: 9px;
+    font: 700 14px/1.3 var(--mono);
+    overflow-wrap: anywhere;
+}
+
+.profile__stats {
+    margin-top: 26px;
+}
+
+.profile__stat {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 0;
+    border-top: 1.5px solid;
+    font-size: 15.5px;
+    font-weight: 500;
+    line-height: 1.35;
+}
+
+.profile__stat dd {
+    font: 700 15.5px/1.35 var(--mono);
+    text-align: right;
+}
+
+.profile__alice {
+    margin-top: 20px;
+    font-size: 16.5px;
+    font-weight: 500;
+    line-height: 1.42;
+}
+
+.profile__speaker {
+    margin-bottom: 3px;
+    color: var(--red);
+    font: 700 14px/1.3 var(--mono);
+}
+
+
+/* ---------- Every page ---------- */
+
+.sheet__title {
+    max-width: 15em;
+    font-size: clamp(32px, 4.3vw, 62px);
+    font-weight: 900;
+    line-height: 0.96;
+    letter-spacing: -0.045em;
+}
+
+.sheet__title:focus {
+    outline: none;
+}
+
+.sheet__intro {
+    max-width: 620px;
+    margin: 14px 0 28px;
+    font-size: 18px;
+    line-height: 1.45;
+}
+
+.sheet__note {
+    max-width: 620px;
+    margin-top: 18px;
+    color: var(--grey);
+    font-size: 15.5px;
+    line-height: 1.45;
+}
+
+.sheet__help {
+    max-width: 620px;
+    margin-top: 24px;
+    padding-left: 18px;
+    border-left: 6px solid;
+    font-size: 17px;
+    line-height: 1.45;
+}
+
+.button {
+    display: inline-block;
+    margin-top: 26px;
+    padding: 17px 24px;
+    background: var(--marker);
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.1;
+    text-decoration: none;
+}
+
+.button:hover {
+    background: var(--ink);
+    color: var(--white);
+}
+
+.button:focus-visible {
+    outline-color: var(--ink);
+}
+
+.together {
+    padding: 22px 0 24px;
+    border-top: 4px solid;
+    border-bottom: 1.5px solid;
+}
+
+.together__title {
+    color: var(--red);
+    font: 700 15px/1.3 var(--mono);
+}
+
+.together__text {
+    margin-top: 8px;
+    font: 700 clamp(20px, 2vw, 28px)/1.32 var(--mono);
+    letter-spacing: -0.04em;
+    overflow-wrap: anywhere;
+}
+
+
+/* ---------- Clue report ---------- */
+
+.clues__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) 112px;
+    gap: 6px 26px;
+    padding: 16px 0 17px;
+    border-top: 1.5px solid;
+    font-size: 17px;
+    line-height: 1.42;
+}
+
+.clues__heading {
+    grid-column: 1 / -1;
+    color: var(--grey);
+    font: 700 14px/1.3 var(--mono);
+}
+
+.clues__fact {
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.clues__bar {
+    height: 23px;
+    background: var(--ink);
+    clip-path: polygon(0 4%, 100% 0, 99.6% 100%, 0.4% 95%);
+}
+
+.clues__label {
+    color: var(--red);
+    font: 700 14px/1.5 var(--mono);
+}
+
+.clues__button {
+    align-self: start;
+    justify-self: end;
+    padding: 2px 0 3px;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: 700 15px/1.4 Archivo, sans-serif;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.clues__button:hover {
+    color: var(--red);
+}
+
+
+/* ---------- How someone could find you ---------- */
+
+.tricks__row {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    gap: 6px 26px;
+    padding: 16px 0 17px;
+    border-top: 1.5px solid;
+    font-size: 17px;
+    line-height: 1.42;
+}
+
+.tricks__row dt {
+    font-weight: 700;
+}
+
+
+/* ---------- Checklist ---------- */
+
+.checklist {
+    border-bottom: 1.5px solid;
+}
+
+.checklist__row {
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr);
+    gap: 18px;
+    padding: 15px 0;
+    border-top: 1.5px solid;
+    font-size: 17px;
+    line-height: 1.42;
+    cursor: pointer;
+}
+
+.checklist__row b {
+    display: block;
+    font-size: 18px;
+}
+
+.checklist__box {
+    appearance: none;
+    box-sizing: border-box;
+    width: 26px;
+    height: 26px;
+    margin: 0;
+    border: 2.5px solid var(--ink);
+    border-radius: 0;
+    cursor: pointer;
+}
+
+.checklist__box:checked {
+    background: var(--ink);
+    box-shadow: inset 0 0 0 3.5px var(--paper);
+}
+
+.checklist__row:hover .checklist__box {
+    border-color: var(--red);
+}
+
+
+/* ---------- Phones and tablets ---------- */
+
+@media (max-width: 900px) {
+    .bar {
+        height: 56px;
+        padding: 0 16px;
+    }
+
+    .table::before {
+        top: 56px;
+    }
+
+    .file {
+        padding: 18px 0 0;
+    }
+
+    .file__tabs {
+        gap: 2px;
+    }
+
+    .file__tab {
+        flex: 1 1 auto;
+        padding: 12px 18px 11px 12px;
+        font-size: 13.5px;
+        clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 100%, 0 100%);
+    }
+
+    .file__paper {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 26px;
+        padding: 24px 16px 40px;
+    }
+
+    .profile {
+        position: static;
+        display: grid;
+        grid-template-columns: 116px minmax(0, 1fr);
+        gap: 0 20px;
+        align-items: center;
+    }
+
+    .profile__photo {
+        padding: 6px 6px 8px;
+    }
+
+    .profile__name {
+        margin-top: 6px;
+        font-size: 12px;
+    }
+
+    .profile__stats {
+        margin-top: 0;
+    }
+
+    .profile__stat,
+    .profile__stat dd {
+        font-size: 14.5px;
+    }
+
+    .profile__stat {
+        padding: 6px 0;
+    }
+
+    .profile__alice {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 700px) {
+    .clues__row,
+    .tricks__row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 5px;
+    }
+
+    .clues__button {
+        justify-self: start;
+        padding: 8px 0;
+    }
+}
+
+/* Three tabs have to fit next to each other. */
+@media (max-width: 380px) {
+    .file__tab {
+        padding-right: 12px;
+        padding-left: 9px;
+        font-size: 12px;
+    }
+}

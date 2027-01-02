@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The end | White Rabbit</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;700&family=Reenie+Beanie&display=swap">
+    <link rel="stylesheet" href="css/credits.css">
+    <script src="js/credits.js" defer></script>
+</head>
+<body>
+    <main class="ending">
+        <!-- Your file, closed like the other cases on the desk -->
+        <div class="folder">
+            <p class="folder__tab">YOUR FILE</p>
+            <div class="folder__cover">
+                <p class="folder__name" id="detective-name">Detective</p>
+                <p class="folder__stamp">Closed</p>
+            </div>
+        </div>
+
+        <div class="ending__text">
+            <h1 class="ending__title">White Rabbit</h1>
+
+            <div class="alice">
+                <p class="alice__name">Alice</p>
+                <p>You know how to look now. You also know how to be harder to find.</p>
+                <p class="alice__last">After all, we’re all mad here.</p>
+            </div>
+
+            <dl class="credits">
+                <!-- Put your team's names here -->
+                <div class="credits__row"><dt>Made by</dt><dd>Your team’s names go here</dd></div>
+                <div class="credits__row"><dt>Characters</dt><dd>Alice’s Adventures in Wonderland, Lewis Carroll, 1865</dd></div>
+                <div class="credits__row"><dt>Town cameras</dt><dd>Made up. So is everyone on them.</dd></div>
+            </dl>
+
+            <div class="ending__buttons">
+                <a class="button" href="desk.html">Back to your desk</a>
+                <button class="text-button" id="start-over" type="button">Start over</button>
+            </div>
+        </div>
+    </main>
+
+    <dialog class="question" id="question" aria-labelledby="question-title">
+        <h2 class="question__title" id="question-title">Start over?</h2>
+        <p>This deletes your cases, your notes, your detective name and your file from this browser. You can’t undo it.</p>
+        <form class="question__buttons" method="dialog">
+            <button class="button" value="yes">Delete it all</button>
+            <button class="text-button" value="no" autofocus>Keep everything</button>
+        </form>
+    </dialog>
+</body>
+</html>
